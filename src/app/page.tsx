@@ -212,17 +212,6 @@ export default function Home() {
       }
     };
     
-    es.onerror = (err) => {
-      console.error("EventSource failed:", err);
-      toast({
-          title: "Connection Error",
-          description: "Lost connection to the server. Please try again.",
-          variant: "destructive",
-      });
-      setIsProcessing(false);
-      cleanupEventSource();
-    };
-
     // Now, call the action to start the process on the backend.
     await startSignupsAction(data.count);
   };

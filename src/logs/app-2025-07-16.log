@@ -147,3 +147,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:398:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
   }
 }
+2025-07-16T06:40:46.004Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:40:46.011Z [INFO] - Generated new account details.
+{
+  "email": "blanche15@tempinbox.xyz",
+  "fullName": "Ms. Myrtle Roob"
+}
+2025-07-16T06:40:46.052Z [INFO] - Account record created in DB with ID: 6
+2025-07-16T06:40:46.052Z [INFO] - Attempting Supabase signup for blanche15@tempinbox.xyz.
+2025-07-16T06:40:47.349Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "0d0cf991-7faf-4b08-857b-6da90ff1e721",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "blanche15@tempinbox.xyz",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T06:40:46.616220982Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "blanche15@tempinbox.xyz",
+          "email_verified": false,
+          "full_name": "Ms. Myrtle Roob",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "0d0cf991-7faf-4b08-857b-6da90ff1e721"
+        },
+        "identities": [
+          {
+            "identity_id": "1653a8f5-ca5d-4f0b-b574-de9c759959c3",
+            "id": "0d0cf991-7faf-4b08-857b-6da90ff1e721",
+            "user_id": "0d0cf991-7faf-4b08-857b-6da90ff1e721",
+            "identity_data": {
+              "email": "blanche15@tempinbox.xyz",
+              "email_verified": false,
+              "full_name": "Ms. Myrtle Roob",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "0d0cf991-7faf-4b08-857b-6da90ff1e721"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T06:40:46.608740154Z",
+            "created_at": "2025-07-16T06:40:46.608787Z",
+            "updated_at": "2025-07-16T06:40:46.608787Z",
+            "email": "blanche15@tempinbox.xyz"
+          }
+        ],
+        "created_at": "2025-07-16T06:40:46.600178Z",
+        "updated_at": "2025-07-16T06:40:47.299339Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T06:40:47.350Z [INFO] - Supabase signup successful for blanche15@tempinbox.xyz. Awaiting verification.
+2025-07-16T06:40:47.351Z [INFO] - Simulating email verification by signing in for blanche15@tempinbox.xyz.
+2025-07-16T06:40:50.681Z [INFO] - Supabase sign-in response received.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T06:40:50.736Z [ERROR] - Failed to create account
+{
+  "accountId": 6,
+  "email": "blanche15@tempinbox.xyz",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
+  }
+}
