@@ -58,7 +58,8 @@ export async function createAccount() {
         password,
         options: {
             data: { full_name: fullName },
-            emailRedirectTo: APP_REDIRECT_URL,
+            // NOTE: emailRedirectTo is not needed if email confirmation is disabled, but we keep it for good practice.
+            emailRedirectTo: APP_REDIRECT_URL, 
         }
     });
 
@@ -68,8 +69,9 @@ export async function createAccount() {
         throw new Error(`Signup failed: ${signupResponse.error.message || 'Unknown error'}`);
     }
     
+    // IMPORTANT: This check will now pass if "Confirm email" is disabled in Supabase settings.
     if (!signupResponse.data.session) {
-        throw new Error("Signup did not return a session object. The account may not have been created.");
+        throw new Error("Signup did not return a session object. Please ensure 'Confirm email' is disabled in your Supabase project's auth settings.");
     }
 
     logger.info(`Supabase signup successful for ${email}. Session created.`);

@@ -1447,3 +1447,163 @@
   "error": {}
 }
 2025-07-16T07:23:59.005Z [INFO] - --- Test Finished ---
+2025-07-16T07:25:22.355Z [INFO] - --- Starting Account Creation Test ---
+2025-07-16T07:25:22.369Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:25:22.408Z [INFO] - Account record created in DB with ID: 20
+{
+  "email": "nicklausosinski32@etempmail.com",
+  "fullName": "Anita Halvorson I"
+}
+2025-07-16T07:25:22.918Z [INFO] - Attempting Supabase signup for nicklausosinski32@etempmail.com.
+2025-07-16T07:25:24.031Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "de94fccd-8deb-4b94-81dc-3de583168a4d",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "nicklausosinski32@etempmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:25:23.306769462Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "nicklausosinski32@etempmail.com",
+          "email_verified": false,
+          "full_name": "Anita Halvorson I",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "de94fccd-8deb-4b94-81dc-3de583168a4d"
+        },
+        "identities": [
+          {
+            "identity_id": "64f91ef3-b738-443c-841d-df12371017d3",
+            "id": "de94fccd-8deb-4b94-81dc-3de583168a4d",
+            "user_id": "de94fccd-8deb-4b94-81dc-3de583168a4d",
+            "identity_data": {
+              "email": "nicklausosinski32@etempmail.com",
+              "email_verified": false,
+              "full_name": "Anita Halvorson I",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "de94fccd-8deb-4b94-81dc-3de583168a4d"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:25:23.301329234Z",
+            "created_at": "2025-07-16T07:25:23.301374Z",
+            "updated_at": "2025-07-16T07:25:23.301374Z",
+            "email": "nicklausosinski32@etempmail.com"
+          }
+        ],
+        "created_at": "2025-07-16T07:25:23.294392Z",
+        "updated_at": "2025-07-16T07:25:23.958611Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:25:24.037Z [ERROR] - Failed to create account
+{
+  "accountId": 20,
+  "email": "nicklausosinski32@etempmail.com",
+  "error": {
+    "message": "Signup did not return a session object. The account may not have been created.",
+    "stack": "Error: Signup did not return a session object. The account may not have been created.\n    at createAccount (/home/user/studio/src/lib/worker.ts:72:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async runTest (/home/user/studio/src/lib/test-worker.ts:10:20)"
+  }
+}
+2025-07-16T07:25:24.063Z [ERROR] - --- Test Account Creation FAILED ---
+{
+  "error": {}
+}
+2025-07-16T07:25:24.063Z [INFO] - --- Test Finished ---
+2025-07-16T07:27:05.861Z [INFO] - --- Starting Account Creation Test ---
+2025-07-16T07:27:05.872Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:27:05.932Z [INFO] - Account record created in DB with ID: 21
+{
+  "email": "camryncrist@mail-temp.com",
+  "fullName": "Derek Kulas"
+}
+2025-07-16T07:27:06.448Z [INFO] - Attempting Supabase signup for camryncrist@mail-temp.com.
+2025-07-16T07:27:07.637Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "8b6687d3-fa38-471f-97f1-bd10f7af2a11",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "camryncrist@mail-temp.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:27:06.871109933Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "camryncrist@mail-temp.com",
+          "email_verified": false,
+          "full_name": "Derek Kulas",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "8b6687d3-fa38-471f-97f1-bd10f7af2a11"
+        },
+        "identities": [
+          {
+            "identity_id": "d2348382-4817-482d-9974-36ecad92218b",
+            "id": "8b6687d3-fa38-471f-97f1-bd10f7af2a11",
+            "user_id": "8b6687d3-fa38-471f-97f1-bd10f7af2a11",
+            "identity_data": {
+              "email": "camryncrist@mail-temp.com",
+              "email_verified": false,
+              "full_name": "Derek Kulas",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "8b6687d3-fa38-471f-97f1-bd10f7af2a11"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:27:06.865494038Z",
+            "created_at": "2025-07-16T07:27:06.86554Z",
+            "updated_at": "2025-07-16T07:27:06.86554Z",
+            "email": "camryncrist@mail-temp.com"
+          }
+        ],
+        "created_at": "2025-07-16T07:27:06.859623Z",
+        "updated_at": "2025-07-16T07:27:07.565317Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:27:07.652Z [ERROR] - Failed to create account
+{
+  "accountId": 21,
+  "email": "camryncrist@mail-temp.com",
+  "error": {
+    "message": "Signup did not return a session object. The account may not have been created.",
+    "stack": "Error: Signup did not return a session object. The account may not have been created.\n    at createAccount (/home/user/studio/src/lib/worker.ts:72:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async runTest (/home/user/studio/src/lib/test-worker.ts:10:20)"
+  }
+}
+2025-07-16T07:27:07.703Z [ERROR] - --- Test Account Creation FAILED ---
+{
+  "error": {}
+}
+2025-07-16T07:27:07.704Z [INFO] - --- Test Finished ---
