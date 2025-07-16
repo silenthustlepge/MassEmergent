@@ -331,3 +331,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
   }
 }
+2025-07-16T06:46:54.065Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:46:54.066Z [INFO] - Generated new account details.
+{
+  "email": "zachary79@tempinbox.xyz",
+  "fullName": "Miranda Spinka"
+}
+2025-07-16T06:46:54.099Z [INFO] - Account record created in DB with ID: 8
+2025-07-16T06:46:54.104Z [INFO] - Attempting Supabase signup for zachary79@tempinbox.xyz.
+2025-07-16T06:46:55.081Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "de64ad94-a80e-4846-821f-2922f7dd364d",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "zachary79@tempinbox.xyz",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T06:46:54.34897071Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "zachary79@tempinbox.xyz",
+          "email_verified": false,
+          "full_name": "Miranda Spinka",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "de64ad94-a80e-4846-821f-2922f7dd364d"
+        },
+        "identities": [
+          {
+            "identity_id": "812f099e-65ee-47ff-9839-ab7c62ce1c08",
+            "id": "de64ad94-a80e-4846-821f-2922f7dd364d",
+            "user_id": "de64ad94-a80e-4846-821f-2922f7dd364d",
+            "identity_data": {
+              "email": "zachary79@tempinbox.xyz",
+              "email_verified": false,
+              "full_name": "Miranda Spinka",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "de64ad94-a80e-4846-821f-2922f7dd364d"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T06:46:54.337949961Z",
+            "created_at": "2025-07-16T06:46:54.338001Z",
+            "updated_at": "2025-07-16T06:46:54.338001Z",
+            "email": "zachary79@tempinbox.xyz"
+          }
+        ],
+        "created_at": "2025-07-16T06:46:54.327435Z",
+        "updated_at": "2025-07-16T06:46:55.026448Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T06:46:55.082Z [INFO] - Supabase signup successful for zachary79@tempinbox.xyz. Awaiting verification.
+2025-07-16T06:46:55.083Z [INFO] - Simulating email verification by signing in for zachary79@tempinbox.xyz.
+2025-07-16T06:46:58.399Z [INFO] - Supabase sign-in response received.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T06:46:58.423Z [ERROR] - Failed to create account
+{
+  "accountId": 8,
+  "email": "zachary79@tempinbox.xyz",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
+  }
+}
