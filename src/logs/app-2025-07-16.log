@@ -975,3 +975,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:395:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:714:13"
   }
 }
+2025-07-16T07:11:08.629Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:11:08.638Z [INFO] - Generated new account details.
+{
+  "email": "hettietrantow@etempmail.com",
+  "fullName": "Tyrone Gulgowski DVM"
+}
+2025-07-16T07:11:08.657Z [INFO] - Account record created in DB with ID: 15
+2025-07-16T07:11:08.658Z [INFO] - Attempting Supabase signup for hettietrantow@etempmail.com.
+2025-07-16T07:11:09.737Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "944d37ec-6e8d-4a10-9034-499736481f6e",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "hettietrantow@etempmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:11:09.040176187Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "hettietrantow@etempmail.com",
+          "email_verified": false,
+          "full_name": "Tyrone Gulgowski DVM",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "944d37ec-6e8d-4a10-9034-499736481f6e"
+        },
+        "identities": [
+          {
+            "identity_id": "29b57e65-5ada-47ba-8df5-7e526700fbaa",
+            "id": "944d37ec-6e8d-4a10-9034-499736481f6e",
+            "user_id": "944d37ec-6e8d-4a10-9034-499736481f6e",
+            "identity_data": {
+              "email": "hettietrantow@etempmail.com",
+              "email_verified": false,
+              "full_name": "Tyrone Gulgowski DVM",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "944d37ec-6e8d-4a10-9034-499736481f6e"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:11:09.033754354Z",
+            "created_at": "2025-07-16T07:11:09.033802Z",
+            "updated_at": "2025-07-16T07:11:09.033802Z",
+            "email": "hettietrantow@etempmail.com"
+          }
+        ],
+        "created_at": "2025-07-16T07:11:09.027546Z",
+        "updated_at": "2025-07-16T07:11:09.682061Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:11:09.738Z [INFO] - Supabase signup successful for hettietrantow@etempmail.com. Awaiting verification.
+2025-07-16T07:11:09.738Z [INFO] - Simulating email verification by signing in for hettietrantow@etempmail.com.
+2025-07-16T07:11:12.063Z [INFO] - Supabase sign-in response received for verification.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T07:11:12.747Z [ERROR] - Failed to create account
+{
+  "accountId": 15,
+  "email": "hettietrantow@etempmail.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:401:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async startSignupsAction (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:724:9)\n    at async /home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:417:2449\n    at async handleAction (/home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:416:21371)\n    at async renderToHTMLOrFlightImpl (/home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:422:27153)\n    at async doRender (/home/user/studio/node_modules/next/dist/server/base-server.js:1655:34)\n    at async DevServer.renderToResponseWithComponentsImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:1920:28)\n    at async DevServer.renderPageComponent (/home/user/studio/node_modules/next/dist/server/base-server.js:2408:24)\n    at async DevServer.renderToResponseImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:2445:32)\n    at async DevServer.pipeImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:1008:25)\n    at async NextNodeServer.handleCatchallRenderRequest (/home/user/studio/node_modules/next/dist/server/next-server.js:305:17)\n    at async DevServer.handleRequestImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:900:17)\n    at async /home/user/studio/node_modules/next/dist/server/dev/next-dev-server.js:371:20\n    at async Span.traceAsyncFn (/home/user/studio/node_modules/next/dist/trace/trace.js:157:20)\n    at async DevServer.handleRequest (/home/user/studio/node_modules/next/dist/server/dev/next-dev-server.js:368:24)\n    at async invokeRender (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:237:21)\n    at async handleRequest (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:428:24)\n    at async requestHandlerImpl (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:452:13)\n    at async Server.requestListener (/home/user/studio/node_modules/next/dist/server/lib/start-server.js:158:13)"
+  }
+}

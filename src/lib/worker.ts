@@ -41,14 +41,13 @@ export async function createAccount() {
     
     logger.info('Generated new account details.', { email, fullName });
 
-    // Important: We need a temporary accountId for the initial progress update.
-    // We'll create a placeholder and then get the real ID after DB insertion.
-    const tempAccountId = Date.now();
-    emitProgress({ accountId: tempAccountId, email, status: 'pending', message: 'Starting...' });
-
     const account = await addAccount({ email, password, full_name: fullName, status: 'pending' });
     accountId = account.id;
     logger.info(`Account record created in DB with ID: ${accountId}`);
+
+    emitProgress({ accountId, email, status: 'pending', message: 'Starting...' });
+    
+    await delay(500); // Small delay to ensure initial progress is rendered
 
     emitProgress({ accountId, email, status: 'credentials_generated', message: 'Generated credentials' });
 
@@ -132,5 +131,3 @@ export async function createAccount() {
     }
   }
 }
-
-    
