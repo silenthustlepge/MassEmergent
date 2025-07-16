@@ -1,3 +1,345 @@
+'use client';
+
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  checkDomainAction,
+  getAccountsAction,
+  getLoginDetailsAction,
+  startSignupsAction,
+} from '@/app/actions';
+import type { Account, ProgressUpdate, StreamEvent } from '@/types';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Progress } from '@/components/ui/progress';
+import { Badge } from '@/components/ui/badge';
+import { Rocket, Bot, LogIn, ChevronRight, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { useToast } from '@/hooks/use-toast';
+import { assessDomainSuccessLikelihood, type AssessDomainSuccessLikelihoodOutput } from '@/ai/flows/domain-success-likelihood';
+
+const signupSchema = z.object({
+  count: z.coerce.number().min(1, 'At least one account is required.').max(50, 'Maximum 50 accounts at a time.'),
+});
+
+const domainSchema = z.object({
+    domain: z.string().min(3, "Domain is required.").refine(d => d.includes('.'), "Please enter a valid domain."),
+});
+
+const statusConfig = {
+    pending: { icon: Clock, color: 'bg-gray-500', label: 'Pending' },
+    credentials_generated: { icon: Clock, color: 'bg-blue-500', label: 'Generated' },
+    verification_link_sent: { icon: Clock, color: 'bg-cyan-500', label: 'Verifying' },
+    email_received: { icon: Clock, color: 'bg-teal-500', label: 'Email Received' },
+    verified: { icon: CheckCircle, color: 'bg-green-500', label: 'Verified' },
+    failed: { icon: XCircle, color: 'bg-red-500', label: 'Failed' },
+};
+
+
+function AiDomainChecker() {
+    const [domain, setDomain] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const [result, setResult] = useState<AssessDomainSuccessLikelihoodOutput | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError(null);
+        setResult(null);
+        if (!domain || !domain.includes('.')) {
+            setError("Please enter a valid domain.");
+            return;
+        }
+        setIsLoading(true);
+        try {
+            const res = await checkDomainAction(domain);
+            setResult(res);
+        } catch (err) {
+            setError('Failed to assess domain.');
+            console.error(err);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+    
+    const likelihoodColor = useMemo(() => {
+        if (!result) return 'text-gray-500';
+        switch (result.successLikelihood) {
+            case 'very high':
+            case 'high':
+                return 'text-green-500';
+            case 'medium':
+                return 'text-yellow-500';
+            case 'low':
+            case 'very low':
+                return 'text-red-500';
+            default:
+                return 'text-gray-500';
+        }
+    }, [result]);
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <Bot className="w-6 h-6 text-primary" />
+                    <span>AI Domain Check</span>
+                </CardTitle>
+                <CardDescription>
+                    Assess temporary email domain viability for signups.
+                </CardDescription>
+            </CardHeader>
+            <form onSubmit={handleSubmit}>
+                <CardContent>
+                    <div className="space-y-2">
+                        <Label htmlFor="domain">Domain Name</Label>
+                        <Input 
+                            id="domain" 
+                            placeholder="e.g., mail-temp.com" 
+                            value={domain}
+                            onChange={(e) => setDomain(e.target.value)}
+                            disabled={isLoading}
+                        />
+                        {error && <p className="text-sm text-destructive">{error}</p>}
+                    </div>
+                </CardContent>
+                <CardFooter>
+                    <Button type="submit" className="w-full" disabled={isLoading}>
+                        {isLoading ? 'Assessing...' : 'Assess Likelihood'}
+                    </Button>
+                </CardFooter>
+            </form>
+            {result && (
+                <CardContent>
+                    <h4 className="font-semibold">Assessment Result:</h4>
+                    <p>Likelihood: <span className={`font-bold ${likelihoodColor}`}>{result.successLikelihood}</span></p>
+                    <p className="text-sm text-muted-foreground mt-2">
+                        <strong>Reasoning:</strong> {result.reasoning}
+                    </p>
+                </CardContent>
+            )}
+        </Card>
+    );
+}
+
 export default function Home() {
-  return <></>;
+  const { toast } = useToast();
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [progress, setProgress] = useState<Record<number, ProgressUpdate>>({});
+  const [accounts, setAccounts] = useState<Account[]>([]);
+
+  const { register, handleSubmit, formState: { errors } } = useForm<{ count: number }>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: { count: 10 },
+  });
+
+  const fetchAccounts = useCallback(async () => {
+    const fetchedAccounts = await getAccountsAction();
+    setAccounts(fetchedAccounts);
+  }, []);
+
+  useEffect(() => {
+    fetchAccounts();
+  }, [fetchAccounts]);
+
+  useEffect(() => {
+    if (!isProcessing) return;
+
+    const eventSource = new EventSource('/api/stream-progress');
+
+    eventSource.onmessage = (event) => {
+      const streamEvent: StreamEvent = JSON.parse(event.data);
+      
+      if (streamEvent.type === 'progress') {
+          setProgress(prev => ({ ...prev, [streamEvent.data.accountId]: streamEvent.data }));
+      } else if (streamEvent.type === 'account_created') {
+          setAccounts(prev => [streamEvent.data, ...prev]);
+      } else if (streamEvent.type === 'all_done') {
+          toast({
+              title: "Process Complete",
+              description: streamEvent.message,
+          });
+          setIsProcessing(false);
+          eventSource.close();
+      }
+    };
+    
+    eventSource.onerror = () => {
+      toast({
+          title: "Connection Error",
+          description: "Lost connection to the server.",
+          variant: "destructive",
+      });
+      setIsProcessing(false);
+      eventSource.close();
+    };
+
+    return () => {
+      eventSource.close();
+    };
+  }, [isProcessing, toast]);
+
+  const onStartSubmit = async (data: { count: number }) => {
+    setIsProcessing(true);
+    setProgress({});
+    await startSignupsAction(data.count);
+  };
+  
+  const handleLogin = async (accountId: number) => {
+    const details = await getLoginDetailsAction(accountId);
+    if (details?.access_token && details?.refresh_token) {
+        const url = `/login-loader.html?access_token=${details.access_token}&refresh_token=${details.refresh_token}`;
+        window.open(url, '_blank');
+    } else {
+        toast({
+            title: "Login Failed",
+            description: "Could not retrieve login tokens for this account.",
+            variant: "destructive",
+        });
+    }
+  };
+
+  const progressArray = useMemo(() => {
+      return Object.values(progress).filter(p => p.status !== 'verified' && p.status !== 'failed').sort((a,b) => a.accountId - b.accountId);
+  }, [progress]);
+
+  return (
+    <div className="min-h-screen bg-background text-foreground font-body">
+      <div className="container mx-auto p-4 md:p-8">
+        <header className="text-center mb-8 md:mb-12">
+          <h1 className="font-headline text-4xl md:text-6xl font-bold text-primary flex items-center justify-center gap-4">
+            <Rocket className="w-10 h-10 md:w-14 md:h-14" />
+            Emergent Account Automator
+          </h1>
+          <p className="text-muted-foreground text-lg mt-2">
+            Automate account creation and management with AI-powered insights.
+          </p>
+        </header>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-1 space-y-6">
+                <Card>
+                    <form onSubmit={handleSubmit(onStartSubmit)}>
+                        <CardHeader>
+                            <CardTitle>Signup Controls</CardTitle>
+                            <CardDescription>
+                                Specify the number of accounts to create.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Label htmlFor="count">Number of Accounts</Label>
+                            <Input id="count" type="number" {...register('count')} disabled={isProcessing} />
+                            {errors.count && <p className="text-sm text-destructive mt-1">{errors.count.message}</p>}
+                        </CardContent>
+                        <CardFooter>
+                            <Button type="submit" className="w-full" disabled={isProcessing}>
+                                {isProcessing ? 'Processing...' : 'Begin Signup Process'}
+                            </Button>
+                        </CardFooter>
+                    </form>
+                </Card>
+                <AiDomainChecker />
+            </div>
+
+            <div className="lg:col-span-2 space-y-6">
+              {isProcessing && progressArray.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>In-Progress Signups</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ScrollArea className="h-[240px] pr-4">
+                      <div className="space-y-4">
+                        {progressArray.map(p => {
+                          const statusInfo = statusConfig[p.status] || statusConfig.pending;
+                          const progressValue = Object.keys(statusConfig).indexOf(p.status) / (Object.keys(statusConfig).length -1) * 100;
+                          return (
+                            <div key={p.accountId} className="space-y-2">
+                              <div className="flex justify-between items-center text-sm">
+                                <p className="font-medium truncate">{p.email}</p>
+                                <p className="text-muted-foreground shrink-0 ml-2">{p.message}</p>
+                              </div>
+                              <Progress value={progressValue} />
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </ScrollArea>
+                  </CardContent>
+                </Card>
+              )}
+                
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Verified Accounts</CardTitle>
+                        <CardDescription>
+                           List of all successfully created and verified accounts.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <ScrollArea className="h-[400px]">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Email</TableHead>
+                                        <TableHead>Full Name</TableHead>
+                                        <TableHead>Status</TableHead>
+                                        <TableHead className="text-right">Action</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {accounts.length > 0 ? (
+                                        accounts.map(account => (
+                                            <TableRow key={account.id}>
+                                                <TableCell className="font-medium">{account.email}</TableCell>
+                                                <TableCell>{account.full_name}</TableCell>
+                                                <TableCell>
+                                                    <Badge variant={account.status === 'verified' ? 'default' : 'destructive'} className={account.status === 'verified' ? 'bg-green-500/20 text-green-700 dark:bg-green-500/20 dark:text-green-400' : ''}>
+                                                        {account.status}
+                                                    </Badge>
+                                                </TableCell>
+                                                <TableCell className="text-right">
+                                                    <Button variant="ghost" size="sm" onClick={() => handleLogin(account.id)}>
+                                                        <LogIn className="w-4 h-4 mr-2" />
+                                                        Login
+                                                    </Button>
+                                                </TableCell>
+                                            </TableRow>
+                                        ))
+                                    ) : (
+                                        <TableRow>
+                                            <TableCell colSpan={4} className="text-center text-muted-foreground">
+                                                No verified accounts yet.
+                                            </TableCell>
+                                        </TableRow>
+                                    )}
+                                </TableBody>
+                            </Table>
+                        </ScrollArea>
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+      </div>
+    </div>
+  );
 }

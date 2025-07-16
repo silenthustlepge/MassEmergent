@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logging in...</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            text-align: center;
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #09f;
+            animation: spin 1s ease infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner"></div>
+        <h1>Authenticating...</h1>
+        <p>Please wait while we securely log you in.</p>
+    </div>
+
+    <script>
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const accessToken = params.get('access_token');
+            const refreshToken = params.get('refresh_token');
+
+            if (!accessToken || !refreshToken) {
+                throw new Error('Authentication tokens not found in URL.');
+            }
+
+            const supabaseKey = 'sb-snksxwkyumhdykyrhhch-auth-token';
+            const dashboardUrl = 'https://app.emergent.sh/dashboard';
+
+            const sessionData = {
+                access_token: accessToken,
+                refresh_token: refreshToken,
+                token_type: 'bearer',
+                expires_in: 3600,
+                expires_at: Math.floor(Date.now() / 1000) + 3600
+            };
+            
+            localStorage.setItem(supabaseKey, JSON.stringify(sessionData));
+
+            window.location.replace(dashboardUrl);
+        } catch (error) {
+            console.error('Login failed:', error);
+            document.querySelector('.container').innerHTML = `
+                <h1>Login Failed</h1>
+                <p>Could not authenticate. Please try again.</p>
+                <p style="color: red; font-family: monospace; font-size: 12px;">${error.message}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
