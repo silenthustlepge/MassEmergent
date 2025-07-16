@@ -8,7 +8,6 @@ import {
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
   APP_REDIRECT_URL,
-  TEMP_MAIL_API_BASE_URL,
   TEMP_MAIL_DOMAINS
 } from '@/lib/constants';
 import { logger } from '@/lib/logger';
@@ -73,15 +72,8 @@ export async function createAccount() {
     logger.info(`Supabase signup successful for ${email}. Awaiting verification.`);
     emitProgress({ accountId, email, status: 'verification_link_sent', message: 'Signed up, awaiting verification' });
     
-    // In a real scenario with a proper mail server, we would poll for the verification link.
-    // Since we can't get the real token without an inbox, we will now directly sign in
-    // which simulates the user clicking the link and getting the tokens.
-    // The previous implementation of `fetchVerificationLink` was hitting a mock endpoint
-    // that couldn't provide a real token anyway.
-    
     logger.info(`Simulating email verification by signing in for ${email}.`);
     
-    // Add a small delay to ensure the user is propagated in Supabase before sign-in.
     await delay(3000); 
     emitProgress({ accountId, email, status: 'email_received', message: 'Verifying account...' });
 
@@ -122,10 +114,14 @@ export async function createAccount() {
     const context = { accountId, email };
     logger.error('Failed to create account', error, context);
     if (accountId && email) {
-      await updateAccount(accountId, { status: 'failed' });
-      emitProgress({ accountId, email, status: 'failed', message: error.message || 'An unknown error occurred.' });
+      try {
+        await updateAccount(accountId, { status: 'failed' });
+        emitProgress({ accountId, email, status: 'failed', message: error.message || 'An unknown error occurred.' });
+      } catch (dbError) {
+        logger.error('Failed to update account status to FAILED', dbError, context);
+      }
     }
-    // To aid debugging in the test script, rethrow the error.
-    throw error;
+    // Do not rethrow, as Promise.allSettled will capture the state.
+    // This prevents one failed worker from crashing the whole batch.
   }
 }

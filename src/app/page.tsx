@@ -32,20 +32,16 @@ import {
 } from '@/components/ui/table';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { Rocket, Bot, LogIn, ChevronRight, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { Rocket, Bot, LogIn, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
-import { assessDomainSuccessLikelihood, type AssessDomainSuccessLikelihoodOutput } from '@/ai/flows/domain-success-likelihood';
+import type { AssessDomainSuccessLikelihoodOutput } from '@/ai/flows/domain-success-likelihood';
 
 const signupSchema = z.object({
   count: z.coerce.number().min(1, 'At least one account is required.').max(50, 'Maximum 50 accounts at a time.'),
 });
 
-const domainSchema = z.object({
-    domain: z.string().min(3, "Domain is required.").refine(d => d.includes('.'), "Please enter a valid domain."),
-});
-
-const statusConfig = {
+const statusConfig: Record<ProgressUpdate['status'], { icon: React.ElementType; color: string; label: string }> = {
     pending: { icon: Clock, color: 'bg-gray-500', label: 'Pending' },
     credentials_generated: { icon: Clock, color: 'bg-blue-500', label: 'Generated' },
     verification_link_sent: { icon: Clock, color: 'bg-cyan-500', label: 'Verifying' },
@@ -146,6 +142,7 @@ export default function Home() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState<Record<number, ProgressUpdate>>({});
   const [accounts, setAccounts] = useState<Account[]>([]);
+  const [eventSource, setEventSource] = useState<EventSource | null>(null);
 
   const { register, handleSubmit, formState: { errors } } = useForm<{ count: number }>({
     resolver: zodResolver(signupSchema),
@@ -153,73 +150,104 @@ export default function Home() {
   });
 
   const fetchAccounts = useCallback(async () => {
-    const fetchedAccounts = await getAccountsAction();
-    setAccounts(fetchedAccounts);
-  }, []);
+    try {
+        const fetchedAccounts = await getAccountsAction();
+        setAccounts(fetchedAccounts);
+    } catch(e) {
+        console.error("Failed to fetch accounts", e);
+        toast({ title: "Error", description: "Could not fetch accounts.", variant: "destructive" });
+    }
+  }, [toast]);
 
   useEffect(() => {
     fetchAccounts();
   }, [fetchAccounts]);
 
+  const cleanupEventSource = useCallback(() => {
+    if (eventSource) {
+      eventSource.close();
+      setEventSource(null);
+    }
+  }, [eventSource]);
+
   useEffect(() => {
-    if (!isProcessing) return;
+    // This is a cleanup effect to ensure the connection is closed when the component unmounts.
+    return () => {
+      cleanupEventSource();
+    };
+  }, [cleanupEventSource]);
 
-    const eventSource = new EventSource('/api/stream-progress');
 
-    eventSource.onmessage = (event) => {
-      const streamEvent: StreamEvent = JSON.parse(event.data);
+  const onStartSubmit = async (data: { count: number }) => {
+    // Close any existing connection before starting a new one.
+    cleanupEventSource();
+
+    setIsProcessing(true);
+    setProgress({});
+    
+    // Start listening for events immediately
+    const es = new EventSource('/api/stream-progress');
+    setEventSource(es);
+
+    es.onmessage = (event) => {
+      try {
+        const streamEvent: StreamEvent = JSON.parse(event.data);
       
-      if (streamEvent.type === 'progress') {
-          setProgress(prev => ({ ...prev, [streamEvent.data.accountId]: streamEvent.data }));
-      } else if (streamEvent.type === 'account_created') {
-          setAccounts(prev => [streamEvent.data, ...prev]);
-      } else if (streamEvent.type === 'all_done') {
-          toast({
-              title: "Process Complete",
-              description: streamEvent.message,
-          });
-          setIsProcessing(false);
-          eventSource.close();
+        if (streamEvent.type === 'progress') {
+            setProgress(prev => ({ ...prev, [streamEvent.data.accountId]: streamEvent.data }));
+        } else if (streamEvent.type === 'account_created') {
+            setAccounts(prev => [streamEvent.data, ...prev].sort((a,b) => b.id - a.id));
+            fetchAccounts(); // Re-fetch to get the latest state
+        } else if (streamEvent.type === 'all_done') {
+            toast({
+                title: "Process Complete",
+                description: streamEvent.message,
+            });
+            setIsProcessing(false);
+            cleanupEventSource();
+            fetchAccounts();
+        }
+      } catch (error) {
+        console.error("Failed to parse stream event:", event.data, error);
       }
     };
     
-    eventSource.onerror = () => {
+    es.onerror = (err) => {
+      console.error("EventSource failed:", err);
       toast({
           title: "Connection Error",
-          description: "Lost connection to the server.",
+          description: "Lost connection to the server. Please try again.",
           variant: "destructive",
       });
       setIsProcessing(false);
-      eventSource.close();
+      cleanupEventSource();
     };
 
-    return () => {
-      eventSource.close();
-    };
-  }, [isProcessing, toast]);
-
-  const onStartSubmit = async (data: { count: number }) => {
-    setIsProcessing(true);
-    setProgress({});
+    // Now, call the action to start the process on the backend.
     await startSignupsAction(data.count);
   };
   
   const handleLogin = async (accountId: number) => {
-    const details = await getLoginDetailsAction(accountId);
-    if (details?.access_token && details?.refresh_token) {
-        const url = `/login-loader.html?access_token=${details.access_token}&refresh_token=${details.refresh_token}`;
-        window.open(url, '_blank');
-    } else {
-        toast({
-            title: "Login Failed",
-            description: "Could not retrieve login tokens for this account.",
-            variant: "destructive",
-        });
+    try {
+        const details = await getLoginDetailsAction(accountId);
+        if (details?.access_token && details?.refresh_token) {
+            const url = `/login-loader.html?access_token=${details.access_token}&refresh_token=${details.refresh_token}`;
+            window.open(url, '_blank');
+        } else {
+            toast({
+                title: "Login Failed",
+                description: "Could not retrieve login tokens for this account.",
+                variant: "destructive",
+            });
+        }
+    } catch (e) {
+        console.error("Login error", e);
+        toast({ title: "Login Error", description: "An error occurred while trying to log in.", variant: "destructive" });
     }
   };
 
   const progressArray = useMemo(() => {
-      return Object.values(progress).filter(p => p.status !== 'verified' && p.status !== 'failed').sort((a,b) => a.accountId - b.accountId);
+      return Object.values(progress).filter(p => p.status !== 'verified').sort((a,b) => a.accountId - b.accountId);
   }, [progress]);
 
   return (
@@ -271,14 +299,14 @@ export default function Home() {
                       <div className="space-y-4">
                         {progressArray.map(p => {
                           const statusInfo = statusConfig[p.status] || statusConfig.pending;
-                          const progressValue = Object.keys(statusConfig).indexOf(p.status) / (Object.keys(statusConfig).length -1) * 100;
+                          const progressValue = (Object.keys(statusConfig).indexOf(p.status) / (Object.keys(statusConfig).length - 2)) * 100;
                           return (
                             <div key={p.accountId} className="space-y-2">
                               <div className="flex justify-between items-center text-sm">
                                 <p className="font-medium truncate">{p.email}</p>
                                 <p className="text-muted-foreground shrink-0 ml-2">{p.message}</p>
                               </div>
-                              <Progress value={progressValue} />
+                              <Progress value={p.status === 'failed' ? 100 : progressValue} className={p.status === 'failed' ? '[&>div]:bg-destructive' : ''} />
                             </div>
                           )
                         })}

@@ -55,3 +55,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:432:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:738:13"
   }
 }
+2025-07-16T06:36:41.547Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:36:41.568Z [INFO] - Generated new account details.
+{
+  "email": "kamrynlangworth44@mail-temp.com",
+  "fullName": "Jorge Olson"
+}
+2025-07-16T06:36:41.606Z [INFO] - Account record created in DB with ID: 5
+2025-07-16T06:36:41.607Z [INFO] - Attempting Supabase signup for kamrynlangworth44@mail-temp.com.
+2025-07-16T06:36:42.753Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "e61fadf6-9e54-4ef2-a8a1-0eca01191af9",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "kamrynlangworth44@mail-temp.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T06:36:42.016031806Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "kamrynlangworth44@mail-temp.com",
+          "email_verified": false,
+          "full_name": "Jorge Olson",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "e61fadf6-9e54-4ef2-a8a1-0eca01191af9"
+        },
+        "identities": [
+          {
+            "identity_id": "4fcfd0f5-06da-43b1-9a77-775f8d7e24af",
+            "id": "e61fadf6-9e54-4ef2-a8a1-0eca01191af9",
+            "user_id": "e61fadf6-9e54-4ef2-a8a1-0eca01191af9",
+            "identity_data": {
+              "email": "kamrynlangworth44@mail-temp.com",
+              "email_verified": false,
+              "full_name": "Jorge Olson",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "e61fadf6-9e54-4ef2-a8a1-0eca01191af9"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T06:36:41.997568155Z",
+            "created_at": "2025-07-16T06:36:41.997613Z",
+            "updated_at": "2025-07-16T06:36:41.997613Z",
+            "email": "kamrynlangworth44@mail-temp.com"
+          }
+        ],
+        "created_at": "2025-07-16T06:36:41.990514Z",
+        "updated_at": "2025-07-16T06:36:42.693114Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T06:36:42.754Z [INFO] - Supabase signup successful for kamrynlangworth44@mail-temp.com. Awaiting verification.
+2025-07-16T06:36:42.755Z [INFO] - Simulating email verification by signing in for kamrynlangworth44@mail-temp.com.
+2025-07-16T06:36:46.076Z [INFO] - Supabase sign-in response received.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T06:36:46.130Z [ERROR] - Failed to create account
+{
+  "accountId": 5,
+  "email": "kamrynlangworth44@mail-temp.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:398:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
+  }
+}
