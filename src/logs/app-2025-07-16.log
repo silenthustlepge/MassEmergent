@@ -17,3 +17,41 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:432:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.all (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:737:13"
   }
 }
+2025-07-16T06:34:08.389Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:34:08.407Z [INFO] - Generated new account details.
+{
+  "email": "mistycassin@tempinbox.xyz",
+  "fullName": "Andrew Bauch"
+}
+2025-07-16T06:34:08.442Z [INFO] - Account record created in DB with ID: 3
+2025-07-16T06:34:08.446Z [INFO] - Attempting Supabase signup for mistycassin@tempinbox.xyz.
+2025-07-16T06:34:09.374Z [INFO] - Supabase signup successful for mistycassin@tempinbox.xyz. Awaiting verification.
+2025-07-16T06:34:09.374Z [INFO] - Simulating email verification by signing in for mistycassin@tempinbox.xyz.
+2025-07-16T06:34:11.691Z [ERROR] - Failed to create account
+{
+  "accountId": 3,
+  "email": "mistycassin@tempinbox.xyz",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:432:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:738:13"
+  }
+}
+2025-07-16T06:34:35.606Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:34:35.607Z [INFO] - Generated new account details.
+{
+  "email": "briannolan86@temp-mail.live",
+  "fullName": "Jaime Hermann"
+}
+2025-07-16T06:34:35.630Z [INFO] - Account record created in DB with ID: 4
+2025-07-16T06:34:35.631Z [INFO] - Attempting Supabase signup for briannolan86@temp-mail.live.
+2025-07-16T06:34:36.658Z [INFO] - Supabase signup successful for briannolan86@temp-mail.live. Awaiting verification.
+2025-07-16T06:34:36.659Z [INFO] - Simulating email verification by signing in for briannolan86@temp-mail.live.
+2025-07-16T06:34:38.974Z [ERROR] - Failed to create account
+{
+  "accountId": 4,
+  "email": "briannolan86@temp-mail.live",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:432:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:738:13"
+  }
+}

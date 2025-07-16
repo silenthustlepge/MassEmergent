@@ -27,46 +27,6 @@ async function generateTempEmail() {
   return `${name}@${domain}`;
 }
 
-async function fetchVerificationLink(email: string): Promise<string | null> {
-    const pollInterval = 3000;
-    const maxDuration = 90000;
-    const startTime = Date.now();
-    
-    logger.info(`Starting to poll for verification link for ${email}`);
-
-    while (Date.now() - startTime < maxDuration) {
-        try {
-            const res = await fetch(`${TEMP_MAIL_API_BASE_URL}/emails/${email}/messages`);
-            if (res.ok) {
-                const messages: { body: string }[] = await res.json();
-                if (messages.length > 0) {
-                    logger.info(`Found ${messages.length} email(s) for ${email}.`);
-                    const verificationEmailBody = messages[0].body;
-                    // This regex is simplified because we now control the mock API.
-                    // It will find the URL inside the href attribute.
-                    const linkRegex = /href="([^"]*verify[^"]*)"/;
-                    const match = verificationEmailBody.match(linkRegex);
-                    if (match && match[1]) {
-                        // The link from the mock is HTML escaped, so we need to unescape it.
-                        const link = match[1].replace(/&amp;/g, '&');
-                        logger.info(`Found verification link for ${email}: ${link}`);
-                        return link;
-                    } else {
-                        logger.warn(`Email found for ${email}, but no verification link found in body.`, { body: verificationEmailBody });
-                    }
-                }
-            } else {
-                 logger.warn(`Non-OK response when fetching emails for ${email}`, { status: res.status });
-            }
-        } catch (error) {
-            logger.error(`Error polling emails for ${email}:`, error);
-        }
-        await delay(pollInterval);
-    }
-    logger.warn(`Polling timed out for ${email} after ${maxDuration}ms.`);
-    return null;
-}
-
 export async function createAccount() {
   let accountId: number | undefined;
   let email: string | undefined;
@@ -91,7 +51,7 @@ export async function createAccount() {
     
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     
-    const { data: { user, session }, error: signupError } = await supabase.auth.signUp({
+    const signupResponse = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -100,11 +60,13 @@ export async function createAccount() {
         }
     });
 
-    if (signupError) {
-        throw new Error(`Signup failed: ${signupError.message || 'Unknown error'}`);
+    logger.info('Supabase signup response received.', { response: signupResponse });
+
+    if (signupResponse.error) {
+        throw new Error(`Signup failed: ${signupResponse.error.message || 'Unknown error'}`);
     }
     
-    if (!user) {
+    if (!signupResponse.data.user) {
         throw new Error("Signup did not return a user object.");
     }
     
@@ -119,25 +81,28 @@ export async function createAccount() {
     
     logger.info(`Simulating email verification by signing in for ${email}.`);
     
-    await delay(2000); // Small delay to simulate email travel time.
+    // Add a small delay to ensure the user is propagated in Supabase before sign-in.
+    await delay(3000); 
     emitProgress({ accountId, email, status: 'email_received', message: 'Verifying account...' });
 
-    const { data: { session: loginSession }, error: loginError } = await supabase.auth.signInWithPassword({
+    const loginResponse = await supabase.auth.signInWithPassword({
         email,
         password,
     });
 
-    if (loginError) {
-        throw new Error(`Verification (sign-in) failed: ${loginError.message}`);
+    logger.info('Supabase sign-in response received.', { response: loginResponse });
+
+    if (loginResponse.error) {
+        throw new Error(`Verification (sign-in) failed: ${loginResponse.error.message}`);
     }
 
-    if (!loginSession) {
+    if (!loginResponse.data.session) {
         throw new Error("Verification (sign-in) did not produce a session.");
     }
     logger.info(`Successfully verified and logged in for ${email}.`);
 
 
-    const { access_token: accessToken, refresh_token: refreshToken } = loginSession;
+    const { access_token: accessToken, refresh_token: refreshToken } = loginResponse.data.session;
 
     if (!accessToken || !refreshToken) {
         throw new Error('Tokens not found in login session.');
@@ -151,6 +116,8 @@ export async function createAccount() {
     emitProgress({ accountId, email, status: 'verified', message: 'Account successfully verified!' });
     eventEmitter.emit('stream', { type: 'account_created', data: finalAccount });
 
+    return { success: true, accountId, email };
+
   } catch (error: any) {
     const context = { accountId, email };
     logger.error('Failed to create account', error, context);
@@ -158,5 +125,7 @@ export async function createAccount() {
       await updateAccount(accountId, { status: 'failed' });
       emitProgress({ accountId, email, status: 'failed', message: error.message || 'An unknown error occurred.' });
     }
+    // To aid debugging in the test script, rethrow the error.
+    throw error;
   }
 }
