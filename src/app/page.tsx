@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
@@ -148,7 +147,7 @@ function AiDomainChecker() {
     );
 }
 
-function AccountDetailsModal({ accountId, children }: { accountId: number, children: React.ReactNode }) {
+function AccountDetailsModal({ accountId, children, onDetailsFetched }: { accountId: number, children: React.ReactNode, onDetailsFetched: (account: Account) => void }) {
     const { toast } = useToast();
     const [details, setDetails] = useState<Account | null>(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -160,6 +159,7 @@ function AccountDetailsModal({ accountId, children }: { accountId: number, child
                 const fetchedDetails = await getLoginDetailsAction(accountId);
                 if (fetchedDetails) {
                     setDetails(fetchedDetails);
+                    onDetailsFetched(fetchedDetails);
                 } else {
                     toast({ title: "Error", description: "Could not fetch account details.", variant: "destructive" });
                 }
@@ -215,9 +215,28 @@ function AccountDetailsModal({ accountId, children }: { accountId: number, child
                             <Label htmlFor="access-token" className="text-right">Access Token</Label>
                             <Textarea id="access-token" value={details.access_token || 'Verify account to get token.'} readOnly className="col-span-3 h-24" />
                         </div>
-                         <div className="grid grid-cols-4 items-center gap-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
                             <Label htmlFor="refresh-token" className="text-right">Refresh Token</Label>
                             <Textarea id="refresh-token" value={details.refresh_token || 'Verify account to get token.'} readOnly className="col-span-3 h-24" />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="balance" className="text-right">Balance</Label>
+                            <Input id="balance" value={details.balance ?? 0} readOnly className="col-span-3" />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="login-url" className="text-right">Login Session</Label>
+                            <Button
+                                id="login-url"
+                                className="col-span-3"
+                                onClick={() => {
+                                  if (details.access_token) {
+                                    window.open(`/login?token=${details.access_token}`, '_blank');
+                                  }
+                                }}
+                                disabled={!details.access_token}
+                            >
+                                <LogIn className="h-4 w-4 mr-2" /> Login as this user
+                            </Button>
                         </div>
                     </div>
                 ) : (
@@ -234,8 +253,9 @@ export default function Home() {
   const [progress, setProgress] = useState<Record<string, ProgressUpdate>>({});
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [eventSource, setEventSource] = useState<EventSource | null>(null);
+  const [verifyingAccountId, setVerifyingAccountId] = useState<number | null>(null);
 
-  const { register, handleSubmit, formState: { errors } } = useForm<{ count: number }>({
+  const { register, handleSubmit, formState: { errors } } = useForm<{ count: number }> ({
     resolver: zodResolver(signupSchema),
     defaultValues: { count: 10 },
   });
@@ -244,15 +264,39 @@ export default function Home() {
     try {
         const fetchedAccounts = await getAccountsAction();
         setAccounts(fetchedAccounts);
+        return fetchedAccounts;
     } catch(e) {
         console.error("Failed to fetch accounts", e);
         toast({ title: "Error", description: "Could not fetch accounts.", variant: "destructive" });
+        return [];
     }
   }, [toast]);
 
   useEffect(() => {
     fetchAccounts();
   }, [fetchAccounts]);
+
+  useEffect(() => {
+    if (!verifyingAccountId) return;
+
+    const interval = setInterval(async () => {
+      const freshAccounts = await fetchAccounts();
+      const verifiedAccount = freshAccounts.find(a => a.id === verifyingAccountId);
+
+      if (verifiedAccount && verifiedAccount.status === 'verified') {
+        setVerifyingAccountId(null); // Stop polling
+      }
+    }, 3000); // Poll every 3 seconds
+
+    const timeout = setTimeout(() => {
+      setVerifyingAccountId(null); // Stop polling after 60 seconds
+    }, 60000);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, [verifyingAccountId, fetchAccounts]);
 
   const cleanupEventSource = useCallback(() => {
     if (eventSource) {
@@ -336,10 +380,9 @@ export default function Home() {
             window.open(verificationLink, '_blank');
             toast({
                 title: "Verification Started",
-                description: "Please complete the verification in the new tab. This table will refresh shortly.",
+                description: "Please complete the verification in the new tab. This table will refresh automatically.",
             });
-            // Optimistically update the UI.
-            setTimeout(() => fetchAccounts(), 5000); // Refresh after a delay
+            setVerifyingAccountId(account.id);
         }
     } else {
         toast({ title: "Error", description: "Could not retrieve verification link.", variant: "destructive" });
@@ -441,6 +484,7 @@ export default function Home() {
                                         <TableHead>Email</TableHead>
                                         <TableHead>Full Name</TableHead>
                                         <TableHead>Status</TableHead>
+                                        <TableHead>Balance</TableHead>
                                         <TableHead className="text-right">Action</TableHead>
                                     </TableRow>
                                 </TableHeader>
@@ -461,20 +505,41 @@ export default function Home() {
                                                         {account.status.replace('_', ' ')}
                                                     </Badge>
                                                 </TableCell>
-                                                <TableCell className="text-right">
-                                                    {account.status === 'pending_verification' ? (
-                                                        <Button variant="outline" size="sm" onClick={() => handleVerifyClick(account)}>
-                                                            <ExternalLink className="w-4 h-4 mr-2" />
-                                                            Verify
-                                                        </Button>
-                                                    ) : account.status === 'verified' ? (
-                                                       <AccountDetailsModal accountId={account.id}>
-                                                            <Button variant="ghost" size="sm">
-                                                                <Eye className="w-4 h-4 mr-2" />
-                                                                View Details
-                                                            </Button>
-                                                        </AccountDetailsModal>
-                                                    ) : null}
+                                                <TableCell>{account.balance ?? 0}</TableCell>
+                                                <TableCell className="text-right flex flex-col gap-2 items-end">
+                {/* Login Button */}
+                {account.status === 'verified' && account.access_token && account.refresh_token && (
+                    <Button
+                        variant="default"
+                        size="sm"
+                        onClick={() => {
+                            const loginUrl = `/login?access_token=${encodeURIComponent(account.access_token ?? '')}&refresh_token=${encodeURIComponent(account.refresh_token ?? '')}`;
+                            window.open(loginUrl, '_blank');
+                        }}
+                    >
+                        <LogIn className="h-4 w-4 mr-2" /> Login
+                    </Button>
+                )}
+                {/* Verify Button */}
+                {account.status === 'pending_verification' && (
+                    <Button variant="outline" size="sm" onClick={() => handleVerifyClick(account)}>
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Verify
+                    </Button>
+                )}
+                {/* View Details Modal - reverted to original */}
+                {account.status === 'verified' && (
+                    <AccountDetailsModal accountId={account.id} onDetailsFetched={(updatedAccount) => {
+                        setAccounts(currentAccounts =>
+                            currentAccounts.map(a => a.id === updatedAccount.id ? updatedAccount : a)
+                        );
+                    }}>
+                        <Button variant="ghost" size="sm">
+                            <Eye className="w-4 h-4 mr-2" />
+                            View Details
+                        </Button>
+                    </AccountDetailsModal>
+                )}
                                                 </TableCell>
                                             </TableRow>
                                         ))

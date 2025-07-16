@@ -7,6 +7,8 @@ export interface Account {
   status: 'pending' | 'pending_verification' | 'verified' | 'failed';
   access_token?: string;
   refresh_token?: string;
+  user_info?: any;
+  balance?: number;
   created_at: string;
 }
 

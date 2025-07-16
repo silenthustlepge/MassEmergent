@@ -26,9 +26,21 @@ export async function initDb() {
       status TEXT NOT NULL,
       access_token TEXT,
       refresh_token TEXT,
+      user_info TEXT,
+      balance REAL DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);
+  // Auto-migrate: add user_info and balance columns if missing
+  const pragma = await db.all(`PRAGMA table_info(accounts)`);
+  const hasUserInfo = pragma.some(col => col.name === 'user_info');
+  if (!hasUserInfo) {
+    await db.exec(`ALTER TABLE accounts ADD COLUMN user_info TEXT`);
+  }
+  const hasBalance = pragma.some(col => col.name === 'balance');
+  if (!hasBalance) {
+    await db.exec(`ALTER TABLE accounts ADD COLUMN balance REAL DEFAULT 0`);
+  }
 }
 
 export async function addAccount(
