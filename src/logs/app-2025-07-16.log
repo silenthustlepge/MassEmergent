@@ -1251,3 +1251,101 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:399:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:723:13"
   }
 }
+2025-07-16T07:22:05.908Z [INFO] - --- Starting Account Creation Test ---
+2025-07-16T07:22:05.941Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:22:05.949Z [INFO] - Generated new account details.
+{
+  "email": "marleybecker73@mail-temp.com",
+  "fullName": "Otis Hane"
+}
+2025-07-16T07:22:05.986Z [INFO] - Account record created in DB with ID: 18
+2025-07-16T07:22:06.491Z [INFO] - Attempting Supabase signup for marleybecker73@mail-temp.com.
+2025-07-16T07:22:07.612Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "cc2776df-7554-4350-9798-d22ee115f77d",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "marleybecker73@mail-temp.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:22:06.98987644Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "marleybecker73@mail-temp.com",
+          "email_verified": false,
+          "full_name": "Otis Hane",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "cc2776df-7554-4350-9798-d22ee115f77d"
+        },
+        "identities": [
+          {
+            "identity_id": "7eae160b-ba4c-41db-90a6-fc7655cde3e4",
+            "id": "cc2776df-7554-4350-9798-d22ee115f77d",
+            "user_id": "cc2776df-7554-4350-9798-d22ee115f77d",
+            "identity_data": {
+              "email": "marleybecker73@mail-temp.com",
+              "email_verified": false,
+              "full_name": "Otis Hane",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "cc2776df-7554-4350-9798-d22ee115f77d"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:22:06.984682666Z",
+            "created_at": "2025-07-16T07:22:06.984734Z",
+            "updated_at": "2025-07-16T07:22:06.984734Z",
+            "email": "marleybecker73@mail-temp.com"
+          }
+        ],
+        "created_at": "2025-07-16T07:22:06.979394Z",
+        "updated_at": "2025-07-16T07:22:07.510619Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:22:07.613Z [INFO] - Supabase signup successful for marleybecker73@mail-temp.com. Awaiting verification.
+2025-07-16T07:22:07.615Z [INFO] - Simulating email verification by signing in for marleybecker73@mail-temp.com.
+2025-07-16T07:22:09.943Z [INFO] - Supabase sign-in response received for verification.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T07:22:09.984Z [ERROR] - Failed to create account
+{
+  "accountId": 18,
+  "email": "marleybecker73@mail-temp.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/src/lib/worker.ts:93:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async runTest (/home/user/studio/src/lib/test-worker.ts:10:20)"
+  }
+}
+2025-07-16T07:22:10.011Z [ERROR] - --- Test Account Creation FAILED ---
+{
+  "error": {}
+}
+2025-07-16T07:22:10.014Z [INFO] - --- Test Finished ---
