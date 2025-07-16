@@ -23,21 +23,25 @@ const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
 
 
 async function generateTempEmail(): Promise<string> {
-    const supportedDomains = [
-      "qejjyl.com", "zvvzuv.com", "bltiwd.com", "qzueos.com", "vwhins.com",
-      "jxpomup.com", "ibolinva.com", "wyoxafp.com", "osxofulk.com", "jkotypc.com",
-      "cmhvzylmfc.com", "zudpck.com", "daouse.com", "illubd.com", "mkzaso.com",
-      "mrotzis.com", "xkxkud.com", "wnbaldwy.com"
-    ];
-
     try {
-        const domain = supportedDomains[Math.floor(Math.random() * supportedDomains.length)];
+        const tempMailApiBase = process.env.NEXT_PUBLIC_TEMP_MAIL_API_BASE_URL || TEMP_MAIL_API_BASE_URL;
+        const response = await fetch(`${tempMailApiBase}/emails`, {
+            method: 'POST',
+        });
+        if (!response.ok) {
+            throw new Error(`Failed to generate temp email: ${response.statusText}`);
+        }
+        const data = await response.json();
+        if (!data.email) {
+            throw new Error('API did not return an email address.');
+        }
+        return data.email;
+    } catch (error) {
+        logger.error('Could not generate temp email from API.', error);
+        // Fallback to a locally generated one if the API fails
+        const domain = "qejjyl.com";
         const name = faker.internet.userName().toLowerCase().replace(/[^a-z0-9]/g, '');
         return `${name}@${domain}`;
-    } catch (error) {
-        logger.error('Could not generate temp email locally.', error);
-        // Fallback just in case
-        return `fallback${Date.now()}@qejjyl.com`;
     }
 }
 
@@ -120,4 +124,3 @@ export async function createAccount() {
     return { success: false, message: errorMessage };
   }
 }
-
