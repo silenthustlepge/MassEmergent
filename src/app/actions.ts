@@ -10,23 +10,20 @@ export async function startSignupsAction(count: number) {
     return { success: false, message: 'Count must be greater than 0.' };
   }
 
-  // We kick off the signups here but don't await the IIFE itself,
-  // allowing the function to return immediately to the client.
-  // The server process will continue to run the signups in the background.
-  (async () => {
-    try {
-      const signupPromises = Array.from({ length: count }, () => createAccount());
-      // Wait for all promises to settle, ensuring all workers finish.
-      await Promise.allSettled(signupPromises); 
-    } catch (error) {
-      console.error("Error during overall signup process:", error);
-    } finally {
-      // This ensures the client is always notified when the entire batch is complete.
-      eventEmitter.emit('stream', { type: 'all_done', message: 'All signup processes have completed.' });
-    }
-  })();
-  
-  return { success: true, message: `Started processing ${count} signups.` };
+  // We await the completion of all signups here to ensure the server process
+  // remains active and can stream progress reliably.
+  try {
+    const signupPromises = Array.from({ length: count }, () => createAccount());
+    // Wait for all promises to settle, ensuring all workers finish, success or fail.
+    await Promise.allSettled(signupPromises);
+  } catch (error) {
+    console.error("Error during overall signup process:", error);
+  } finally {
+    // This ensures the client is always notified when the entire batch is complete.
+    eventEmitter.emit('stream', { type: 'all_done', message: 'All signup processes have completed.' });
+  }
+
+  return { success: true, message: `Finished processing ${count} signups.` };
 }
 
 export async function getAccountsAction() {

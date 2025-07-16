@@ -211,15 +211,17 @@ export default function Home() {
     };
 
     es.onerror = () => {
-      if (isProcessing) {
+      if (es.readyState === EventSource.CLOSED) {
+         console.log('EventSource closed by server.');
+      } else {
         toast({
-          title: "Connection Error",
-          description: "Lost connection to the server. Updates have stopped.",
-          variant: "destructive",
+            title: "Connection Error",
+            description: "Lost connection to the server. Updates may have stopped.",
+            variant: "destructive",
         });
         setIsProcessing(false);
+        cleanupEventSource();
       }
-      cleanupEventSource();
     };
     
     const startResponse = await startSignupsAction(data.count);
@@ -390,5 +392,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
