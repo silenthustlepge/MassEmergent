@@ -2,6 +2,7 @@
 'use server';
 
 import { faker } from '@faker-js/faker';
+import { JSDOM } from 'jsdom';
 import { addAccount, initDb, updateAccount } from '@/lib/db';
 import eventEmitter from '@/lib/events';
 import type { ProgressUpdate, StreamEvent } from '@/types';
@@ -25,7 +26,7 @@ const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
 async function generateTempEmail(): Promise<string> {
     try {
         const tempMailApiBase = process.env.NEXT_PUBLIC_TEMP_MAIL_API_BASE_URL || TEMP_MAIL_API_BASE_URL;
-        const response = await fetch(`${tempMailApiBase}/emails`, {
+        const response = await fetch(`${tempMailApiBase}/api/emails`, {
             method: 'POST',
         });
         if (!response.ok) {
@@ -102,6 +103,43 @@ export async function createAccount() {
     
     const finalAccount = { ...pendingAccount, status: 'pending_verification' as const };
     eventEmitter.emit('stream', { type: 'account_created', data: finalAccount });
+
+    // Wait for email delivery and retry fetching messages
+    const tempMailApiBase = process.env.NEXT_PUBLIC_TEMP_MAIL_API_BASE_URL || TEMP_MAIL_API_BASE_URL;
+    let messages = [];
+    let attempts = 0;
+    const maxAttempts = 10;
+    const delayMs = 3000;
+    while (attempts < maxAttempts) {
+      await delay(delayMs);
+      const messagesRes = await fetch(`${tempMailApiBase}/api/emails/${email}/messages`);
+      messages = await messagesRes.json();
+      if (messages.length > 0 && messages[0].body) {
+        break;
+      }
+      attempts++;
+      logger.info(`Waiting for email delivery... attempt ${attempts}`);
+    }
+    if (messages.length > 0 && messages[0].body) {
+      const htmlBody = messages[0].body;
+      const match = htmlBody.match(/<a\s+href=["']([^"']+)["'][^>]*>(.*?)<\/a>/i);
+      if (match && match[1]) {
+        const confirmationUrl = match[1];
+        logger.info(`Extracted confirmation URL: ${confirmationUrl}`);
+        const verifyRes = await fetch(confirmationUrl);
+        if (verifyRes.ok) {
+          logger.info('Confirmation URL visited successfully. Marking account as verified.');
+          await updateAccount(accountId, { status: 'verified' });
+          emitProgress({ accountId, email, status: 'verified', message: 'Account verified!' });
+        } else {
+          logger.error('Failed to visit confirmation URL.', { status: verifyRes.status });
+        }
+      } else {
+        logger.error('No confirmation URL found in email body.');
+      }
+    } else {
+      logger.error('No message body found for verification after waiting.');
+    }
 
     return { success: true, accountId, email };
 

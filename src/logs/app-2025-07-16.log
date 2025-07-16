@@ -1848,3 +1848,377 @@
 }
 2025-07-16T08:25:17.560Z [INFO] - Supabase signup successful for horacebradtke57@qejjyl.com. Awaiting verification.
 2025-07-16T08:25:17.667Z [INFO] - Account ID 25 updated to 'pending_verification' in DB.
+2025-07-16T09:21:24.095Z [INFO] - Database initialized for new account creation.
+2025-07-16T09:21:24.358Z [INFO] - Account record created in DB with ID: 26
+{
+  "email": "z9hzh38c7n@cmhvzylmfc.com",
+  "fullName": "Nichole Strosin"
+}
+2025-07-16T09:21:24.866Z [INFO] - Attempting Supabase signup for z9hzh38c7n@cmhvzylmfc.com.
+2025-07-16T09:21:25.961Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "7d68616c-bfc3-487d-ba9b-c06dad333867",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "z9hzh38c7n@cmhvzylmfc.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T09:21:25.434155781Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "z9hzh38c7n@cmhvzylmfc.com",
+          "email_verified": false,
+          "full_name": "Nichole Strosin",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "7d68616c-bfc3-487d-ba9b-c06dad333867"
+        },
+        "identities": [
+          {
+            "identity_id": "dce0788f-4fa9-4d2a-971e-74b96fe1d1bd",
+            "id": "7d68616c-bfc3-487d-ba9b-c06dad333867",
+            "user_id": "7d68616c-bfc3-487d-ba9b-c06dad333867",
+            "identity_data": {
+              "email": "z9hzh38c7n@cmhvzylmfc.com",
+              "email_verified": false,
+              "full_name": "Nichole Strosin",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "7d68616c-bfc3-487d-ba9b-c06dad333867"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T09:21:25.41953384Z",
+            "created_at": "2025-07-16T09:21:25.419584Z",
+            "updated_at": "2025-07-16T09:21:25.419584Z",
+            "email": "z9hzh38c7n@cmhvzylmfc.com"
+          }
+        ],
+        "created_at": "2025-07-16T09:21:25.407853Z",
+        "updated_at": "2025-07-16T09:21:26.052038Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T09:21:25.962Z [INFO] - Supabase signup successful for z9hzh38c7n@cmhvzylmfc.com. Awaiting verification.
+2025-07-16T09:21:25.972Z [INFO] - Account ID 26 updated to 'pending_verification' in DB.
+2025-07-16T09:45:28.172Z [INFO] - Database initialized for new account creation.
+2025-07-16T09:45:30.317Z [ERROR] - Could not generate temp email from API.
+{
+  "error": {
+    "message": "Failed to generate temp email: Not Found",
+    "stack": "Error: Failed to generate temp email: Not Found\n    at generateTempEmail (C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:312:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async createAccount (C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:333:17)\n    at async Promise.allSettled (index 0)\n    at async C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:746:13"
+  }
+}
+2025-07-16T09:45:30.330Z [INFO] - Account record created in DB with ID: 27
+{
+  "email": "keagandurgan@qejjyl.com",
+  "fullName": "Jennifer Connelly"
+}
+2025-07-16T09:45:30.831Z [INFO] - Attempting Supabase signup for keagandurgan@qejjyl.com.
+2025-07-16T09:45:31.951Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "9aa02816-3a1a-454a-b43f-6b37601f8a1e",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "keagandurgan@qejjyl.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T09:45:31.3810557Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "keagandurgan@qejjyl.com",
+          "email_verified": false,
+          "full_name": "Jennifer Connelly",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "9aa02816-3a1a-454a-b43f-6b37601f8a1e"
+        },
+        "identities": [
+          {
+            "identity_id": "e7869939-033a-4c99-b692-6ca813c2f4f7",
+            "id": "9aa02816-3a1a-454a-b43f-6b37601f8a1e",
+            "user_id": "9aa02816-3a1a-454a-b43f-6b37601f8a1e",
+            "identity_data": {
+              "email": "keagandurgan@qejjyl.com",
+              "email_verified": false,
+              "full_name": "Jennifer Connelly",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "9aa02816-3a1a-454a-b43f-6b37601f8a1e"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T09:45:31.374184899Z",
+            "created_at": "2025-07-16T09:45:31.374234Z",
+            "updated_at": "2025-07-16T09:45:31.374234Z",
+            "email": "keagandurgan@qejjyl.com"
+          }
+        ],
+        "created_at": "2025-07-16T09:45:31.36502Z",
+        "updated_at": "2025-07-16T09:45:32.080593Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T09:45:31.952Z [INFO] - Supabase signup successful for keagandurgan@qejjyl.com. Awaiting verification.
+2025-07-16T09:45:31.961Z [INFO] - Account ID 27 updated to 'pending_verification' in DB.
+2025-07-16T09:45:32.305Z [ERROR] - No message body found for verification.
+{}
+2025-07-16T09:48:47.941Z [INFO] - Database initialized for new account creation.
+2025-07-16T09:48:48.079Z [ERROR] - Could not generate temp email from API.
+{
+  "error": {
+    "message": "Failed to generate temp email: Not Found",
+    "stack": "Error: Failed to generate temp email: Not Found\n    at generateTempEmail (C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:312:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async createAccount (C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:333:17)\n    at async Promise.allSettled (index 0)\n    at async C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:746:13"
+  }
+}
+2025-07-16T09:48:48.092Z [INFO] - Account record created in DB with ID: 28
+{
+  "email": "izaiah35@qejjyl.com",
+  "fullName": "Georgia Mertz"
+}
+2025-07-16T09:48:48.602Z [INFO] - Attempting Supabase signup for izaiah35@qejjyl.com.
+2025-07-16T09:48:49.508Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "27701770-96bc-41aa-96d9-6cc259266ddf",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "izaiah35@qejjyl.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T09:48:49.017442836Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "izaiah35@qejjyl.com",
+          "email_verified": false,
+          "full_name": "Georgia Mertz",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "27701770-96bc-41aa-96d9-6cc259266ddf"
+        },
+        "identities": [
+          {
+            "identity_id": "8cf9821c-faf9-4f84-b1e1-e20b37c57890",
+            "id": "27701770-96bc-41aa-96d9-6cc259266ddf",
+            "user_id": "27701770-96bc-41aa-96d9-6cc259266ddf",
+            "identity_data": {
+              "email": "izaiah35@qejjyl.com",
+              "email_verified": false,
+              "full_name": "Georgia Mertz",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "27701770-96bc-41aa-96d9-6cc259266ddf"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T09:48:49.01307286Z",
+            "created_at": "2025-07-16T09:48:49.013119Z",
+            "updated_at": "2025-07-16T09:48:49.013119Z",
+            "email": "izaiah35@qejjyl.com"
+          }
+        ],
+        "created_at": "2025-07-16T09:48:49.008451Z",
+        "updated_at": "2025-07-16T09:48:49.646345Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T09:48:49.509Z [INFO] - Supabase signup successful for izaiah35@qejjyl.com. Awaiting verification.
+2025-07-16T09:48:49.515Z [INFO] - Account ID 28 updated to 'pending_verification' in DB.
+2025-07-16T09:48:50.533Z [ERROR] - No message body found for verification.
+{}
+2025-07-16T09:59:45.173Z [INFO] - Database initialized for new account creation.
+2025-07-16T09:59:45.262Z [ERROR] - Could not generate temp email from API.
+{
+  "error": {
+    "message": "Failed to generate temp email: Not Found",
+    "stack": "Error: Failed to generate temp email: Not Found\n    at generateTempEmail (C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:312:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async createAccount (C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:333:17)\n    at async Promise.allSettled (index 0)\n    at async C:\\Users\\prash\\DailyQuest\\Emergent\\Mass\\MassReg\\.next\\server\\chunks\\ssr\\[root-of-the-server]__eb3a63d8._.js:756:13"
+  }
+}
+2025-07-16T09:59:45.279Z [INFO] - Account record created in DB with ID: 29
+{
+  "email": "terrencelang19@qejjyl.com",
+  "fullName": "Carla Hane"
+}
+2025-07-16T09:59:45.795Z [INFO] - Attempting Supabase signup for terrencelang19@qejjyl.com.
+2025-07-16T09:59:46.867Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "543b5a0e-72c3-4f3b-9eb1-62e761b4794d",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "terrencelang19@qejjyl.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T09:59:46.373657344Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "terrencelang19@qejjyl.com",
+          "email_verified": false,
+          "full_name": "Carla Hane",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "543b5a0e-72c3-4f3b-9eb1-62e761b4794d"
+        },
+        "identities": [
+          {
+            "identity_id": "397ebd69-19e7-45f6-9f88-d898c88873a8",
+            "id": "543b5a0e-72c3-4f3b-9eb1-62e761b4794d",
+            "user_id": "543b5a0e-72c3-4f3b-9eb1-62e761b4794d",
+            "identity_data": {
+              "email": "terrencelang19@qejjyl.com",
+              "email_verified": false,
+              "full_name": "Carla Hane",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "543b5a0e-72c3-4f3b-9eb1-62e761b4794d"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T09:59:46.366577232Z",
+            "created_at": "2025-07-16T09:59:46.366627Z",
+            "updated_at": "2025-07-16T09:59:46.366627Z",
+            "email": "terrencelang19@qejjyl.com"
+          }
+        ],
+        "created_at": "2025-07-16T09:59:46.35546Z",
+        "updated_at": "2025-07-16T09:59:47.006027Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T09:59:46.868Z [INFO] - Supabase signup successful for terrencelang19@qejjyl.com. Awaiting verification.
+2025-07-16T09:59:46.876Z [INFO] - Account ID 29 updated to 'pending_verification' in DB.
+2025-07-16T09:59:50.525Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-16T09:59:53.769Z [INFO] - Waiting for email delivery... attempt 2
+2025-07-16T09:59:57.016Z [INFO] - Waiting for email delivery... attempt 3
+2025-07-16T10:00:00.251Z [INFO] - Waiting for email delivery... attempt 4
+2025-07-16T10:00:03.509Z [INFO] - Waiting for email delivery... attempt 5
+2025-07-16T10:00:06.758Z [INFO] - Waiting for email delivery... attempt 6
+2025-07-16T10:00:09.995Z [INFO] - Waiting for email delivery... attempt 7
+2025-07-16T10:00:13.240Z [INFO] - Waiting for email delivery... attempt 8
+2025-07-16T10:00:16.487Z [INFO] - Waiting for email delivery... attempt 9
+2025-07-16T10:00:19.758Z [INFO] - Waiting for email delivery... attempt 10
+2025-07-16T10:00:19.759Z [ERROR] - No message body found for verification after waiting.
+{}
+2025-07-16T10:03:42.143Z [INFO] - Database initialized for new account creation.
+2025-07-16T10:03:42.738Z [INFO] - Account record created in DB with ID: 30
+{
+  "email": "ps1llylih8@illubd.com",
+  "fullName": "Denise Welch"
+}
+2025-07-16T10:03:43.247Z [INFO] - Attempting Supabase signup for ps1llylih8@illubd.com.
+2025-07-16T10:03:44.267Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "685fbe61-9edd-4cf5-a0c0-10d9764d50e1",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "ps1llylih8@illubd.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T10:03:43.799274865Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "ps1llylih8@illubd.com",
+          "email_verified": false,
+          "full_name": "Denise Welch",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "685fbe61-9edd-4cf5-a0c0-10d9764d50e1"
+        },
+        "identities": [
+          {
+            "identity_id": "1812e203-37c5-492a-a24a-db409bfba013",
+            "id": "685fbe61-9edd-4cf5-a0c0-10d9764d50e1",
+            "user_id": "685fbe61-9edd-4cf5-a0c0-10d9764d50e1",
+            "identity_data": {
+              "email": "ps1llylih8@illubd.com",
+              "email_verified": false,
+              "full_name": "Denise Welch",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "685fbe61-9edd-4cf5-a0c0-10d9764d50e1"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T10:03:43.793579382Z",
+            "created_at": "2025-07-16T10:03:43.793624Z",
+            "updated_at": "2025-07-16T10:03:43.793624Z",
+            "email": "ps1llylih8@illubd.com"
+          }
+        ],
+        "created_at": "2025-07-16T10:03:43.787957Z",
+        "updated_at": "2025-07-16T10:03:44.414549Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T10:03:44.268Z [INFO] - Supabase signup successful for ps1llylih8@illubd.com. Awaiting verification.
+2025-07-16T10:03:44.279Z [INFO] - Account ID 30 updated to 'pending_verification' in DB.
+2025-07-16T10:03:47.913Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/G7exkXIpHu7EZb1Cn6Pr0oto74I7NFJbNzBB4qAYB1hEoo4zCwupGRf-XxZjJ2FLzfV21xM6KL3bTW-pb5E8kfrQhowwAiZezZyIzGMkj4t2BNfVllkU9RT59SuGO_ZMxorc-81OfyYl6GnzodWVMRGFVqCoohCF981LLh-wn7EflieEG3cSomD8mBIJlHD8jVnTHywWkImeVto67ji2Y6PVWxbNINz6HFMW0qux4EYopJTxnkvI-hxndHWpD9g_a44eaVIhgQpcWlPTxcjEPOxsSrqoboabg7NBit4Q7OO8zVZM4NOvm1OXKFdLs18Il7Q5ljZ00i2An_PmIyYdclHPQSG9uYuVKYgqJdCPk8OeDZtMtnXVdXGAeNIY83PZjyVvNWpsTuOJsmR4mqRkFUgNANUFX_y69DGNG-bJF6P5SX5jSGh6N_50Jirk3CfK1gJUPuQ7496bkTT6WU1csyBsyFk4d88uPHd29sCJN1rLVA
+2025-07-16T10:03:48.912Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
