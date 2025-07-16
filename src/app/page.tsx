@@ -46,7 +46,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Textarea } from '@/components/ui/textarea';
-import { TEMP_MAIL_API_BASE_URL } from '@/lib/constants';
 
 const signupSchema = z.object({
   count: z.coerce.number().min(1, 'At least one account is required.').max(50, 'Maximum 50 accounts at a time.'),
@@ -327,8 +326,7 @@ export default function Home() {
   const handleVerifyClick = async (account: Account) => {
     // This is a simulation. In a real app, we would not have the verification link.
     // We are constructing it based on our mock API's logic.
-    const tempMailApiBase = process.env.NEXT_PUBLIC_TEMP_MAIL_API_BASE_URL || TEMP_MAIL_API_BASE_URL;
-    const response = await fetch(`${tempMailApiBase}/emails/${account.email}/messages`);
+    const response = await fetch(`/api/emails/${account.email}/messages`);
     const messages = await response.json();
     if (messages.length > 0) {
         const body = messages[0].body;
