@@ -1,3 +1,4 @@
+
 import sqlite3 from 'sqlite3';
 import { open, type Database } from 'sqlite';
 import type { Account } from '@/types';
@@ -73,10 +74,10 @@ export async function getVerifiedAccounts(): Promise<Account[]> {
   return db.all<Account[]>('SELECT id, email, full_name, status, created_at FROM accounts WHERE status = ? ORDER BY created_at DESC', 'verified');
 }
 
-export async function getAccountLoginDetails(id: number): Promise<Pick<Account, 'access_token' | 'refresh_token'> | null> {
+export async function getAccountLoginDetails(id: number): Promise<Account | null> {
   const db = await getDb();
-  const account = await db.get<{access_token: string, refresh_token: string}>(
-    'SELECT access_token, refresh_token FROM accounts WHERE id = ?',
+  const account = await db.get<Account>(
+    'SELECT * FROM accounts WHERE id = ?',
     id
   );
   return account || null;

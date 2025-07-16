@@ -33,10 +33,19 @@ import {
 } from '@/components/ui/table';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { Rocket, Bot, LogIn, CheckCircle, XCircle, Clock, Loader2 } from 'lucide-react';
+import { Rocket, Bot, LogIn, CheckCircle, XCircle, Clock, Loader2, Eye, Copy } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
 import type { AssessDomainSuccessLikelihoodOutput } from '@/ai/flows/domain-success-likelihood';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Textarea } from '@/components/ui/textarea';
 
 const signupSchema = z.object({
   count: z.coerce.number().min(1, 'At least one account is required.').max(50, 'Maximum 50 accounts at a time.'),
@@ -138,6 +147,86 @@ function AiDomainChecker() {
     );
 }
 
+function AccountDetailsModal({ accountId, children }: { accountId: number, children: React.ReactNode }) {
+    const { toast } = useToast();
+    const [details, setDetails] = useState<Account | null>(null);
+    const [isLoading, setIsLoading] = useState(false);
+
+    const handleOpen = async (isOpen: boolean) => {
+        if (isOpen && !details) {
+            setIsLoading(true);
+            try {
+                const fetchedDetails = await getLoginDetailsAction(accountId);
+                if (fetchedDetails) {
+                    setDetails(fetchedDetails);
+                } else {
+                    toast({ title: "Error", description: "Could not fetch account details.", variant: "destructive" });
+                }
+            } catch (e) {
+                console.error("Failed to fetch details", e);
+                toast({ title: "Error", description: "Could not fetch account details.", variant: "destructive" });
+            } finally {
+                setIsLoading(false);
+            }
+        }
+    };
+    
+    const copyToClipboard = (text: string, fieldName: string) => {
+        navigator.clipboard.writeText(text);
+        toast({
+            title: "Copied to clipboard",
+            description: `${fieldName} has been copied.`,
+        });
+    };
+
+    return (
+        <Dialog onOpenChange={handleOpen}>
+            <DialogTrigger asChild>
+                {children}
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[625px]">
+                <DialogHeader>
+                    <DialogTitle>Account Details</DialogTitle>
+                    <DialogDescription>
+                        Full credentials for the selected account.
+                    </DialogDescription>
+                </DialogHeader>
+                {isLoading ? (
+                    <div className="flex items-center justify-center p-8">
+                        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                    </div>
+                ) : details ? (
+                    <div className="grid gap-4 py-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="email" className="text-right">Email</Label>
+                            <Input id="email" value={details.email} readOnly className="col-span-3" />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="password" className="text-right">Password</Label>
+                            <div className="col-span-3 relative">
+                                <Input id="password" type="password" value={details.password} readOnly />
+                                <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => copyToClipboard(details.password!, 'Password')}>
+                                    <Copy className="h-4 w-4" />
+                                </Button>
+                            </div>
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="access-token" className="text-right">Access Token</Label>
+                            <Textarea id="access-token" value={details.access_token} readOnly className="col-span-3 h-24" />
+                        </div>
+                         <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="refresh-token" className="text-right">Refresh Token</Label>
+                            <Textarea id="refresh-token" value={details.refresh_token} readOnly className="col-span-3 h-24" />
+                        </div>
+                    </div>
+                ) : (
+                    <p>Could not load account details.</p>
+                )}
+            </DialogContent>
+        </Dialog>
+    )
+}
+
 export default function Home() {
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
@@ -194,8 +283,7 @@ export default function Home() {
             const key = streamEvent.data.email || streamEvent.data.accountId.toString();
             setProgress(prev => ({ ...prev, [key]: streamEvent.data }));
         } else if (streamEvent.type === 'account_created') {
-            setAccounts(prev => [streamEvent.data, ...prev].sort((a,b) => b.id - a.id));
-            fetchAccounts();
+            // No need to setAccounts here, fetchAccounts will be called
         } else if (streamEvent.type === 'all_done') {
             toast({
                 title: "Process Complete",
@@ -211,16 +299,14 @@ export default function Home() {
     };
 
     es.onerror = () => {
-      if (es.readyState === EventSource.CLOSED) {
-         console.log('EventSource closed by server.');
-      } else {
-        toast({
-            title: "Connection Error",
-            description: "Lost connection to the server. Updates may have stopped.",
-            variant: "destructive",
-        });
-        setIsProcessing(false);
-        cleanupEventSource();
+      if (es.readyState !== EventSource.CONNECTING) {
+          toast({
+              title: "Connection Error",
+              description: "Lost connection to the server. Updates may have stopped.",
+              variant: "destructive",
+          });
+          setIsProcessing(false);
+          cleanupEventSource();
       }
     };
     
@@ -234,25 +320,6 @@ export default function Home() {
             variant: "destructive",
         });
         cleanupEventSource();
-    }
-  };
-  
-  const handleLogin = async (accountId: number) => {
-    try {
-        const details = await getLoginDetailsAction(accountId);
-        if (details?.access_token && details?.refresh_token) {
-            const url = `/login-loader.html?access_token=${details.access_token}&refresh_token=${details.refresh_token}`;
-            window.open(url, '_blank');
-        } else {
-            toast({
-                title: "Login Failed",
-                description: "Could not retrieve login tokens for this account.",
-                variant: "destructive",
-            });
-        }
-    } catch (e) {
-        console.error("Login error", e);
-        toast({ title: "Login Error", description: "An error occurred while trying to log in.", variant: "destructive" });
     }
   };
 
@@ -311,7 +378,7 @@ export default function Home() {
                   </CardHeader>
                   <CardContent>
                     <ScrollArea className="h-[240px] pr-4">
-                      {progressArray.length === 0 ? (
+                      {Object.keys(progress).length === 0 ? (
                         <div className="flex items-center justify-center h-full">
                            <p className="text-muted-foreground">Starting workers...</p>
                         </div>
@@ -367,10 +434,12 @@ export default function Home() {
                                                     </Badge>
                                                 </TableCell>
                                                 <TableCell className="text-right">
-                                                    <Button variant="ghost" size="sm" onClick={() => handleLogin(account.id)}>
-                                                        <LogIn className="w-4 h-4 mr-2" />
-                                                        Login
-                                                    </Button>
+                                                   <AccountDetailsModal accountId={account.id}>
+                                                        <Button variant="ghost" size="sm">
+                                                            <Eye className="w-4 h-4 mr-2" />
+                                                            View Details
+                                                        </Button>
+                                                    </AccountDetailsModal>
                                                 </TableCell>
                                             </TableRow>
                                         ))
