@@ -699,3 +699,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
   }
 }
+2025-07-16T06:58:52.143Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:58:52.144Z [INFO] - Generated new account details.
+{
+  "email": "maudietowne@tempinbox.xyz",
+  "fullName": "Tamara Lakin"
+}
+2025-07-16T06:58:52.165Z [INFO] - Account record created in DB with ID: 12
+2025-07-16T06:58:52.168Z [INFO] - Attempting Supabase signup for maudietowne@tempinbox.xyz.
+2025-07-16T06:58:53.234Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "0df4d506-4cc7-40be-a435-f6b635dd9fca",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "maudietowne@tempinbox.xyz",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T06:58:52.507632115Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "maudietowne@tempinbox.xyz",
+          "email_verified": false,
+          "full_name": "Tamara Lakin",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "0df4d506-4cc7-40be-a435-f6b635dd9fca"
+        },
+        "identities": [
+          {
+            "identity_id": "79364df2-28c0-4624-81b5-84bd300a5bc0",
+            "id": "0df4d506-4cc7-40be-a435-f6b635dd9fca",
+            "user_id": "0df4d506-4cc7-40be-a435-f6b635dd9fca",
+            "identity_data": {
+              "email": "maudietowne@tempinbox.xyz",
+              "email_verified": false,
+              "full_name": "Tamara Lakin",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "0df4d506-4cc7-40be-a435-f6b635dd9fca"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T06:58:52.501629603Z",
+            "created_at": "2025-07-16T06:58:52.501677Z",
+            "updated_at": "2025-07-16T06:58:52.501677Z",
+            "email": "maudietowne@tempinbox.xyz"
+          }
+        ],
+        "created_at": "2025-07-16T06:58:52.497123Z",
+        "updated_at": "2025-07-16T06:58:53.178025Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T06:58:53.237Z [INFO] - Supabase signup successful for maudietowne@tempinbox.xyz. Awaiting verification.
+2025-07-16T06:58:53.240Z [INFO] - Simulating email verification by signing in for maudietowne@tempinbox.xyz.
+2025-07-16T06:58:56.575Z [INFO] - Supabase sign-in response received.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T06:58:56.611Z [ERROR] - Failed to create account
+{
+  "accountId": 12,
+  "email": "maudietowne@tempinbox.xyz",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
+  }
+}

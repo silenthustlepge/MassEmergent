@@ -74,15 +74,18 @@ export async function createAccount() {
     
     logger.info(`Simulating email verification by signing in for ${email}.`);
     
-    await delay(3000); 
+    // A small delay can help prevent race conditions where the user isn't fully ready for login.
+    await delay(2000); 
     emitProgress({ accountId, email, status: 'email_received', message: 'Verifying account...' });
 
+    // In this automated flow, a successful sign-in after a sign-up
+    // effectively verifies the account and provides the session.
     const loginResponse = await supabase.auth.signInWithPassword({
         email,
         password,
     });
 
-    logger.info('Supabase sign-in response received.', { response: loginResponse });
+    logger.info('Supabase sign-in response received for verification.', { response: loginResponse });
 
     if (loginResponse.error) {
         throw new Error(`Verification (sign-in) failed: ${loginResponse.error.message}`);
