@@ -1159,3 +1159,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:399:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async startSignupsAction (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:722:9)\n    at async /home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:417:2449\n    at async handleAction (/home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:416:21371)\n    at async renderToHTMLOrFlightImpl (/home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:422:27153)\n    at async doRender (/home/user/studio/node_modules/next/dist/server/base-server.js:1655:34)\n    at async DevServer.renderToResponseWithComponentsImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:1920:28)\n    at async DevServer.renderPageComponent (/home/user/studio/node_modules/next/dist/server/base-server.js:2408:24)\n    at async DevServer.renderToResponseImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:2445:32)\n    at async DevServer.pipeImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:1008:25)\n    at async NextNodeServer.handleCatchallRenderRequest (/home/user/studio/node_modules/next/dist/server/next-server.js:305:17)\n    at async DevServer.handleRequestImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:900:17)\n    at async /home/user/studio/node_modules/next/dist/server/dev/next-dev-server.js:371:20\n    at async Span.traceAsyncFn (/home/user/studio/node_modules/next/dist/trace/trace.js:157:20)\n    at async DevServer.handleRequest (/home/user/studio/node_modules/next/dist/server/dev/next-dev-server.js:368:24)\n    at async invokeRender (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:237:21)\n    at async handleRequest (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:428:24)\n    at async requestHandlerImpl (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:452:13)\n    at async Server.requestListener (/home/user/studio/node_modules/next/dist/server/lib/start-server.js:158:13)"
   }
 }
+2025-07-16T07:17:17.652Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:17:17.657Z [INFO] - Generated new account details.
+{
+  "email": "samantha7@etempmail.com",
+  "fullName": "Elvira Hauck"
+}
+2025-07-16T07:17:17.678Z [INFO] - Account record created in DB with ID: 17
+2025-07-16T07:17:18.180Z [INFO] - Attempting Supabase signup for samantha7@etempmail.com.
+2025-07-16T07:17:19.217Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "ef685c4b-ae0e-495d-8cb6-6efd6d4186f5",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "samantha7@etempmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:17:18.49795124Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "samantha7@etempmail.com",
+          "email_verified": false,
+          "full_name": "Elvira Hauck",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "ef685c4b-ae0e-495d-8cb6-6efd6d4186f5"
+        },
+        "identities": [
+          {
+            "identity_id": "7bf32fe9-56d8-4cbb-ab15-384a2f301cdf",
+            "id": "ef685c4b-ae0e-495d-8cb6-6efd6d4186f5",
+            "user_id": "ef685c4b-ae0e-495d-8cb6-6efd6d4186f5",
+            "identity_data": {
+              "email": "samantha7@etempmail.com",
+              "email_verified": false,
+              "full_name": "Elvira Hauck",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "ef685c4b-ae0e-495d-8cb6-6efd6d4186f5"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:17:18.491831978Z",
+            "created_at": "2025-07-16T07:17:18.491883Z",
+            "updated_at": "2025-07-16T07:17:18.491883Z",
+            "email": "samantha7@etempmail.com"
+          }
+        ],
+        "created_at": "2025-07-16T07:17:18.485365Z",
+        "updated_at": "2025-07-16T07:17:19.163319Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:17:19.218Z [INFO] - Supabase signup successful for samantha7@etempmail.com. Awaiting verification.
+2025-07-16T07:17:19.218Z [INFO] - Simulating email verification by signing in for samantha7@etempmail.com.
+2025-07-16T07:17:21.529Z [INFO] - Supabase sign-in response received for verification.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T07:17:21.561Z [ERROR] - Failed to create account
+{
+  "accountId": 17,
+  "email": "samantha7@etempmail.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:399:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:723:13"
+  }
+}
