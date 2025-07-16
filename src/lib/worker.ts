@@ -34,8 +34,7 @@ async function getAvailableDomains(): Promise<string[]> {
         return domains;
     } catch (error) {
         logger.error('Could not fetch domains from API.', error);
-        // Fallback to a single known-good domain in case of API failure
-        return ['mail-temp.com'];
+        return ['mail-temp.com', 'tempinbox.xyz', 'etempmail.com'];
     }
 }
 
@@ -58,11 +57,12 @@ export async function createAccount() {
     const password = faker.internet.password({ length: 12, prefix: 'aA1!' });
     const fullName = faker.person.fullName();
     
-    // Add account to DB first to get an ID
+    // Start progress with a temporary ID until we get a real one
+    const tempId = Date.now();
+    emitProgress({ accountId: tempId, email, status: 'pending', message: 'Starting...' });
+    
     const pendingAccount = await addAccount({ email, password, full_name: fullName, status: 'pending' });
     accountId = pendingAccount.id;
-    
-    emitProgress({ accountId, email, status: 'pending', message: 'Starting...' });
     
     logger.info(`Account record created in DB with ID: ${accountId}`, { email, fullName });
     
@@ -105,18 +105,23 @@ export async function createAccount() {
     return { success: true, accountId, email };
 
   } catch (error: any) {
+    const errorMessage = error.message || 'An unknown error occurred.';
     const context = { accountId, email };
     logger.error('Failed to create account', error, context);
+    
     if (accountId !== -1) {
       try {
         await updateAccount(accountId, { status: 'failed' });
-        emitProgress({ accountId, email, status: 'failed', message: error.message || 'An unknown error occurred.' });
+        emitProgress({ accountId, email, status: 'failed', message: errorMessage });
       } catch (dbError) {
         logger.error('Failed to update account status to FAILED', dbError, context);
+        // Fallback emit if DB update fails
+        emitProgress({ accountId: accountId || Date.now(), email, status: 'failed', message: `DB update failed: ${dbError}` });
       }
-    } else if (email) {
-        emitProgress({ accountId: Date.now(), email, status: 'failed', message: 'Failed to create DB record.' });
+    } else {
+        // This handles cases where account was never even added to the DB
+        emitProgress({ accountId: Date.now(), email: email || 'unknown', status: 'failed', message: errorMessage });
     }
-    return { success: false, message: error.message };
+    return { success: false, message: errorMessage };
   }
 }

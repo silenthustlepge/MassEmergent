@@ -1640,3 +1640,70 @@
   "error": {}
 }
 2025-07-16T07:48:31.317Z [INFO] - --- Test Finished ---
+2025-07-16T08:03:06.489Z [INFO] - Database initialized for new account creation.
+2025-07-16T08:03:10.930Z [INFO] - Account record created in DB with ID: 23
+{
+  "email": "tiannacartwright@tempinbox.xyz",
+  "fullName": "April Trantow"
+}
+2025-07-16T08:03:11.439Z [INFO] - Attempting Supabase signup for tiannacartwright@tempinbox.xyz.
+2025-07-16T08:03:12.398Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "41e0fcf7-fec6-4b3b-8047-463aea29dc99",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "tiannacartwright@tempinbox.xyz",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T08:03:11.834491014Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "tiannacartwright@tempinbox.xyz",
+          "email_verified": false,
+          "full_name": "April Trantow",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "41e0fcf7-fec6-4b3b-8047-463aea29dc99"
+        },
+        "identities": [
+          {
+            "identity_id": "c1080c6f-5b86-4ca1-aade-cab251dd55b9",
+            "id": "41e0fcf7-fec6-4b3b-8047-463aea29dc99",
+            "user_id": "41e0fcf7-fec6-4b3b-8047-463aea29dc99",
+            "identity_data": {
+              "email": "tiannacartwright@tempinbox.xyz",
+              "email_verified": false,
+              "full_name": "April Trantow",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "41e0fcf7-fec6-4b3b-8047-463aea29dc99"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T08:03:11.826505287Z",
+            "created_at": "2025-07-16T08:03:11.82655Z",
+            "updated_at": "2025-07-16T08:03:11.82655Z",
+            "email": "tiannacartwright@tempinbox.xyz"
+          }
+        ],
+        "created_at": "2025-07-16T08:03:11.819672Z",
+        "updated_at": "2025-07-16T08:03:12.342177Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T08:03:12.400Z [INFO] - Supabase signup successful for tiannacartwright@tempinbox.xyz. Awaiting verification.
+2025-07-16T08:03:12.436Z [INFO] - Account ID 23 updated to 'pending_verification' in DB.
