@@ -10,9 +10,11 @@ import {
   SUPABASE_ANON_KEY,
   APP_REDIRECT_URL,
   TEMP_MAIL_DOMAINS,
+  TEMP_MAIL_API_BASE_URL,
 } from '@/lib/constants';
 import { logger } from '@/lib/logger';
 import {createClient} from '@supabase/supabase-js';
+import puppeteer from 'puppeteer';
 
 const emitProgress = (progress: ProgressUpdate) => {
   const event: StreamEvent = { type: 'progress', data: progress };
@@ -26,6 +28,30 @@ async function generateTempEmail() {
   const domain = TEMP_MAIL_DOMAINS[Math.floor(Math.random() * TEMP_MAIL_DOMAINS.length)];
   return `${name}@${domain}`;
 }
+
+async function openLinkInBrowser(url: string) {
+    let browser;
+    try {
+        logger.info(`Launching headless browser to open: ${url}`);
+        browser = await puppeteer.launch({
+            headless: true,
+            args: ['--no-sandbox', '--disable-setuid-sandbox'], // Required for many server environments
+        });
+        const page = await browser.newPage();
+        await page.goto(url, { waitUntil: 'networkidle2' });
+        logger.info(`Successfully opened URL and page loaded.`);
+        await page.close();
+        await browser.close();
+        logger.info('Headless browser closed.');
+    } catch (error) {
+        logger.error('Error in headless browser operation', error);
+        if (browser) {
+            await browser.close();
+        }
+        throw new Error('Failed to verify email using headless browser.');
+    }
+}
+
 
 export async function createAccount() {
   let accountId: number = -1;
@@ -58,35 +84,54 @@ export async function createAccount() {
         password,
         options: {
             data: { full_name: fullName },
-            // NOTE: This is required by Supabase but not used if email confirmation is off.
             emailRedirectTo: APP_REDIRECT_URL, 
         }
     });
 
-    logger.info('Supabase signup response received.', { response: signupResponse });
-
     if (signupResponse.error) {
         throw new Error(`Signup failed: ${signupResponse.error.message || 'Unknown error'}`);
     }
+    logger.info('Supabase signup successful. Awaiting verification.');
+    emitProgress({ accountId, email, status: 'verification_link_sent', message: 'Verification email sent' });
+
+    // Step 2: Fetch the verification email from the mock API
+    await delay(2000); // Wait for email to "arrive"
+    logger.info(`Fetching verification email for ${email} from mock API.`);
+    const mailApiUrl = `${TEMP_MAIL_API_BASE_URL}/emails/${email}/messages`;
+    const mailResponse = await fetch(mailApiUrl);
+    if (!mailResponse.ok) throw new Error('Failed to fetch from mock mail API.');
+    const emails = await mailResponse.json();
+    if (!emails || emails.length === 0) throw new Error('No email received in mock inbox.');
     
-    // IMPORTANT: This check will now pass because "Confirm email" is disabled in Supabase settings.
-    if (!signupResponse.data.session) {
-        throw new Error("Signup did not return a session object. Please ensure 'Confirm email' is disabled in your Supabase project's auth settings.");
+    const emailBody = emails[0].body;
+    const verificationLinkMatch = emailBody.match(/href="([^"]*app\.emergent\.sh\/activate[^"]*)"/);
+    if (!verificationLinkMatch || !verificationLinkMatch[1]) {
+        throw new Error('Could not find verification link in email body.');
     }
-
-    logger.info(`Supabase signup successful for ${email}. Session created.`);
-    emitProgress({ accountId, email, status: 'verification_link_sent', message: 'Signed up, session created' });
+    const verificationLink = verificationLinkMatch[1];
+    logger.info(`Found verification link: ${verificationLink}`);
     
-    const { access_token: accessToken, refresh_token: refreshToken } = signupResponse.data.session;
+    emitProgress({ accountId, email, status: 'email_received', message: 'Got verification email' });
 
-    if (!accessToken || !refreshToken) {
-        throw new Error('Tokens not found in signup session.');
+    // Step 3: "Click" the link in a headless browser
+    await openLinkInBrowser(verificationLink);
+    emitProgress({ accountId, email, status: 'email_received', message: 'Clicked verification link' });
+    await delay(1000);
+
+    // Step 4: Sign in to get tokens, which now works because the email is confirmed
+    logger.info(`Attempting sign-in for ${email} to get session.`);
+    const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+
+    if (signInError) {
+        throw new Error(`Sign-in after verification failed: ${signInError.message}`);
     }
-    logger.info(`Extracted tokens for ${email}.`);
+    if (!signInData.session) {
+        throw new Error('Sign-in after verification did not return a session.');
+    }
+    logger.info(`Successfully signed in for ${email}.`);
     
-    emitProgress({ accountId, email, status: 'email_received', message: 'Verifying account...' });
-    await delay(1000); // Simulate finalization
-
+    const { access_token: accessToken, refresh_token: refreshToken } = signInData.session;
+    
     await updateAccount(accountId, { status: 'verified', access_token: accessToken, refresh_token: refreshToken });
     logger.info(`Account ID ${accountId} updated to 'verified' in DB.`);
     
