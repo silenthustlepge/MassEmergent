@@ -21,29 +21,26 @@ const emitProgress = (progress: ProgressUpdate) => {
 
 const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
 
-async function getAvailableDomains(): Promise<string[]> {
+
+async function generateTempEmail(): Promise<string> {
     try {
-        const response = await fetch(`${TEMP_MAIL_API_BASE_URL}/domains`);
+        const response = await fetch(`${TEMP_MAIL_API_BASE_URL}/emails`, { method: 'POST' });
         if (!response.ok) {
-            throw new Error(`Failed to fetch domains: ${response.statusText}`);
+            throw new Error(`Failed to generate temp email: ${response.statusText}`);
         }
-        const domains = await response.json();
-        if (!Array.isArray(domains) || domains.length === 0) {
-            throw new Error("No domains returned from API.");
+        const data = await response.json();
+        if (!data.email) {
+            throw new Error("API did not return an email address.");
         }
-        return domains;
+        return data.email;
     } catch (error) {
-        logger.error('Could not fetch domains from API.', error);
-        return ['mail-temp.com', 'tempinbox.xyz', 'etempmail.com'];
+        logger.error('Could not generate temp email from API.', error);
+        // Fallback to old method if API fails
+        const name = faker.internet.userName().toLowerCase().replace(/[^a-z0-9]/g, '');
+        return `${name}@mail-temp.com`;
     }
 }
 
-async function generateTempEmail() {
-  const domains = await getAvailableDomains();
-  const name = faker.internet.userName().toLowerCase().replace(/[^a-z0-9]/g, '');
-  const domain = domains[Math.floor(Math.random() * domains.length)];
-  return `${name}@${domain}`;
-}
 
 export async function createAccount() {
   let accountId: number = -1;
