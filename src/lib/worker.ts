@@ -40,11 +40,12 @@ export async function createAccount() {
     const password = faker.internet.password({ length: 12, prefix: 'aA1!' });
     const fullName = faker.person.fullName();
     
+    emitProgress({ accountId: Date.now(), email, status: 'pending', message: 'Starting...' });
+
     // Add account to DB first to get an ID
     const pendingAccount = await addAccount({ email, password, full_name: fullName, status: 'pending' });
     accountId = pendingAccount.id;
     
-    emitProgress({ accountId, email, status: 'pending', message: 'Starting...' });
     logger.info(`Account record created in DB with ID: ${accountId}`, { email, fullName });
     
     await delay(500);
@@ -60,33 +61,28 @@ export async function createAccount() {
         password,
         options: {
             data: { full_name: fullName },
-            // emailRedirectTo is not needed if email confirmation is off, but doesn't hurt.
             emailRedirectTo: APP_REDIRECT_URL, 
         }
     });
     
     logger.info('Supabase signup response received.', { response: signupResponse });
 
-
     if (signupResponse.error) {
         throw new Error(`Signup failed: ${signupResponse.error.message || 'Unknown error'}`);
     }
     
-    // With email confirmation disabled, the session object will be returned on signup.
-    if (!signupResponse.data.session) {
-        throw new Error('Signup did not return a session object. Please ensure "Confirm email" is disabled in your Supabase project settings.');
+    // With email confirmation enabled, the user object will be returned but session will be null.
+    if (!signupResponse.data.user) {
+        throw new Error('Supabase did not return a user object. Signup may have failed.');
     }
 
-    logger.info(`Supabase signup successful for ${email}. Session obtained.`);
-    emitProgress({ accountId, email, status: 'email_received', message: 'Signup complete' });
+    logger.info(`Supabase signup successful for ${email}. Awaiting verification.`);
+    emitProgress({ accountId, email, status: 'verification_link_sent', message: 'Awaiting verification' });
 
-    const { access_token: accessToken, refresh_token: refreshToken } = signupResponse.data.session;
+    await updateAccount(accountId, { status: 'pending_verification' });
+    logger.info(`Account ID ${accountId} updated to 'pending_verification' in DB.`);
     
-    await updateAccount(accountId, { status: 'verified', access_token: accessToken, refresh_token: refreshToken });
-    logger.info(`Account ID ${accountId} updated to 'verified' in DB.`);
-    
-    const finalAccount = { ...pendingAccount, status: 'verified' as const, access_token: accessToken, refresh_token: refreshToken };
-    emitProgress({ accountId, email, status: 'verified', message: 'Account successfully verified!' });
+    const finalAccount = { ...pendingAccount, status: 'pending_verification' as const };
     eventEmitter.emit('stream', { type: 'account_created', data: finalAccount });
 
     return { success: true, accountId, email };

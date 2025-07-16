@@ -33,7 +33,7 @@ import {
 } from '@/components/ui/table';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { Rocket, Bot, LogIn, CheckCircle, XCircle, Clock, Loader2, Eye, Copy } from 'lucide-react';
+import { Rocket, Bot, LogIn, CheckCircle, XCircle, Clock, Loader2, Eye, Copy, ExternalLink } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
 import type { AssessDomainSuccessLikelihoodOutput } from '@/ai/flows/domain-success-likelihood';
@@ -46,6 +46,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Textarea } from '@/components/ui/textarea';
+import { TEMP_MAIL_API_BASE_URL } from '@/lib/constants';
 
 const signupSchema = z.object({
   count: z.coerce.number().min(1, 'At least one account is required.').max(50, 'Maximum 50 accounts at a time.'),
@@ -57,6 +58,7 @@ const statusConfig: Record<ProgressUpdate['status'], { icon: React.ElementType; 
     verification_link_sent: { icon: Clock, color: 'bg-cyan-500', label: 'Verifying' },
     email_received: { icon: Clock, color: 'bg-teal-500', label: 'Email Received' },
     verified: { icon: CheckCircle, color: 'bg-green-500', label: 'Verified' },
+    pending_verification: { icon: Clock, color: 'bg-yellow-500', label: 'Pending Verification' },
     failed: { icon: XCircle, color: 'bg-red-500', label: 'Failed' },
 };
 
@@ -212,11 +214,11 @@ function AccountDetailsModal({ accountId, children }: { accountId: number, child
                         </div>
                         <div className="grid grid-cols-4 items-center gap-4">
                             <Label htmlFor="access-token" className="text-right">Access Token</Label>
-                            <Textarea id="access-token" value={details.access_token} readOnly className="col-span-3 h-24" />
+                            <Textarea id="access-token" value={details.access_token || 'Verify account to get token.'} readOnly className="col-span-3 h-24" />
                         </div>
                          <div className="grid grid-cols-4 items-center gap-4">
                             <Label htmlFor="refresh-token" className="text-right">Refresh Token</Label>
-                            <Textarea id="refresh-token" value={details.refresh_token} readOnly className="col-span-3 h-24" />
+                            <Textarea id="refresh-token" value={details.refresh_token || 'Verify account to get token.'} readOnly className="col-span-3 h-24" />
                         </div>
                     </div>
                 ) : (
@@ -268,7 +270,6 @@ export default function Home() {
 
   const onStartSubmit = async (data: { count: number }) => {
     cleanupEventSource();
-
     setIsProcessing(true);
     setProgress({});
     
@@ -283,7 +284,7 @@ export default function Home() {
             const key = streamEvent.data.email || streamEvent.data.accountId.toString();
             setProgress(prev => ({ ...prev, [key]: streamEvent.data }));
         } else if (streamEvent.type === 'account_created') {
-            // No need to setAccounts here, fetchAccounts will be called
+             fetchAccounts();
         } else if (streamEvent.type === 'all_done') {
             toast({
                 title: "Process Complete",
@@ -299,9 +300,6 @@ export default function Home() {
     };
 
     es.onerror = () => {
-      // The onclose event is not reliably fired, so we check the readyState.
-      // If the connection is closed by the server, an error is fired.
-      // We only show a toast if the connection was not closed by our own logic (i.e. isProcessing is still true).
       if (es.readyState === EventSource.CLOSED && isProcessing) {
           toast({
               title: "Connection Error",
@@ -325,6 +323,31 @@ export default function Home() {
         cleanupEventSource();
     }
   };
+
+  const handleVerifyClick = async (account: Account) => {
+    // This is a simulation. In a real app, we would not have the verification link.
+    // We are constructing it based on our mock API's logic.
+    const tempMailApiBase = process.env.NEXT_PUBLIC_TEMP_MAIL_API_BASE_URL || TEMP_MAIL_API_BASE_URL;
+    const response = await fetch(`${tempMailApiBase}/emails/${account.email}/messages`);
+    const messages = await response.json();
+    if (messages.length > 0) {
+        const body = messages[0].body;
+        const match = body.match(/href="([^"]+)"/);
+        if (match && match[1]) {
+            const verificationLink = match[1];
+            window.open(verificationLink, '_blank');
+            toast({
+                title: "Verification Started",
+                description: "Please complete the verification in the new tab. This table will refresh shortly.",
+            });
+            // Optimistically update the UI.
+            setTimeout(() => fetchAccounts(), 5000); // Refresh after a delay
+        }
+    } else {
+        toast({ title: "Error", description: "Could not retrieve verification link.", variant: "destructive" });
+    }
+  };
+
 
   const progressArray = useMemo(() => {
       return Object.values(progress).filter(p => p.status !== 'verified').sort((a,b) => a.accountId - b.accountId);
@@ -381,13 +404,8 @@ export default function Home() {
                   </CardHeader>
                   <CardContent>
                     <ScrollArea className="h-[240px] pr-4">
-                      {progressArray.length === 0 ? (
-                        <div className="flex items-center justify-center h-full">
-                           <p className="text-muted-foreground">Starting workers...</p>
-                        </div>
-                      ) : (
-                        <div className="space-y-4">
-                          {progressArray.map(p => {
+                       <div className="space-y-4">
+                          {progressArray.length > 0 ? progressArray.map(p => {
                             const statusInfo = statusConfig[p.status] || statusConfig.pending;
                             const progressValue = (Object.keys(statusConfig).indexOf(p.status) / (Object.keys(statusConfig).length - 2)) * 100;
                             return (
@@ -399,9 +417,12 @@ export default function Home() {
                                 <Progress value={p.status === 'failed' ? 100 : progressValue} className={p.status === 'failed' ? '[&>div]:bg-destructive' : ''} />
                               </div>
                             )
-                          })}
+                          }) : (
+                             <div className="flex items-center justify-center h-full">
+                               <p className="text-muted-foreground">Starting workers...</p>
+                            </div>
+                          )}
                         </div>
-                      )}
                     </ScrollArea>
                   </CardContent>
                 </Card>
@@ -409,9 +430,9 @@ export default function Home() {
                 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Verified Accounts</CardTitle>
+                        <CardTitle>Generated Accounts</CardTitle>
                         <CardDescription>
-                           List of all successfully created and verified accounts.
+                           List of all created accounts. Verify them to get login details.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -432,24 +453,37 @@ export default function Home() {
                                                 <TableCell className="font-medium">{account.email}</TableCell>
                                                 <TableCell>{account.full_name}</TableCell>
                                                 <TableCell>
-                                                    <Badge variant={account.status === 'verified' ? 'default' : 'destructive'} className={account.status === 'verified' ? 'bg-green-500/20 text-green-700 dark:bg-green-500/20 dark:text-green-400' : ''}>
-                                                        {account.status}
+                                                    <Badge 
+                                                        variant={account.status === 'verified' ? 'default' : (account.status === 'pending_verification' ? 'secondary' : 'destructive')} 
+                                                        className={
+                                                            account.status === 'verified' ? 'bg-green-500/20 text-green-700 dark:bg-green-500/20 dark:text-green-400' :
+                                                            (account.status === 'pending_verification' ? 'bg-yellow-500/20 text-yellow-700 dark:bg-yellow-500/20 dark:text-yellow-400' : '')
+                                                        }
+                                                    >
+                                                        {account.status.replace('_', ' ')}
                                                     </Badge>
                                                 </TableCell>
                                                 <TableCell className="text-right">
-                                                   <AccountDetailsModal accountId={account.id}>
-                                                        <Button variant="ghost" size="sm">
-                                                            <Eye className="w-4 h-4 mr-2" />
-                                                            View Details
+                                                    {account.status === 'pending_verification' ? (
+                                                        <Button variant="outline" size="sm" onClick={() => handleVerifyClick(account)}>
+                                                            <ExternalLink className="w-4 h-4 mr-2" />
+                                                            Verify
                                                         </Button>
-                                                    </AccountDetailsModal>
+                                                    ) : account.status === 'verified' ? (
+                                                       <AccountDetailsModal accountId={account.id}>
+                                                            <Button variant="ghost" size="sm">
+                                                                <Eye className="w-4 h-4 mr-2" />
+                                                                View Details
+                                                            </Button>
+                                                        </AccountDetailsModal>
+                                                    ) : null}
                                                 </TableCell>
                                             </TableRow>
                                         ))
                                     ) : (
                                         <TableRow>
                                             <TableCell colSpan={4} className="text-center text-muted-foreground">
-                                                No verified accounts yet.
+                                                No accounts created yet.
                                             </TableCell>
                                         </TableRow>
                                     )}

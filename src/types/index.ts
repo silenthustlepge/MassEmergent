@@ -1,9 +1,10 @@
+
 export interface Account {
   id: number;
   email: string;
   password?: string;
   full_name: string;
-  status: 'pending' | 'verified' | 'failed';
+  status: 'pending' | 'pending_verification' | 'verified' | 'failed';
   access_token?: string;
   refresh_token?: string;
   created_at: string;
@@ -14,6 +15,7 @@ export type ProgressStatus =
   | 'credentials_generated'
   | 'verification_link_sent'
   | 'email_received'
+  | 'pending_verification'
   | 'verified'
   | 'failed';
 

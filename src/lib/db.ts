@@ -71,7 +71,7 @@ export async function updateAccount(
 
 export async function getVerifiedAccounts(): Promise<Account[]> {
   const db = await getDb();
-  return db.all<Account[]>('SELECT id, email, full_name, status, created_at FROM accounts WHERE status = ? ORDER BY created_at DESC', 'verified');
+  return db.all<Account[]>('SELECT id, email, full_name, status, created_at FROM accounts ORDER BY created_at DESC');
 }
 
 export async function getAccountLoginDetails(id: number): Promise<Account | null> {
