@@ -607,3 +607,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
   }
 }
+2025-07-16T06:56:30.985Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:56:30.992Z [INFO] - Generated new account details.
+{
+  "email": "filomenahamill45@temp-mail.live",
+  "fullName": "Simon Dietrich-Miller Sr."
+}
+2025-07-16T06:56:31.015Z [INFO] - Account record created in DB with ID: 11
+2025-07-16T06:56:31.015Z [INFO] - Attempting Supabase signup for filomenahamill45@temp-mail.live.
+2025-07-16T06:56:31.934Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "ca8851e2-3ccb-4f7a-9397-2f64a87eb516",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "filomenahamill45@temp-mail.live",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T06:56:31.243499173Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "filomenahamill45@temp-mail.live",
+          "email_verified": false,
+          "full_name": "Simon Dietrich-Miller Sr.",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "ca8851e2-3ccb-4f7a-9397-2f64a87eb516"
+        },
+        "identities": [
+          {
+            "identity_id": "6f9e099b-71e9-4376-9b3d-6923c6deea2b",
+            "id": "ca8851e2-3ccb-4f7a-9397-2f64a87eb516",
+            "user_id": "ca8851e2-3ccb-4f7a-9397-2f64a87eb516",
+            "identity_data": {
+              "email": "filomenahamill45@temp-mail.live",
+              "email_verified": false,
+              "full_name": "Simon Dietrich-Miller Sr.",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "ca8851e2-3ccb-4f7a-9397-2f64a87eb516"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T06:56:31.238919437Z",
+            "created_at": "2025-07-16T06:56:31.238967Z",
+            "updated_at": "2025-07-16T06:56:31.238967Z",
+            "email": "filomenahamill45@temp-mail.live"
+          }
+        ],
+        "created_at": "2025-07-16T06:56:31.234555Z",
+        "updated_at": "2025-07-16T06:56:31.88631Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T06:56:31.935Z [INFO] - Supabase signup successful for filomenahamill45@temp-mail.live. Awaiting verification.
+2025-07-16T06:56:31.935Z [INFO] - Simulating email verification by signing in for filomenahamill45@temp-mail.live.
+2025-07-16T06:56:35.250Z [INFO] - Supabase sign-in response received.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T06:56:35.321Z [ERROR] - Failed to create account
+{
+  "accountId": 11,
+  "email": "filomenahamill45@temp-mail.live",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
+  }
+}
