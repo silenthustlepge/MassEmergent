@@ -1781,3 +1781,70 @@
 }
 2025-07-16T08:18:16.539Z [INFO] - Supabase signup successful for dexterfunk@mail-temp.com. Awaiting verification.
 2025-07-16T08:18:16.570Z [INFO] - Account ID 24 updated to 'pending_verification' in DB.
+2025-07-16T08:25:11.187Z [INFO] - Database initialized for new account creation.
+2025-07-16T08:25:15.848Z [INFO] - Account record created in DB with ID: 25
+{
+  "email": "horacebradtke57@qejjyl.com",
+  "fullName": "Victoria Lemke"
+}
+2025-07-16T08:25:16.367Z [INFO] - Attempting Supabase signup for horacebradtke57@qejjyl.com.
+2025-07-16T08:25:17.558Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "64a8e636-4a20-4c63-b807-93f7b971e24b",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "horacebradtke57@qejjyl.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T08:25:16.863794166Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "horacebradtke57@qejjyl.com",
+          "email_verified": false,
+          "full_name": "Victoria Lemke",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "64a8e636-4a20-4c63-b807-93f7b971e24b"
+        },
+        "identities": [
+          {
+            "identity_id": "675c637f-28e7-45d3-8173-4eaf01819d94",
+            "id": "64a8e636-4a20-4c63-b807-93f7b971e24b",
+            "user_id": "64a8e636-4a20-4c63-b807-93f7b971e24b",
+            "identity_data": {
+              "email": "horacebradtke57@qejjyl.com",
+              "email_verified": false,
+              "full_name": "Victoria Lemke",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "64a8e636-4a20-4c63-b807-93f7b971e24b"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T08:25:16.858721806Z",
+            "created_at": "2025-07-16T08:25:16.858769Z",
+            "updated_at": "2025-07-16T08:25:16.858769Z",
+            "email": "horacebradtke57@qejjyl.com"
+          }
+        ],
+        "created_at": "2025-07-16T08:25:16.852984Z",
+        "updated_at": "2025-07-16T08:25:17.505897Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T08:25:17.560Z [INFO] - Supabase signup successful for horacebradtke57@qejjyl.com. Awaiting verification.
+2025-07-16T08:25:17.667Z [INFO] - Account ID 25 updated to 'pending_verification' in DB.
