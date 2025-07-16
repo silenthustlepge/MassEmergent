@@ -1607,3 +1607,36 @@
   "error": {}
 }
 2025-07-16T07:27:07.704Z [INFO] - --- Test Finished ---
+2025-07-16T07:48:16.846Z [INFO] - --- Starting Account Creation Test ---
+2025-07-16T07:48:16.872Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:48:16.941Z [INFO] - Account record created in DB with ID: 22
+{
+  "email": "dixielemke6@tempinbox.xyz",
+  "fullName": "Johnny Rogahn"
+}
+2025-07-16T07:48:17.463Z [INFO] - Attempting Supabase signup for dixielemke6@tempinbox.xyz.
+2025-07-16T07:48:18.469Z [INFO] - Supabase signup successful. Awaiting verification.
+2025-07-16T07:48:20.470Z [INFO] - Fetching verification email for dixielemke6@tempinbox.xyz from mock API.
+2025-07-16T07:48:31.165Z [INFO] - Found verification link: https://app.emergent.sh/activate?token=729be362-484a-4c36-8b00-4db80afad170&type=email
+2025-07-16T07:48:31.169Z [INFO] - Launching headless browser to open: https://app.emergent.sh/activate?token=729be362-484a-4c36-8b00-4db80afad170&type=email
+2025-07-16T07:48:31.251Z [ERROR] - Error in headless browser operation
+{
+  "error": {
+    "message": "Failed to launch the browser process!\n/home/user/.cache/puppeteer/chrome/linux-127.0.6533.88/chrome-linux64/chrome: error while loading shared libraries: libgobject-2.0.so.0: cannot open shared object file: No such file or directory\n\n\nTROUBLESHOOTING: https://pptr.dev/troubleshooting\n",
+    "stack": "Error: Failed to launch the browser process!\n/home/user/.cache/puppeteer/chrome/linux-127.0.6533.88/chrome-linux64/chrome: error while loading shared libraries: libgobject-2.0.so.0: cannot open shared object file: No such file or directory\n\n\nTROUBLESHOOTING: https://pptr.dev/troubleshooting\n\n    at Interface.onClose (/home/user/studio/node_modules/@puppeteer/browsers/src/launch.ts:436:11)\n    at Interface.emit (node:events:536:35)\n    at Interface.close (node:internal/readline/interface:527:10)\n    at Socket.onend (node:internal/readline/interface:253:10)\n    at Socket.emit (node:events:536:35)\n    at endReadableNT (node:internal/streams/readable:1698:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)"
+  }
+}
+2025-07-16T07:48:31.275Z [ERROR] - Failed to create account
+{
+  "accountId": 22,
+  "email": "dixielemke6@tempinbox.xyz",
+  "error": {
+    "message": "Failed to verify email using headless browser.",
+    "stack": "Error: Failed to verify email using headless browser.\n    at openLinkInBrowser (/home/user/studio/src/lib/worker.ts:51:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async createAccount (/home/user/studio/src/lib/worker.ts:117:5)\n    at async runTest (/home/user/studio/src/lib/test-worker.ts:10:20)"
+  }
+}
+2025-07-16T07:48:31.312Z [ERROR] - --- Test Account Creation FAILED ---
+{
+  "error": {}
+}
+2025-07-16T07:48:31.317Z [INFO] - --- Test Finished ---

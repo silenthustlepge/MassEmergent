@@ -14,7 +14,6 @@ import {
 } from '@/lib/constants';
 import { logger } from '@/lib/logger';
 import {createClient} from '@supabase/supabase-js';
-import puppeteer from 'puppeteer';
 
 const emitProgress = (progress: ProgressUpdate) => {
   const event: StreamEvent = { type: 'progress', data: progress };
@@ -29,30 +28,6 @@ async function generateTempEmail() {
   return `${name}@${domain}`;
 }
 
-async function openLinkInBrowser(url: string) {
-    let browser;
-    try {
-        logger.info(`Launching headless browser to open: ${url}`);
-        browser = await puppeteer.launch({
-            headless: true,
-            args: ['--no-sandbox', '--disable-setuid-sandbox'], // Required for many server environments
-        });
-        const page = await browser.newPage();
-        await page.goto(url, { waitUntil: 'networkidle2' });
-        logger.info(`Successfully opened URL and page loaded.`);
-        await page.close();
-        await browser.close();
-        logger.info('Headless browser closed.');
-    } catch (error) {
-        logger.error('Error in headless browser operation', error);
-        if (browser) {
-            await browser.close();
-        }
-        throw new Error('Failed to verify email using headless browser.');
-    }
-}
-
-
 export async function createAccount() {
   let accountId: number = -1;
   let email: string = '';
@@ -65,11 +40,12 @@ export async function createAccount() {
     const password = faker.internet.password({ length: 12, prefix: 'aA1!' });
     const fullName = faker.person.fullName();
     
-    const account = await addAccount({ email, password, full_name: fullName, status: 'pending' });
-    accountId = account.id;
-    logger.info(`Account record created in DB with ID: ${accountId}`, { email, fullName });
-
+    // Add account to DB first to get an ID
+    const pendingAccount = await addAccount({ email, password, full_name: fullName, status: 'pending' });
+    accountId = pendingAccount.id;
+    
     emitProgress({ accountId, email, status: 'pending', message: 'Starting...' });
+    logger.info(`Account record created in DB with ID: ${accountId}`, { email, fullName });
     
     await delay(500);
 
@@ -84,58 +60,32 @@ export async function createAccount() {
         password,
         options: {
             data: { full_name: fullName },
+            // emailRedirectTo is not needed if email confirmation is off, but doesn't hurt.
             emailRedirectTo: APP_REDIRECT_URL, 
         }
     });
+    
+    logger.info('Supabase signup response received.', { response: signupResponse });
+
 
     if (signupResponse.error) {
         throw new Error(`Signup failed: ${signupResponse.error.message || 'Unknown error'}`);
     }
-    logger.info('Supabase signup successful. Awaiting verification.');
-    emitProgress({ accountId, email, status: 'verification_link_sent', message: 'Verification email sent' });
-
-    // Step 2: Fetch the verification email from the mock API
-    await delay(2000); // Wait for email to "arrive"
-    logger.info(`Fetching verification email for ${email} from mock API.`);
-    const mailApiUrl = `${TEMP_MAIL_API_BASE_URL}/emails/${email}/messages`;
-    const mailResponse = await fetch(mailApiUrl);
-    if (!mailResponse.ok) throw new Error('Failed to fetch from mock mail API.');
-    const emails = await mailResponse.json();
-    if (!emails || emails.length === 0) throw new Error('No email received in mock inbox.');
     
-    const emailBody = emails[0].body;
-    const verificationLinkMatch = emailBody.match(/href="([^"]*app\.emergent\.sh\/activate[^"]*)"/);
-    if (!verificationLinkMatch || !verificationLinkMatch[1]) {
-        throw new Error('Could not find verification link in email body.');
+    // With email confirmation disabled, the session object will be returned on signup.
+    if (!signupResponse.data.session) {
+        throw new Error('Signup did not return a session object. Please ensure "Confirm email" is disabled in your Supabase project settings.');
     }
-    const verificationLink = verificationLinkMatch[1];
-    logger.info(`Found verification link: ${verificationLink}`);
-    
-    emitProgress({ accountId, email, status: 'email_received', message: 'Got verification email' });
 
-    // Step 3: "Click" the link in a headless browser
-    await openLinkInBrowser(verificationLink);
-    emitProgress({ accountId, email, status: 'email_received', message: 'Clicked verification link' });
-    await delay(1000);
+    logger.info(`Supabase signup successful for ${email}. Session obtained.`);
+    emitProgress({ accountId, email, status: 'email_received', message: 'Signup complete' });
 
-    // Step 4: Sign in to get tokens, which now works because the email is confirmed
-    logger.info(`Attempting sign-in for ${email} to get session.`);
-    const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({ email, password });
-
-    if (signInError) {
-        throw new Error(`Sign-in after verification failed: ${signInError.message}`);
-    }
-    if (!signInData.session) {
-        throw new Error('Sign-in after verification did not return a session.');
-    }
-    logger.info(`Successfully signed in for ${email}.`);
-    
-    const { access_token: accessToken, refresh_token: refreshToken } = signInData.session;
+    const { access_token: accessToken, refresh_token: refreshToken } = signupResponse.data.session;
     
     await updateAccount(accountId, { status: 'verified', access_token: accessToken, refresh_token: refreshToken });
     logger.info(`Account ID ${accountId} updated to 'verified' in DB.`);
     
-    const finalAccount = { ...account, status: 'verified' as const, access_token: accessToken, refresh_token: refreshToken };
+    const finalAccount = { ...pendingAccount, status: 'verified' as const, access_token: accessToken, refresh_token: refreshToken };
     emitProgress({ accountId, email, status: 'verified', message: 'Account successfully verified!' });
     eventEmitter.emit('stream', { type: 'account_created', data: finalAccount });
 
@@ -144,7 +94,7 @@ export async function createAccount() {
   } catch (error: any) {
     const context = { accountId, email };
     logger.error('Failed to create account', error, context);
-    if (accountId !== -1 && email) {
+    if (accountId !== -1) {
       try {
         await updateAccount(accountId, { status: 'failed' });
         emitProgress({ accountId, email, status: 'failed', message: error.message || 'An unknown error occurred.' });
@@ -152,8 +102,8 @@ export async function createAccount() {
         logger.error('Failed to update account status to FAILED', dbError, context);
       }
     } else if (email) {
-        // Handle case where DB insert failed
         emitProgress({ accountId: Date.now(), email, status: 'failed', message: 'Failed to create DB record.' });
     }
+    return { success: false, message: error.message };
   }
 }
