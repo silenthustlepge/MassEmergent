@@ -1067,3 +1067,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:401:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async startSignupsAction (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:724:9)\n    at async /home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:417:2449\n    at async handleAction (/home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:416:21371)\n    at async renderToHTMLOrFlightImpl (/home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:422:27153)\n    at async doRender (/home/user/studio/node_modules/next/dist/server/base-server.js:1655:34)\n    at async DevServer.renderToResponseWithComponentsImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:1920:28)\n    at async DevServer.renderPageComponent (/home/user/studio/node_modules/next/dist/server/base-server.js:2408:24)\n    at async DevServer.renderToResponseImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:2445:32)\n    at async DevServer.pipeImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:1008:25)\n    at async NextNodeServer.handleCatchallRenderRequest (/home/user/studio/node_modules/next/dist/server/next-server.js:305:17)\n    at async DevServer.handleRequestImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:900:17)\n    at async /home/user/studio/node_modules/next/dist/server/dev/next-dev-server.js:371:20\n    at async Span.traceAsyncFn (/home/user/studio/node_modules/next/dist/trace/trace.js:157:20)\n    at async DevServer.handleRequest (/home/user/studio/node_modules/next/dist/server/dev/next-dev-server.js:368:24)\n    at async invokeRender (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:237:21)\n    at async handleRequest (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:428:24)\n    at async requestHandlerImpl (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:452:13)\n    at async Server.requestListener (/home/user/studio/node_modules/next/dist/server/lib/start-server.js:158:13)"
   }
 }
+2025-07-16T07:15:58.124Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:15:58.131Z [INFO] - Generated new account details.
+{
+  "email": "tillmanwisozk11@etempmail.com",
+  "fullName": "Lana Kovacek"
+}
+2025-07-16T07:15:58.150Z [INFO] - Account record created in DB with ID: 16
+2025-07-16T07:15:58.653Z [INFO] - Attempting Supabase signup for tillmanwisozk11@etempmail.com.
+2025-07-16T07:15:59.716Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "9ede4576-d059-4c63-b8d1-ab78e93add3f",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "tillmanwisozk11@etempmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:15:59.009460166Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "tillmanwisozk11@etempmail.com",
+          "email_verified": false,
+          "full_name": "Lana Kovacek",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "9ede4576-d059-4c63-b8d1-ab78e93add3f"
+        },
+        "identities": [
+          {
+            "identity_id": "9d6a4956-c316-4509-b3aa-10377e44dabb",
+            "id": "9ede4576-d059-4c63-b8d1-ab78e93add3f",
+            "user_id": "9ede4576-d059-4c63-b8d1-ab78e93add3f",
+            "identity_data": {
+              "email": "tillmanwisozk11@etempmail.com",
+              "email_verified": false,
+              "full_name": "Lana Kovacek",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "9ede4576-d059-4c63-b8d1-ab78e93add3f"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:15:59.00572276Z",
+            "created_at": "2025-07-16T07:15:59.005768Z",
+            "updated_at": "2025-07-16T07:15:59.005768Z",
+            "email": "tillmanwisozk11@etempmail.com"
+          }
+        ],
+        "created_at": "2025-07-16T07:15:59.001739Z",
+        "updated_at": "2025-07-16T07:15:59.661099Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:15:59.717Z [INFO] - Supabase signup successful for tillmanwisozk11@etempmail.com. Awaiting verification.
+2025-07-16T07:15:59.717Z [INFO] - Simulating email verification by signing in for tillmanwisozk11@etempmail.com.
+2025-07-16T07:16:02.053Z [INFO] - Supabase sign-in response received for verification.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T07:16:02.786Z [ERROR] - Failed to create account
+{
+  "accountId": 16,
+  "email": "tillmanwisozk11@etempmail.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:399:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async startSignupsAction (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:722:9)\n    at async /home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:417:2449\n    at async handleAction (/home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:416:21371)\n    at async renderToHTMLOrFlightImpl (/home/user/studio/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js:422:27153)\n    at async doRender (/home/user/studio/node_modules/next/dist/server/base-server.js:1655:34)\n    at async DevServer.renderToResponseWithComponentsImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:1920:28)\n    at async DevServer.renderPageComponent (/home/user/studio/node_modules/next/dist/server/base-server.js:2408:24)\n    at async DevServer.renderToResponseImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:2445:32)\n    at async DevServer.pipeImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:1008:25)\n    at async NextNodeServer.handleCatchallRenderRequest (/home/user/studio/node_modules/next/dist/server/next-server.js:305:17)\n    at async DevServer.handleRequestImpl (/home/user/studio/node_modules/next/dist/server/base-server.js:900:17)\n    at async /home/user/studio/node_modules/next/dist/server/dev/next-dev-server.js:371:20\n    at async Span.traceAsyncFn (/home/user/studio/node_modules/next/dist/trace/trace.js:157:20)\n    at async DevServer.handleRequest (/home/user/studio/node_modules/next/dist/server/dev/next-dev-server.js:368:24)\n    at async invokeRender (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:237:21)\n    at async handleRequest (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:428:24)\n    at async requestHandlerImpl (/home/user/studio/node_modules/next/dist/server/lib/router-server.js:452:13)\n    at async Server.requestListener (/home/user/studio/node_modules/next/dist/server/lib/start-server.js:158:13)"
+  }
+}

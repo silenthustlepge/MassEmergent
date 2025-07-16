@@ -299,7 +299,10 @@ export default function Home() {
     };
 
     es.onerror = () => {
-      if (es.readyState !== EventSource.CONNECTING) {
+      // The onclose event is not reliably fired, so we check the readyState.
+      // If the connection is closed by the server, an error is fired.
+      // We only show a toast if the connection was not closed by our own logic (i.e. isProcessing is still true).
+      if (es.readyState === EventSource.CLOSED && isProcessing) {
           toast({
               title: "Connection Error",
               description: "Lost connection to the server. Updates may have stopped.",
@@ -378,7 +381,7 @@ export default function Home() {
                   </CardHeader>
                   <CardContent>
                     <ScrollArea className="h-[240px] pr-4">
-                      {Object.keys(progress).length === 0 ? (
+                      {progressArray.length === 0 ? (
                         <div className="flex items-center justify-center h-full">
                            <p className="text-muted-foreground">Starting workers...</p>
                         </div>
