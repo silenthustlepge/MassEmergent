@@ -515,3 +515,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
   }
 }
+2025-07-16T06:54:26.349Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:54:26.354Z [INFO] - Generated new account details.
+{
+  "email": "aaron77@etempmail.com",
+  "fullName": "Lorena Marvin DVM"
+}
+2025-07-16T06:54:26.376Z [INFO] - Account record created in DB with ID: 10
+2025-07-16T06:54:26.379Z [INFO] - Attempting Supabase signup for aaron77@etempmail.com.
+2025-07-16T06:54:27.456Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "ba339235-dbc0-404f-9d6b-6d156527bfb3",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "aaron77@etempmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T06:54:26.747918349Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "aaron77@etempmail.com",
+          "email_verified": false,
+          "full_name": "Lorena Marvin DVM",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "ba339235-dbc0-404f-9d6b-6d156527bfb3"
+        },
+        "identities": [
+          {
+            "identity_id": "4272afa2-96c2-4d63-b2b2-9852041fd23a",
+            "id": "ba339235-dbc0-404f-9d6b-6d156527bfb3",
+            "user_id": "ba339235-dbc0-404f-9d6b-6d156527bfb3",
+            "identity_data": {
+              "email": "aaron77@etempmail.com",
+              "email_verified": false,
+              "full_name": "Lorena Marvin DVM",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "ba339235-dbc0-404f-9d6b-6d156527bfb3"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T06:54:26.739087416Z",
+            "created_at": "2025-07-16T06:54:26.739133Z",
+            "updated_at": "2025-07-16T06:54:26.739133Z",
+            "email": "aaron77@etempmail.com"
+          }
+        ],
+        "created_at": "2025-07-16T06:54:26.732157Z",
+        "updated_at": "2025-07-16T06:54:27.405947Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T06:54:27.457Z [INFO] - Supabase signup successful for aaron77@etempmail.com. Awaiting verification.
+2025-07-16T06:54:27.457Z [INFO] - Simulating email verification by signing in for aaron77@etempmail.com.
+2025-07-16T06:54:30.779Z [INFO] - Supabase sign-in response received.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T06:54:30.849Z [ERROR] - Failed to create account
+{
+  "accountId": 10,
+  "email": "aaron77@etempmail.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
+  }
+}
