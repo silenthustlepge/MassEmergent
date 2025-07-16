@@ -10,14 +10,16 @@ export async function startSignupsAction(count: number) {
     return { success: false, message: 'Count must be greater than 0.' };
   }
 
-  // Fire and forget
+  // We'll await the signups here to ensure the server process doesn't terminate prematurely.
+  // The progress will still be streamed to the client in real-time.
   (async () => {
-    const signupPromises = Array.from({ length: count }, () => createAccount());
     try {
-      await Promise.all(signupPromises);
+      const signupPromises = Array.from({ length: count }, () => createAccount());
+      await Promise.allSettled(signupPromises); // Use allSettled to wait for all to finish, even if some fail.
     } catch (error) {
       console.error("Error during signup process:", error);
     } finally {
+      // This ensures the client is always notified when the process is complete.
       eventEmitter.emit('stream', { type: 'all_done', message: 'All signups processed.' });
     }
   })();

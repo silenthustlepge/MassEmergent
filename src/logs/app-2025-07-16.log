@@ -1,0 +1,19 @@
+2025-07-16T06:32:22.630Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:32:22.640Z [INFO] - Generated new account details.
+{
+  "email": "angelo90@mail-catch.com",
+  "fullName": "Arnold Runte"
+}
+2025-07-16T06:32:22.667Z [INFO] - Account record created in DB with ID: 2
+2025-07-16T06:32:22.668Z [INFO] - Attempting Supabase signup for angelo90@mail-catch.com.
+2025-07-16T06:32:23.768Z [INFO] - Supabase signup successful for angelo90@mail-catch.com. Awaiting verification.
+2025-07-16T06:32:23.770Z [INFO] - Simulating email verification by signing in for angelo90@mail-catch.com.
+2025-07-16T06:32:26.096Z [ERROR] - Failed to create account
+{
+  "accountId": 2,
+  "email": "angelo90@mail-catch.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:432:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.all (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:737:13"
+  }
+}
