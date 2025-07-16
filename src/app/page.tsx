@@ -33,7 +33,7 @@ import {
 } from '@/components/ui/table';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
-import { Rocket, Bot, LogIn, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { Rocket, Bot, LogIn, CheckCircle, XCircle, Clock, Loader2 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
 import type { AssessDomainSuccessLikelihoodOutput } from '@/ai/flows/domain-success-likelihood';
@@ -141,7 +141,7 @@ function AiDomainChecker() {
 export default function Home() {
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
-  const [progress, setProgress] = useState<Record<number, ProgressUpdate>>({});
+  const [progress, setProgress] = useState<Record<string, ProgressUpdate>>({});
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [eventSource, setEventSource] = useState<EventSource | null>(null);
 
@@ -172,20 +172,17 @@ export default function Home() {
   }, [eventSource]);
 
   useEffect(() => {
-    // This is a cleanup effect to ensure the connection is closed when the component unmounts.
     return () => {
       cleanupEventSource();
     };
   }, [cleanupEventSource]);
 
   const onStartSubmit = async (data: { count: number }) => {
-    // Close any existing connection before starting a new one.
     cleanupEventSource();
 
     setIsProcessing(true);
     setProgress({});
     
-    // Establish the event source connection FIRST.
     const es = new EventSource('/api/stream-progress');
     setEventSource(es);
 
@@ -194,10 +191,11 @@ export default function Home() {
         const streamEvent: StreamEvent = JSON.parse(event.data);
       
         if (streamEvent.type === 'progress') {
-            setProgress(prev => ({ ...prev, [streamEvent.data.accountId]: streamEvent.data }));
+            const key = streamEvent.data.email || streamEvent.data.accountId.toString();
+            setProgress(prev => ({ ...prev, [key]: streamEvent.data }));
         } else if (streamEvent.type === 'account_created') {
             setAccounts(prev => [streamEvent.data, ...prev].sort((a,b) => b.id - a.id));
-            fetchAccounts(); // Re-fetch to get the latest state
+            fetchAccounts();
         } else if (streamEvent.type === 'all_done') {
             toast({
                 title: "Process Complete",
@@ -213,12 +211,10 @@ export default function Home() {
     };
 
     es.onerror = () => {
-      // The 'onerror' handler is often triggered when the connection is closed intentionally.
-      // We only want to show an error if the processing was not expected to be finished.
       if (isProcessing) {
         toast({
           title: "Connection Error",
-          description: "Lost connection to the server. Please try again.",
+          description: "Lost connection to the server. Updates have stopped.",
           variant: "destructive",
         });
         setIsProcessing(false);
@@ -226,7 +222,6 @@ export default function Home() {
       cleanupEventSource();
     };
     
-    // Now, call the action to start the process on the backend.
     const startResponse = await startSignupsAction(data.count);
     
     if (!startResponse.success) {
@@ -293,7 +288,12 @@ export default function Home() {
                         </CardContent>
                         <CardFooter>
                             <Button type="submit" className="w-full" disabled={isProcessing}>
-                                {isProcessing ? 'Processing...' : 'Begin Signup Process'}
+                                {isProcessing ? (
+                                    <>
+                                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        Processing...
+                                    </>
+                                ) : 'Begin Signup Process'}
                             </Button>
                         </CardFooter>
                     </form>
@@ -302,28 +302,34 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-2 space-y-6">
-              {isProcessing && progressArray.length > 0 && (
+              {isProcessing && (
                 <Card>
                   <CardHeader>
                     <CardTitle>In-Progress Signups</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ScrollArea className="h-[240px] pr-4">
-                      <div className="space-y-4">
-                        {progressArray.map(p => {
-                          const statusInfo = statusConfig[p.status] || statusConfig.pending;
-                          const progressValue = (Object.keys(statusConfig).indexOf(p.status) / (Object.keys(statusConfig).length - 2)) * 100;
-                          return (
-                            <div key={p.accountId} className="space-y-2">
-                              <div className="flex justify-between items-center text-sm">
-                                <p className="font-medium truncate">{p.email}</p>
-                                <p className="text-muted-foreground shrink-0 ml-2">{p.message}</p>
+                      {progressArray.length === 0 ? (
+                        <div className="flex items-center justify-center h-full">
+                           <p className="text-muted-foreground">Starting workers...</p>
+                        </div>
+                      ) : (
+                        <div className="space-y-4">
+                          {progressArray.map(p => {
+                            const statusInfo = statusConfig[p.status] || statusConfig.pending;
+                            const progressValue = (Object.keys(statusConfig).indexOf(p.status) / (Object.keys(statusConfig).length - 2)) * 100;
+                            return (
+                              <div key={p.accountId} className="space-y-2">
+                                <div className="flex justify-between items-center text-sm">
+                                  <p className="font-medium truncate">{p.email}</p>
+                                  <p className="text-muted-foreground shrink-0 ml-2">{p.message}</p>
+                                </div>
+                                <Progress value={p.status === 'failed' ? 100 : progressValue} className={p.status === 'failed' ? '[&>div]:bg-destructive' : ''} />
                               </div>
-                              <Progress value={p.status === 'failed' ? 100 : progressValue} className={p.status === 'failed' ? '[&>div]:bg-destructive' : ''} />
-                            </div>
-                          )
-                        })}
-                      </div>
+                            )
+                          })}
+                        </div>
+                      )}
                     </ScrollArea>
                   </CardContent>
                 </Card>
@@ -384,3 +390,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

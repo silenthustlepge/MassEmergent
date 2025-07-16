@@ -1,3 +1,4 @@
+
 'use server';
 
 import { faker } from '@faker-js/faker';
@@ -27,8 +28,8 @@ async function generateTempEmail() {
 }
 
 export async function createAccount() {
-  let accountId: number | undefined;
-  let email: string | undefined;
+  let accountId: number = -1;
+  let email: string = '';
 
   try {
     await initDb();
@@ -39,6 +40,11 @@ export async function createAccount() {
     const fullName = faker.person.fullName();
     
     logger.info('Generated new account details.', { email, fullName });
+
+    // Important: We need a temporary accountId for the initial progress update.
+    // We'll create a placeholder and then get the real ID after DB insertion.
+    const tempAccountId = Date.now();
+    emitProgress({ accountId: tempAccountId, email, status: 'pending', message: 'Starting...' });
 
     const account = await addAccount({ email, password, full_name: fullName, status: 'pending' });
     accountId = account.id;
@@ -74,12 +80,9 @@ export async function createAccount() {
     
     logger.info(`Simulating email verification by signing in for ${email}.`);
     
-    // A small delay can help prevent race conditions where the user isn't fully ready for login.
     await delay(2000); 
     emitProgress({ accountId, email, status: 'email_received', message: 'Verifying account...' });
 
-    // In this automated flow, a successful sign-in after a sign-up
-    // effectively verifies the account and provides the session.
     const loginResponse = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -116,15 +119,18 @@ export async function createAccount() {
   } catch (error: any) {
     const context = { accountId, email };
     logger.error('Failed to create account', error, context);
-    if (accountId && email) {
+    if (accountId !== -1 && email) {
       try {
         await updateAccount(accountId, { status: 'failed' });
         emitProgress({ accountId, email, status: 'failed', message: error.message || 'An unknown error occurred.' });
       } catch (dbError) {
         logger.error('Failed to update account status to FAILED', dbError, context);
       }
+    } else if (email) {
+        // Handle case where DB insert failed
+        emitProgress({ accountId: Date.now(), email, status: 'failed', message: 'Failed to create DB record.' });
     }
-    // Do not rethrow, as Promise.allSettled will capture the state.
-    // This prevents one failed worker from crashing the whole batch.
   }
 }
+
+    

@@ -883,3 +883,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:395:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:714:13"
   }
 }
+2025-07-16T07:05:04.614Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:05:04.619Z [INFO] - Generated new account details.
+{
+  "email": "kevon57@temp-mail.live",
+  "fullName": "Virginia Gerlach"
+}
+2025-07-16T07:05:04.637Z [INFO] - Account record created in DB with ID: 14
+2025-07-16T07:05:04.637Z [INFO] - Attempting Supabase signup for kevon57@temp-mail.live.
+2025-07-16T07:05:05.513Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "5a488848-f357-410c-a2c3-090e49122513",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "kevon57@temp-mail.live",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:05:04.842042044Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "kevon57@temp-mail.live",
+          "email_verified": false,
+          "full_name": "Virginia Gerlach",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "5a488848-f357-410c-a2c3-090e49122513"
+        },
+        "identities": [
+          {
+            "identity_id": "047bcd9f-8367-477a-b60a-4d18250b2309",
+            "id": "5a488848-f357-410c-a2c3-090e49122513",
+            "user_id": "5a488848-f357-410c-a2c3-090e49122513",
+            "identity_data": {
+              "email": "kevon57@temp-mail.live",
+              "email_verified": false,
+              "full_name": "Virginia Gerlach",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "5a488848-f357-410c-a2c3-090e49122513"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:05:04.834752557Z",
+            "created_at": "2025-07-16T07:05:04.834798Z",
+            "updated_at": "2025-07-16T07:05:04.834798Z",
+            "email": "kevon57@temp-mail.live"
+          }
+        ],
+        "created_at": "2025-07-16T07:05:04.828974Z",
+        "updated_at": "2025-07-16T07:05:05.462507Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:05:05.513Z [INFO] - Supabase signup successful for kevon57@temp-mail.live. Awaiting verification.
+2025-07-16T07:05:05.514Z [INFO] - Simulating email verification by signing in for kevon57@temp-mail.live.
+2025-07-16T07:05:07.832Z [INFO] - Supabase sign-in response received for verification.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T07:05:07.873Z [ERROR] - Failed to create account
+{
+  "accountId": 14,
+  "email": "kevon57@temp-mail.live",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:395:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:714:13"
+  }
+}
