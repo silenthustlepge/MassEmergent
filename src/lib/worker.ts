@@ -11,6 +11,7 @@ import {
   TEMP_MAIL_API_BASE_URL,
   TEMP_MAIL_DOMAINS
 } from '@/lib/constants';
+import { logger } from '@/lib/logger';
 
 const emitProgress = (progress: ProgressUpdate) => {
   const event: StreamEvent = { type: 'progress', data: progress };
@@ -29,6 +30,8 @@ async function fetchVerificationLink(email: string): Promise<string | null> {
     const pollInterval = 3000;
     const maxDuration = 90000;
     const startTime = Date.now();
+    
+    logger.info(`Starting to poll for verification link for ${email}`);
 
     while (Date.now() - startTime < maxDuration) {
         try {
@@ -36,35 +39,51 @@ async function fetchVerificationLink(email: string): Promise<string | null> {
             if (res.ok) {
                 const messages: { body: string }[] = await res.json();
                 if (messages.length > 0) {
+                    logger.info(`Found ${messages.length} email(s) for ${email}.`);
                     const verificationEmailBody = messages[0].body;
                     const linkRegex = /(https:\/\/snksxwkyumhdykyrhhch\.supabase\.co\/auth\/v1\/verify\?[^\s"<>]+)/;
                     const match = verificationEmailBody.match(linkRegex);
                     if (match && match[0]) {
-                        return match[0].replace(/&amp;/g, '&');
+                        const link = match[0].replace(/&amp;/g, '&');
+                        logger.info(`Found verification link for ${email}: ${link}`);
+                        return link;
+                    } else {
+                        logger.warn(`Email found for ${email}, but no verification link found in body.`, { body: verificationEmailBody });
                     }
                 }
+            } else {
+                 logger.warn(`Non-OK response when fetching emails for ${email}`, { status: res.status });
             }
         } catch (error) {
-            console.error(`Error fetching email for ${email}:`, error);
+            logger.error(`Error polling emails for ${email}:`, error);
         }
         await delay(pollInterval);
     }
+    logger.warn(`Polling timed out for ${email} after ${maxDuration}ms.`);
     return null;
 }
 
 export async function createAccount() {
-  await initDb();
-
-  const email = await generateTempEmail();
-  const password = faker.internet.password({ length: 12, prefix: 'aA1!' });
-  const fullName = faker.person.fullName();
-
-  const account = await addAccount({ email, password, full_name: fullName, status: 'pending' });
-  const accountId = account.id;
-
-  emitProgress({ accountId, email, status: 'credentials_generated', message: 'Generated credentials' });
+  let accountId: number | undefined;
+  let email: string | undefined;
 
   try {
+    await initDb();
+    logger.info('Database initialized for new account creation.');
+
+    email = await generateTempEmail();
+    const password = faker.internet.password({ length: 12, prefix: 'aA1!' });
+    const fullName = faker.person.fullName();
+    
+    logger.info('Generated new account details.', { email, fullName });
+
+    const account = await addAccount({ email, password, full_name: fullName, status: 'pending' });
+    accountId = account.id;
+    logger.info(`Account record created in DB with ID: ${accountId}`);
+
+    emitProgress({ accountId, email, status: 'credentials_generated', message: 'Generated credentials' });
+
+    logger.info(`Attempting Supabase signup for ${email}.`);
     const signupResponse = await fetch(`${SUPABASE_URL}/auth/v1/signup?redirect_to=${encodeURIComponent(APP_REDIRECT_URL)}`, {
       method: 'POST',
       headers: {
@@ -79,6 +98,7 @@ export async function createAccount() {
         throw new Error(`Signup failed: ${errorData.msg || 'Unknown error'}`);
     }
     
+    logger.info(`Supabase signup successful for ${email}. Awaiting verification email.`);
     emitProgress({ accountId, email, status: 'verification_link_sent', message: 'Polling for verification email...' });
     
     const verificationLink = await fetchVerificationLink(email);
@@ -89,16 +109,18 @@ export async function createAccount() {
 
     emitProgress({ accountId, email, status: 'email_received', message: 'Verifying account...' });
 
+    logger.info(`Visiting verification link for ${email}.`);
     const verifyResponse = await fetch(verificationLink, { redirect: 'manual' });
 
     if (verifyResponse.status !== 302) {
-        throw new Error(`Verification failed. Status: ${verifyResponse.status}`);
+        throw new Error(`Verification failed. Expected status 302, got ${verifyResponse.status}`);
     }
 
     const location = verifyResponse.headers.get('location');
     if (!location) {
         throw new Error('No redirect location found after verification.');
     }
+    logger.info(`Successfully verified, redirect location: ${location}`);
 
     const urlFragment = new URLSearchParams(location.split('#')[1]);
     const accessToken = urlFragment.get('access_token');
@@ -107,16 +129,21 @@ export async function createAccount() {
     if (!accessToken || !refreshToken) {
         throw new Error('Tokens not found in redirect URL.');
     }
+    logger.info(`Extracted tokens for ${email}.`);
 
     await updateAccount(accountId, { status: 'verified', access_token: accessToken, refresh_token: refreshToken });
+    logger.info(`Account ID ${accountId} updated to 'verified' in DB.`);
     
     const finalAccount = { ...account, status: 'verified' as const, access_token: accessToken, refresh_token: refreshToken };
     emitProgress({ accountId, email, status: 'verified', message: 'Account successfully verified!' });
     eventEmitter.emit('stream', { type: 'account_created', data: finalAccount });
 
   } catch (error: any) {
-    console.error(`Failed to create account ${email}:`, error);
-    await updateAccount(accountId, { status: 'failed' });
-    emitProgress({ accountId, email, status: 'failed', message: error.message || 'An unknown error occurred.' });
+    const context = { accountId, email };
+    logger.error('Failed to create account', error, context);
+    if (accountId && email) {
+      await updateAccount(accountId, { status: 'failed' });
+      emitProgress({ accountId, email, status: 'failed', message: error.message || 'An unknown error occurred.' });
+    }
   }
 }
