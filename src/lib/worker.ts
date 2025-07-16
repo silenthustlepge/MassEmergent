@@ -9,7 +9,6 @@ import {
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
   APP_REDIRECT_URL,
-  TEMP_MAIL_DOMAINS,
   TEMP_MAIL_API_BASE_URL,
 } from '@/lib/constants';
 import { logger } from '@/lib/logger';
@@ -22,9 +21,28 @@ const emitProgress = (progress: ProgressUpdate) => {
 
 const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
 
+async function getAvailableDomains(): Promise<string[]> {
+    try {
+        const response = await fetch(`${TEMP_MAIL_API_BASE_URL}/domains`);
+        if (!response.ok) {
+            throw new Error(`Failed to fetch domains: ${response.statusText}`);
+        }
+        const domains = await response.json();
+        if (!Array.isArray(domains) || domains.length === 0) {
+            throw new Error("No domains returned from API.");
+        }
+        return domains;
+    } catch (error) {
+        logger.error('Could not fetch domains from API.', error);
+        // Fallback to a single known-good domain in case of API failure
+        return ['mail-temp.com'];
+    }
+}
+
 async function generateTempEmail() {
+  const domains = await getAvailableDomains();
   const name = faker.internet.userName().toLowerCase().replace(/[^a-z0-9]/g, '');
-  const domain = TEMP_MAIL_DOMAINS[Math.floor(Math.random() * TEMP_MAIL_DOMAINS.length)];
+  const domain = domains[Math.floor(Math.random() * domains.length)];
   return `${name}@${domain}`;
 }
 
@@ -40,11 +58,11 @@ export async function createAccount() {
     const password = faker.internet.password({ length: 12, prefix: 'aA1!' });
     const fullName = faker.person.fullName();
     
-    emitProgress({ accountId: Date.now(), email, status: 'pending', message: 'Starting...' });
-
     // Add account to DB first to get an ID
     const pendingAccount = await addAccount({ email, password, full_name: fullName, status: 'pending' });
     accountId = pendingAccount.id;
+    
+    emitProgress({ accountId, email, status: 'pending', message: 'Starting...' });
     
     logger.info(`Account record created in DB with ID: ${accountId}`, { email, fullName });
     
@@ -71,7 +89,6 @@ export async function createAccount() {
         throw new Error(`Signup failed: ${signupResponse.error.message || 'Unknown error'}`);
     }
     
-    // With email confirmation enabled, the user object will be returned but session will be null.
     if (!signupResponse.data.user) {
         throw new Error('Supabase did not return a user object. Signup may have failed.');
     }
