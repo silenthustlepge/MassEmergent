@@ -239,3 +239,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
   }
 }
+2025-07-16T06:41:51.960Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:41:51.965Z [INFO] - Generated new account details.
+{
+  "email": "keshawn1@temp-mail.live",
+  "fullName": "Nora Hegmann"
+}
+2025-07-16T06:41:51.986Z [INFO] - Account record created in DB with ID: 7
+2025-07-16T06:41:51.987Z [INFO] - Attempting Supabase signup for keshawn1@temp-mail.live.
+2025-07-16T06:41:53.071Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "0bc2d5f6-2687-4366-b52c-f93b54f893e9",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "keshawn1@temp-mail.live",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T06:41:52.377232534Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "keshawn1@temp-mail.live",
+          "email_verified": false,
+          "full_name": "Nora Hegmann",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "0bc2d5f6-2687-4366-b52c-f93b54f893e9"
+        },
+        "identities": [
+          {
+            "identity_id": "23cfaf54-8132-483c-842a-2fd44e1c1976",
+            "id": "0bc2d5f6-2687-4366-b52c-f93b54f893e9",
+            "user_id": "0bc2d5f6-2687-4366-b52c-f93b54f893e9",
+            "identity_data": {
+              "email": "keshawn1@temp-mail.live",
+              "email_verified": false,
+              "full_name": "Nora Hegmann",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "0bc2d5f6-2687-4366-b52c-f93b54f893e9"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T06:41:52.367773532Z",
+            "created_at": "2025-07-16T06:41:52.36782Z",
+            "updated_at": "2025-07-16T06:41:52.36782Z",
+            "email": "keshawn1@temp-mail.live"
+          }
+        ],
+        "created_at": "2025-07-16T06:41:52.337514Z",
+        "updated_at": "2025-07-16T06:41:53.01798Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T06:41:53.072Z [INFO] - Supabase signup successful for keshawn1@temp-mail.live. Awaiting verification.
+2025-07-16T06:41:53.075Z [INFO] - Simulating email verification by signing in for keshawn1@temp-mail.live.
+2025-07-16T06:41:56.392Z [INFO] - Supabase sign-in response received.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T06:41:56.426Z [ERROR] - Failed to create account
+{
+  "accountId": 7,
+  "email": "keshawn1@temp-mail.live",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
+  }
+}
