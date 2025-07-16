@@ -185,7 +185,20 @@ export default function Home() {
     setIsProcessing(true);
     setProgress({});
     
-    // Start listening for events immediately
+    // First, call the action to start the process on the backend.
+    const startResponse = await startSignupsAction(data.count);
+    
+    if (!startResponse.success) {
+        setIsProcessing(false);
+        toast({
+            title: "Error",
+            description: startResponse.message,
+            variant: "destructive",
+        });
+        return;
+    }
+
+    // Now, start listening for events immediately.
     const es = new EventSource('/api/stream-progress');
     setEventSource(es);
 
@@ -211,9 +224,6 @@ export default function Home() {
         console.error("Failed to parse stream event:", event.data, error);
       }
     };
-    
-    // Now, call the action to start the process on the backend.
-    await startSignupsAction(data.count);
   };
   
   const handleLogin = async (accountId: number) => {

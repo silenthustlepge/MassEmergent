@@ -423,3 +423,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
   }
 }
+2025-07-16T06:52:21.432Z [INFO] - Database initialized for new account creation.
+2025-07-16T06:52:21.436Z [INFO] - Generated new account details.
+{
+  "email": "letakozey@mail-catch.com",
+  "fullName": "Jermaine Kuhn MD"
+}
+2025-07-16T06:52:21.464Z [INFO] - Account record created in DB with ID: 9
+2025-07-16T06:52:21.468Z [INFO] - Attempting Supabase signup for letakozey@mail-catch.com.
+2025-07-16T06:52:22.594Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "a3443f2d-9de3-4d96-929f-deea2581edf3",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "letakozey@mail-catch.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T06:52:21.843905707Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "letakozey@mail-catch.com",
+          "email_verified": false,
+          "full_name": "Jermaine Kuhn MD",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "a3443f2d-9de3-4d96-929f-deea2581edf3"
+        },
+        "identities": [
+          {
+            "identity_id": "52da5fa7-9ceb-4829-8764-a51b42345606",
+            "id": "a3443f2d-9de3-4d96-929f-deea2581edf3",
+            "user_id": "a3443f2d-9de3-4d96-929f-deea2581edf3",
+            "identity_data": {
+              "email": "letakozey@mail-catch.com",
+              "email_verified": false,
+              "full_name": "Jermaine Kuhn MD",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "a3443f2d-9de3-4d96-929f-deea2581edf3"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T06:52:21.837419018Z",
+            "created_at": "2025-07-16T06:52:21.837465Z",
+            "updated_at": "2025-07-16T06:52:21.837465Z",
+            "email": "letakozey@mail-catch.com"
+          }
+        ],
+        "created_at": "2025-07-16T06:52:21.829941Z",
+        "updated_at": "2025-07-16T06:52:22.54348Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T06:52:22.595Z [INFO] - Supabase signup successful for letakozey@mail-catch.com. Awaiting verification.
+2025-07-16T06:52:22.596Z [INFO] - Simulating email verification by signing in for letakozey@mail-catch.com.
+2025-07-16T06:52:25.953Z [INFO] - Supabase sign-in response received.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T06:52:25.979Z [ERROR] - Failed to create account
+{
+  "accountId": 9,
+  "email": "letakozey@mail-catch.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
+  }
+}
