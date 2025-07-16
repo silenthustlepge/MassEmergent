@@ -1349,3 +1349,101 @@
   "error": {}
 }
 2025-07-16T07:22:10.014Z [INFO] - --- Test Finished ---
+2025-07-16T07:23:46.763Z [INFO] - --- Starting Account Creation Test ---
+2025-07-16T07:23:46.773Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:23:46.828Z [INFO] - Account record created in DB with ID: 19
+{
+  "email": "ashleighrogahn@etempmail.com",
+  "fullName": "Marcia Baumbach-Reilly V"
+}
+2025-07-16T07:23:47.338Z [INFO] - Attempting Supabase signup for ashleighrogahn@etempmail.com.
+2025-07-16T07:23:48.519Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "9a7c1f3f-45f5-4bb7-8529-2ccb6b37c736",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "ashleighrogahn@etempmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:23:47.742204955Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "ashleighrogahn@etempmail.com",
+          "email_verified": false,
+          "full_name": "Marcia Baumbach-Reilly V",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "9a7c1f3f-45f5-4bb7-8529-2ccb6b37c736"
+        },
+        "identities": [
+          {
+            "identity_id": "062abdce-45b8-41ec-b2c6-349bbc817ee4",
+            "id": "9a7c1f3f-45f5-4bb7-8529-2ccb6b37c736",
+            "user_id": "9a7c1f3f-45f5-4bb7-8529-2ccb6b37c736",
+            "identity_data": {
+              "email": "ashleighrogahn@etempmail.com",
+              "email_verified": false,
+              "full_name": "Marcia Baumbach-Reilly V",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "9a7c1f3f-45f5-4bb7-8529-2ccb6b37c736"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:23:47.7370115Z",
+            "created_at": "2025-07-16T07:23:47.737058Z",
+            "updated_at": "2025-07-16T07:23:47.737058Z",
+            "email": "ashleighrogahn@etempmail.com"
+          }
+        ],
+        "created_at": "2025-07-16T07:23:47.731699Z",
+        "updated_at": "2025-07-16T07:23:48.440764Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:23:48.521Z [INFO] - Supabase signup successful for ashleighrogahn@etempmail.com. Awaiting verification.
+2025-07-16T07:23:50.523Z [INFO] - Fetching verification email for ashleighrogahn@etempmail.com from mock API.
+2025-07-16T07:23:58.483Z [INFO] - Simulating email verification by signing in for ashleighrogahn@etempmail.com.
+2025-07-16T07:23:58.900Z [INFO] - Supabase sign-in response received for verification.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T07:23:58.971Z [ERROR] - Failed to create account
+{
+  "accountId": 19,
+  "email": "ashleighrogahn@etempmail.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/src/lib/worker.ts:107:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async runTest (/home/user/studio/src/lib/test-worker.ts:10:20)"
+  }
+}
+2025-07-16T07:23:59.004Z [ERROR] - --- Test Account Creation FAILED ---
+{
+  "error": {}
+}
+2025-07-16T07:23:59.005Z [INFO] - --- Test Finished ---

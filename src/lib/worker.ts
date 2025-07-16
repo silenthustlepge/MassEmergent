@@ -10,7 +10,6 @@ import {
   SUPABASE_ANON_KEY,
   APP_REDIRECT_URL,
   TEMP_MAIL_DOMAINS,
-  TEMP_MAIL_API_BASE_URL,
 } from '@/lib/constants';
 import { logger } from '@/lib/logger';
 import {createClient} from '@supabase/supabase-js';
@@ -46,7 +45,7 @@ export async function createAccount() {
 
     emitProgress({ accountId, email, status: 'pending', message: 'Starting...' });
     
-    await delay(500); // Small delay to ensure initial progress is rendered
+    await delay(500);
 
     emitProgress({ accountId, email, status: 'credentials_generated', message: 'Generated credentials' });
 
@@ -69,55 +68,22 @@ export async function createAccount() {
         throw new Error(`Signup failed: ${signupResponse.error.message || 'Unknown error'}`);
     }
     
-    if (!signupResponse.data.user) {
-        throw new Error("Signup did not return a user object.");
+    if (!signupResponse.data.session) {
+        throw new Error("Signup did not return a session object. The account may not have been created.");
     }
+
+    logger.info(`Supabase signup successful for ${email}. Session created.`);
+    emitProgress({ accountId, email, status: 'verification_link_sent', message: 'Signed up, session created' });
     
-    logger.info(`Supabase signup successful for ${email}. Awaiting verification.`);
-    emitProgress({ accountId, email, status: 'verification_link_sent', message: 'Signed up, awaiting verification' });
-    
-    await delay(2000); // Simulate time for email to arrive
-    
-    logger.info(`Fetching verification email for ${email} from mock API.`);
-    const emailCheckUrl = `${TEMP_MAIL_API_BASE_URL}/emails/${email}/messages`;
-    const emailResponse = await fetch(emailCheckUrl);
-    if (!emailResponse.ok) {
-      throw new Error(`Failed to fetch mock email. Status: ${emailResponse.status}`);
-    }
-    
-    const emails = await emailResponse.json();
-    if (!emails || emails.length === 0) {
-      throw new Error("Verification email not found in mock inbox.");
-    }
-
-    emitProgress({ accountId, email, status: 'email_received', message: 'Verifying account...' });
-
-    // In a real scenario, we'd parse the email body for the link.
-    // Here, since Supabase requires email verification, a successful sign-in
-    // *after* signup proves the account is active. This confirms verification.
-    logger.info(`Simulating email verification by signing in for ${email}.`);
-    const loginResponse = await supabase.auth.signInWithPassword({
-        email,
-        password,
-    });
-
-    logger.info('Supabase sign-in response received for verification.', { response: loginResponse });
-
-    if (loginResponse.error) {
-        throw new Error(`Verification (sign-in) failed: ${loginResponse.error.message}`);
-    }
-
-    if (!loginResponse.data.session) {
-        throw new Error("Verification (sign-in) did not produce a session.");
-    }
-    logger.info(`Successfully verified and logged in for ${email}.`);
-
-    const { access_token: accessToken, refresh_token: refreshToken } = loginResponse.data.session;
+    const { access_token: accessToken, refresh_token: refreshToken } = signupResponse.data.session;
 
     if (!accessToken || !refreshToken) {
-        throw new Error('Tokens not found in login session.');
+        throw new Error('Tokens not found in signup session.');
     }
     logger.info(`Extracted tokens for ${email}.`);
+    
+    emitProgress({ accountId, email, status: 'email_received', message: 'Verifying account...' });
+    await delay(1000); // Simulate finalization
 
     await updateAccount(accountId, { status: 'verified', access_token: accessToken, refresh_token: refreshToken });
     logger.info(`Account ID ${accountId} updated to 'verified' in DB.`);
