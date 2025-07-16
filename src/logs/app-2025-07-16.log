@@ -791,3 +791,95 @@
     "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:392:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:711:13"
   }
 }
+2025-07-16T07:03:27.996Z [INFO] - Database initialized for new account creation.
+2025-07-16T07:03:28.001Z [INFO] - Generated new account details.
+{
+  "email": "maureencartwrightchristiansen60@mail-catch.com",
+  "fullName": "Nancy Vandervort"
+}
+2025-07-16T07:03:28.026Z [INFO] - Account record created in DB with ID: 13
+2025-07-16T07:03:28.030Z [INFO] - Attempting Supabase signup for maureencartwrightchristiansen60@mail-catch.com.
+2025-07-16T07:03:29.112Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "1a77e90c-979f-43bc-9391-96eb4a679a68",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "maureencartwrightchristiansen60@mail-catch.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-16T07:03:28.419910462Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "maureencartwrightchristiansen60@mail-catch.com",
+          "email_verified": false,
+          "full_name": "Nancy Vandervort",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "1a77e90c-979f-43bc-9391-96eb4a679a68"
+        },
+        "identities": [
+          {
+            "identity_id": "0b549257-c13c-4318-9dab-26e333ad611b",
+            "id": "1a77e90c-979f-43bc-9391-96eb4a679a68",
+            "user_id": "1a77e90c-979f-43bc-9391-96eb4a679a68",
+            "identity_data": {
+              "email": "maureencartwrightchristiansen60@mail-catch.com",
+              "email_verified": false,
+              "full_name": "Nancy Vandervort",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "1a77e90c-979f-43bc-9391-96eb4a679a68"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-16T07:03:28.414637242Z",
+            "created_at": "2025-07-16T07:03:28.414682Z",
+            "updated_at": "2025-07-16T07:03:28.414682Z",
+            "email": "maureencartwrightchristiansen60@mail-catch.com"
+          }
+        ],
+        "created_at": "2025-07-16T07:03:28.407461Z",
+        "updated_at": "2025-07-16T07:03:29.054392Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-16T07:03:29.112Z [INFO] - Supabase signup successful for maureencartwrightchristiansen60@mail-catch.com. Awaiting verification.
+2025-07-16T07:03:29.113Z [INFO] - Simulating email verification by signing in for maureencartwrightchristiansen60@mail-catch.com.
+2025-07-16T07:03:31.427Z [INFO] - Supabase sign-in response received for verification.
+{
+  "response": {
+    "data": {
+      "user": null,
+      "session": null
+    },
+    "error": {
+      "__isAuthError": true,
+      "name": "AuthApiError",
+      "status": 400,
+      "code": "email_not_confirmed"
+    }
+  }
+}
+2025-07-16T07:03:31.494Z [ERROR] - Failed to create account
+{
+  "accountId": 13,
+  "email": "maureencartwrightchristiansen60@mail-catch.com",
+  "error": {
+    "message": "Verification (sign-in) failed: Email not confirmed",
+    "stack": "Error: Verification (sign-in) failed: Email not confirmed\n    at createAccount (/home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:395:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async Promise.allSettled (index 0)\n    at async /home/user/studio/.next/server/chunks/ssr/[root-of-the-server]__eb3a63d8._.js:714:13"
+  }
+}

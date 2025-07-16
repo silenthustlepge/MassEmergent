@@ -213,7 +213,8 @@ export default function Home() {
     };
 
     es.onerror = () => {
-      // Don't show an error if we are the ones closing the connection.
+      // The 'onerror' handler is often triggered when the connection is closed intentionally.
+      // We only want to show an error if the processing was not expected to be finished.
       if (isProcessing) {
         toast({
           title: "Connection Error",
