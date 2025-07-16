@@ -23,21 +23,21 @@ const delay = (ms: number) => new Promise(res => setTimeout(res, ms));
 
 
 async function generateTempEmail(): Promise<string> {
+    const supportedDomains = [
+      "qejjyl.com", "zvvzuv.com", "bltiwd.com", "qzueos.com", "vwhins.com",
+      "jxpomup.com", "ibolinva.com", "wyoxafp.com", "osxofulk.com", "jkotypc.com",
+      "cmhvzylmfc.com", "zudpck.com", "daouse.com", "illubd.com", "mkzaso.com",
+      "mrotzis.com", "xkxkud.com", "wnbaldwy.com"
+    ];
+
     try {
-        const response = await fetch(`${TEMP_MAIL_API_BASE_URL}/emails`, { method: 'POST' });
-        if (!response.ok) {
-            throw new Error(`Failed to generate temp email: ${response.statusText}`);
-        }
-        const data = await response.json();
-        if (!data.email) {
-            throw new Error("API did not return an email address.");
-        }
-        return data.email;
-    } catch (error) {
-        logger.error('Could not generate temp email from API.', error);
-        // Fallback to old method if API fails
+        const domain = supportedDomains[Math.floor(Math.random() * supportedDomains.length)];
         const name = faker.internet.userName().toLowerCase().replace(/[^a-z0-9]/g, '');
-        return `${name}@mail-temp.com`;
+        return `${name}@${domain}`;
+    } catch (error) {
+        logger.error('Could not generate temp email locally.', error);
+        // Fallback just in case
+        return `fallback${Date.now()}@qejjyl.com`;
     }
 }
 
@@ -103,22 +103,21 @@ export async function createAccount() {
 
   } catch (error: any) {
     const errorMessage = error.message || 'An unknown error occurred.';
-    const context = { accountId, email };
-    logger.error('Failed to create account', error, context);
     
     if (accountId !== -1) {
       try {
         await updateAccount(accountId, { status: 'failed' });
+        logger.error('Failed to create account; updated status to FAILED in DB.', error, { accountId, email });
         emitProgress({ accountId, email, status: 'failed', message: errorMessage });
       } catch (dbError) {
-        logger.error('Failed to update account status to FAILED', dbError, context);
-        // Fallback emit if DB update fails
-        emitProgress({ accountId: accountId || Date.now(), email, status: 'failed', message: `DB update failed: ${dbError}` });
+        logger.error('Failed to update account status to FAILED after initial error.', dbError, { accountId, email });
+        emitProgress({ accountId, email, status: 'failed', message: `DB update failed: ${dbError}` });
       }
     } else {
-        // This handles cases where account was never even added to the DB
+        logger.error('Failed to create account before DB record was created.', error, { email });
         emitProgress({ accountId: Date.now(), email: email || 'unknown', status: 'failed', message: errorMessage });
     }
     return { success: false, message: errorMessage };
   }
 }
+
