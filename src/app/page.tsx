@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -44,11 +44,27 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from '@/components/ui/textarea';
 
 const signupSchema = z.object({
   count: z.coerce.number().min(1, 'At least one account is required.').max(50, 'Maximum 50 accounts at a time.'),
+  provider: z.string({ required_error: 'Provider is required.' }),
+  domain: z.string().optional(),
 });
+
+
+interface TempMailProvider {
+    id: string;
+    name: string;
+    domains: string[] | null;
+}
 
 const statusConfig: Record<ProgressUpdate['status'], { icon: React.ElementType; color: string; label: string }> = {
     pending: { icon: Clock, color: 'bg-gray-500', label: 'Pending' },
@@ -60,6 +76,13 @@ const statusConfig: Record<ProgressUpdate['status'], { icon: React.ElementType; 
     failed: { icon: XCircle, color: 'bg-red-500', label: 'Failed' },
 };
 
+const PUBLIC_EMAIL_DOMAINS = new Set(['gmail.com', 'outlook.com', 'yahoo.com', 'hotmail.com', 'aol.com', 'protonmail.com', 'zoho.com', 'fallback.local']);
+
+function isPublicEmail(email: string): boolean {
+    if (!email) return false;
+    const domain = email.split('@')[1];
+    return PUBLIC_EMAIL_DOMAINS.has(domain);
+}
 
 function AiDomainChecker() {
     const [domain, setDomain] = useState('');
@@ -67,7 +90,7 @@ function AiDomainChecker() {
     const [result, setResult] = useState<AssessDomainSuccessLikelihoodOutput | null>(null);
     const [error, setError] = useState<string | null>(null);
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleDomainCheck = async (e: React.FormEvent) => {
         e.preventDefault();
         setError(null);
         setResult(null);
@@ -86,7 +109,7 @@ function AiDomainChecker() {
             setIsLoading(false);
         }
     };
-    
+
     const likelihoodColor = useMemo(() => {
         if (!result) return 'text-gray-500';
         switch (result.successLikelihood) {
@@ -114,7 +137,7 @@ function AiDomainChecker() {
                     Assess temporary email domain viability for signups.
                 </CardDescription>
             </CardHeader>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleDomainCheck} data-testid="ai-domain-checker-form">
                 <CardContent>
                     <div className="space-y-2">
                         <Label htmlFor="domain">Domain Name</Label>
@@ -200,12 +223,12 @@ function AccountDetailsModal({ accountId, children, onDetailsFetched }: { accoun
                     <div className="grid gap-4 py-4">
                         <div className="grid grid-cols-4 items-center gap-4">
                             <Label htmlFor="email" className="text-right">Email</Label>
-                            <Input id="email" value={details.email} readOnly className="col-span-3" />
+                            <Input id="email" name="email" value={details.email} readOnly className="col-span-3" />
                         </div>
                         <div className="grid grid-cols-4 items-center gap-4">
                             <Label htmlFor="password" className="text-right">Password</Label>
                             <div className="col-span-3 relative">
-                                <Input id="password" type="password" value={details.password} readOnly />
+                                <Input id="password" name="password" type="password" value={details.password} readOnly />
                                 <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => copyToClipboard(details.password!, 'Password')}>
                                     <Copy className="h-4 w-4" />
                                 </Button>
@@ -223,17 +246,15 @@ function AccountDetailsModal({ accountId, children, onDetailsFetched }: { accoun
                             <Label htmlFor="balance" className="text-right">Balance</Label>
                             <Input id="balance" value={details.balance ?? 0} readOnly className="col-span-3" />
                         </div>
-                        <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="login-url" className="text-right">Login Session</Label>
+                        <div className="grid grid-cols-4 items-center gap-4 pt-4 mt-4 border-t">
+                            <Label htmlFor="login-url" className="text-right">Actions</Label>
                             <Button
                                 id="login-url"
                                 className="col-span-3"
                                 onClick={() => {
-                                  if (details.access_token) {
-                                    window.open(`/login?token=${details.access_token}`, '_blank');
-                                  }
+                                    window.open(`/login-loader.html?email=${encodeURIComponent(details.email ?? '')}&password=${encodeURIComponent(details.password ?? '')}`, '_blank');
                                 }}
-                                disabled={!details.access_token}
+                                disabled={!details.email || !details.password}
                             >
                                 <LogIn className="h-4 w-4 mr-2" /> Login as this user
                             </Button>
@@ -250,15 +271,21 @@ function AccountDetailsModal({ accountId, children, onDetailsFetched }: { accoun
 export default function Home() {
   const { toast } = useToast();
   const [isProcessing, setIsProcessing] = useState(false);
-  const [progress, setProgress] = useState<Record<string, ProgressUpdate>>({});
+  const [progress, setProgress] = useState<Map<number, ProgressUpdate>>(new Map());
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [eventSource, setEventSource] = useState<EventSource | null>(null);
   const [verifyingAccountId, setVerifyingAccountId] = useState<number | null>(null);
+  const [providers, setProviders] = useState<TempMailProvider[]>([]);
+  const [domains, setDomains] = useState<string[]>([]);
+  const [domainsLoading, setDomainsLoading] = useState(true);
 
-  const { register, handleSubmit, formState: { errors } } = useForm<{ count: number }> ({
+  const { register, handleSubmit, control, setValue, watch, formState: { errors } } = useForm<{ count: number; provider: string; domain?: string }> ({
     resolver: zodResolver(signupSchema),
-    defaultValues: { count: 10 },
+    defaultValues: { count: 10, provider: '' },
   });
+
+  const selectedProviderId = watch('provider');
+  const selectedProvider = useMemo(() => providers.find(p => p.id === selectedProviderId), [providers, selectedProviderId]);
 
   const fetchAccounts = useCallback(async () => {
     try {
@@ -271,6 +298,42 @@ export default function Home() {
         return [];
     }
   }, [toast]);
+
+  useEffect(() => {
+    const fetchProvidersAndDomains = async () => {
+        try {
+            const response = await fetch('/api/domains');
+            if (!response.ok) {
+                throw new Error(`Failed to fetch providers: ${response.statusText}`);
+            }
+            const data = await response.json();
+            if (Array.isArray(data)) {
+                setProviders(data);
+                if (data.length > 0) {
+                    const defaultProvider = data.find(p => p.id.includes('ngrok')) || data[0];
+                    setValue('provider', defaultProvider.id);
+                }
+            } else {
+                setProviders([]);
+            }
+        } catch (e) {
+            console.error("Failed to fetch domains", e);
+            setProviders([]);
+        } finally {
+            setDomainsLoading(false);
+        }
+    };
+    fetchProvidersAndDomains();
+  }, [toast, setValue]);
+
+  useEffect(() => {
+    if (selectedProvider) {
+        if (selectedProvider.domains && selectedProvider.domains.length > 0) {
+            setDomains(['random', ...selectedProvider.domains]);
+            setValue('domain', 'random');
+        }
+    }
+  }, [selectedProvider, setValue]);
 
   useEffect(() => {
     fetchAccounts();
@@ -311,10 +374,10 @@ export default function Home() {
     };
   }, [cleanupEventSource]);
 
-  const onStartSubmit = async (data: { count: number }) => {
+  const onStartSubmit = async (data: { count: number; provider?: string; domain?: string }) => {
     cleanupEventSource();
     setIsProcessing(true);
-    setProgress({});
+    setProgress(new Map());
     
     const es = new EventSource('/api/stream-progress');
     setEventSource(es);
@@ -324,8 +387,7 @@ export default function Home() {
         const streamEvent: StreamEvent = JSON.parse(event.data);
       
         if (streamEvent.type === 'progress') {
-            const key = streamEvent.data.email || streamEvent.data.accountId.toString();
-            setProgress(prev => ({ ...prev, [key]: streamEvent.data }));
+            setProgress(prev => new Map(prev).set(streamEvent.data.accountId, streamEvent.data));
         } else if (streamEvent.type === 'account_created') {
              fetchAccounts();
         } else if (streamEvent.type === 'all_done') {
@@ -354,7 +416,7 @@ export default function Home() {
       }
     };
     
-    const startResponse = await startSignupsAction(data.count);
+    const startResponse = await startSignupsAction(data.count, data.provider, data.domain);
     
     if (!startResponse.success) {
         setIsProcessing(false);
@@ -370,7 +432,7 @@ export default function Home() {
   const handleVerifyClick = async (account: Account) => {
     // This is a simulation. In a real app, we would not have the verification link.
     // We are constructing it based on our mock API's logic.
-    const response = await fetch(`/api/emails/${account.email}/messages`);
+    const response = await fetch(`/api/emails/${encodeURIComponent(account.email)}/messages`);
     const messages = await response.json();
     if (messages.length > 0) {
         const body = messages[0].body;
@@ -391,7 +453,7 @@ export default function Home() {
 
 
   const progressArray = useMemo(() => {
-      return Object.values(progress).filter(p => p.status !== 'verified').sort((a,b) => a.accountId - b.accountId);
+      return Array.from(progress.values()).filter(p => p.status !== 'verified').sort((a,b) => a.accountId - b.accountId);
   }, [progress]);
 
   return (
@@ -417,11 +479,67 @@ export default function Home() {
                                 Specify the number of accounts to create.
                             </CardDescription>
                         </CardHeader>
-                        <CardContent>
+                <CardContent>
+                    <div className="space-y-4">
+                        <div>
                             <Label htmlFor="count">Number of Accounts</Label>
-                            <Input id="count" type="number" {...register('count')} disabled={isProcessing} />
+                                    <Input id="count" type="number" {...register('count')} disabled={isProcessing} />
                             {errors.count && <p className="text-sm text-destructive mt-1">{errors.count.message}</p>}
-                        </CardContent>
+                        </div>
+                        {domainsLoading ? (
+                            <div className="flex items-center justify-center h-24">
+                                <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+                            </div>
+                        ) : providers.length > 0 && (
+                            <>
+                                <div>
+                                    <Label htmlFor="provider">Temp Mail Provider</Label>
+                                    <Controller
+                                        control={control}
+                                        name="provider"
+                                        render={({ field }) => (
+                                            <Select onValueChange={field.onChange} value={field.value} disabled={isProcessing}>
+                                                <SelectTrigger id="provider">
+                                                    <SelectValue placeholder="Select a provider" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {providers.map(provider => (
+                                                        <SelectItem key={provider.id} value={provider.id}>
+                                                            {provider.name}
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        )}
+                                    />
+                                </div>
+                                {selectedProvider && selectedProvider.domains && selectedProvider.domains.length > 0 && (
+                                    <div>
+                                        <Label htmlFor="domain">Domain</Label>
+                                        <Controller
+                                            control={control}
+                                            name="domain"
+                                            render={({ field }) => (
+                                                <Select onValueChange={field.onChange} value={field.value} disabled={isProcessing || !selectedProviderId}>
+                                                    <SelectTrigger id="domain">
+                                                        <SelectValue placeholder="Select a domain" />
+                                                    </SelectTrigger>
+                                                    <SelectContent>
+                                                        {domains.map(domain => (
+                                                            <SelectItem key={domain} value={domain}>
+                                                                {domain === 'random' ? 'Random Domain' : domain}
+                                                            </SelectItem>
+                                                        ))}
+                                                    </SelectContent>
+                                                </Select>
+                                            )}
+                                        />
+                                    </div>
+                                )}
+                            </>
+                        )}
+                    </div>
+                </CardContent>
                         <CardFooter>
                             <Button type="submit" className="w-full" disabled={isProcessing}>
                                 {isProcessing ? (
@@ -508,26 +626,27 @@ export default function Home() {
                                                 <TableCell>{account.balance ?? 0}</TableCell>
                                                 <TableCell className="text-right flex flex-col gap-2 items-end">
                 {/* Login Button */}
-                {account.status === 'verified' && account.access_token && account.refresh_token && (
+                {account.status === 'verified' && (
                     <Button
                         variant="default"
                         size="sm"
                         onClick={() => {
-                            const loginUrl = `/login?access_token=${encodeURIComponent(account.access_token ?? '')}&refresh_token=${encodeURIComponent(account.refresh_token ?? '')}`;
-                            window.open(loginUrl, '_blank');
+                            window.open(`/login-loader.html?email=${encodeURIComponent(account.email ?? '')}&password=${encodeURIComponent(account.password ?? '')}`, '_blank');
                         }}
+                        disabled={!account.email || !account.password}
                     >
                         <LogIn className="h-4 w-4 mr-2" /> Login
                     </Button>
                 )}
-                {/* Verify Button */}
+                {/* Verify Button - now shown for all pending accounts. 
+                    The API will determine if the link can be fetched. */}
                 {account.status === 'pending_verification' && (
                     <Button variant="outline" size="sm" onClick={() => handleVerifyClick(account)}>
                         <ExternalLink className="w-4 h-4 mr-2" />
                         Verify
                     </Button>
                 )}
-                {/* View Details Modal - reverted to original */}
+                {/* View Details Modal */}
                 {account.status === 'verified' && (
                     <AccountDetailsModal accountId={account.id} onDetailsFetched={(updatedAccount) => {
                         setAccounts(currentAccounts =>

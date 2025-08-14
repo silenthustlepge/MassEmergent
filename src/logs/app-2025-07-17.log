@@ -1,0 +1,348 @@
+2025-07-17T07:33:46.039Z [INFO] - Database initialized for new account creation.
+2025-07-17T07:33:48.468Z [INFO] - Account record created in DB with ID: 42
+{
+  "email": "xvve4x6id1@daouse.com",
+  "fullName": "Ben Dicki"
+}
+2025-07-17T07:33:48.983Z [INFO] - Attempting Supabase signup for xvve4x6id1@daouse.com.
+2025-07-17T07:33:50.184Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "efe0746f-f5d7-411e-a5db-7c710970e0d2",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "xvve4x6id1@daouse.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-17T07:33:50.023642459Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "xvve4x6id1@daouse.com",
+          "email_verified": false,
+          "full_name": "Ben Dicki",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "efe0746f-f5d7-411e-a5db-7c710970e0d2"
+        },
+        "identities": [
+          {
+            "identity_id": "5cd24892-5db4-4444-a900-52920fad7cc9",
+            "id": "efe0746f-f5d7-411e-a5db-7c710970e0d2",
+            "user_id": "efe0746f-f5d7-411e-a5db-7c710970e0d2",
+            "identity_data": {
+              "email": "xvve4x6id1@daouse.com",
+              "email_verified": false,
+              "full_name": "Ben Dicki",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "efe0746f-f5d7-411e-a5db-7c710970e0d2"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-17T07:33:50.010870566Z",
+            "created_at": "2025-07-17T07:33:50.010922Z",
+            "updated_at": "2025-07-17T07:33:50.010922Z",
+            "email": "xvve4x6id1@daouse.com"
+          }
+        ],
+        "created_at": "2025-07-17T07:33:49.995914Z",
+        "updated_at": "2025-07-17T07:33:50.667586Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-17T07:33:50.189Z [INFO] - Supabase signup successful for xvve4x6id1@daouse.com. Awaiting verification.
+2025-07-17T07:33:50.203Z [INFO] - Account ID 42 updated to 'pending_verification' in DB.
+2025-07-17T07:33:57.458Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/TNEzHHp-XwAjtwN0uL6u2U63A1De6ujSDsHGEcyefYaP9lA9AzCNJ3O7kqmCmgqrPYkxQhz0Gg6Al690MNmKHVaH9_s3urv2dguilYMW3VqrMMN427nHjdcr05UCIHrPb_C1EY6h-89Yyhh6T_J2934pRcgXG_zJl6BBtj_50NF7S_IwPDe3H8HhhEl3viIyMRYBh3FnK1I6AJrqMj5xkDKYD3-mzor0LIVHiugY2kLnx0ZKjBAn2XdD5DNeLDNKoAdMhJ5aCZ5OtdIw4Ncd_2LVJyH2kHyYWSNl6K49X7QMbodVLgtOge-zlAyu2Oe4-U-KLzWmE_LUWjVC8TlLJtFa23hFTljQiFXDezEqhePaw1yDrSdOJwM6BTaGL3jCec62EA-3XjtLMaYts5apjjoNO9JvVu7LzzohpcXJckYGdNM8apvZVC4EHhBKQwX5bWZesRuLY39DS1Jzf6BBcqqHjyO9kCHWZACs9TeUbgo7Tg
+2025-07-17T07:33:58.481Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-17T07:36:28.510Z [INFO] - Database initialized for new account creation.
+2025-07-17T07:36:31.171Z [INFO] - Account record created in DB with ID: 43
+{
+  "email": "lhie6ox0z2@qejjyl.com",
+  "fullName": "Sadie Dicki"
+}
+2025-07-17T07:36:31.685Z [INFO] - Attempting Supabase signup for lhie6ox0z2@qejjyl.com.
+2025-07-17T07:36:32.892Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "dadb6b57-fc7b-4f53-b2e3-95c430373ce6",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "lhie6ox0z2@qejjyl.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-17T07:36:32.668224241Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "lhie6ox0z2@qejjyl.com",
+          "email_verified": false,
+          "full_name": "Sadie Dicki",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "dadb6b57-fc7b-4f53-b2e3-95c430373ce6"
+        },
+        "identities": [
+          {
+            "identity_id": "95e8c6bc-542a-4814-93f0-ab11cca69651",
+            "id": "dadb6b57-fc7b-4f53-b2e3-95c430373ce6",
+            "user_id": "dadb6b57-fc7b-4f53-b2e3-95c430373ce6",
+            "identity_data": {
+              "email": "lhie6ox0z2@qejjyl.com",
+              "email_verified": false,
+              "full_name": "Sadie Dicki",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "dadb6b57-fc7b-4f53-b2e3-95c430373ce6"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-17T07:36:32.659239713Z",
+            "created_at": "2025-07-17T07:36:32.659293Z",
+            "updated_at": "2025-07-17T07:36:32.659293Z",
+            "email": "lhie6ox0z2@qejjyl.com"
+          }
+        ],
+        "created_at": "2025-07-17T07:36:32.647258Z",
+        "updated_at": "2025-07-17T07:36:33.339149Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-17T07:36:32.895Z [INFO] - Supabase signup successful for lhie6ox0z2@qejjyl.com. Awaiting verification.
+2025-07-17T07:36:32.911Z [INFO] - Account ID 43 updated to 'pending_verification' in DB.
+2025-07-17T07:36:36.996Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-17T07:36:40.440Z [INFO] - Waiting for email delivery... attempt 2
+2025-07-17T07:36:43.846Z [INFO] - Waiting for email delivery... attempt 3
+2025-07-17T07:36:47.333Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/NxX7j_wvchGLQ7Y_yx7SzjAgBNl-ZrD4N7kQFWwnSEIYUtXUn_s3seA-WMtATMJbLKkVRe6cP9eHNlExrbE5kVP5d41vtj-bVNG5EhMGAAYTsg1oIOPMIxCY5-w3ba6ERj43QdFyc1lQet-fuG5lfQ5V7uVFtNe_4ArN6gba4xx0tEuYwR8yizBn-IqdOEJmDPoY7uz5GC96d-fzFb0FT67Bm5N__4zspF7mhit7hZ9e_XIpNoFuj9gXKhoXwJp27nQGrIk5dN0A2MBViJ08sfG71JTkHtPMppDoRByBzlEro9ziJNMJCnXfeeakJ97S-6j6gw9bC01pS6CRo5olRgIdTdAk8e0R5Ga6fhaF3-57_IAPvL1QWH6RuT7x2LLVZRJ35fm4J_epADhfZbVxmrn56Nt-KC39mlFTEKlIe32kcDBE5ZUfpQVH2FgWRws0SRYqbV7ZspjQ_8pFk1G8qwLyvCUkzqZjj7vdCN6HpAf-cw
+2025-07-17T07:36:48.372Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-17T07:41:13.860Z [INFO] - Database initialized for new account creation.
+2025-07-17T07:41:13.862Z [INFO] - Database initialized for new account creation.
+2025-07-17T07:41:13.864Z [INFO] - Database initialized for new account creation.
+2025-07-17T07:41:14.188Z [INFO] - Account record created in DB with ID: 44
+{
+  "email": "0x9q95chds@cmhvzylmfc.com",
+  "fullName": "Delores Huel"
+}
+2025-07-17T07:41:14.571Z [INFO] - Account record created in DB with ID: 45
+{
+  "email": "k6asib01b3@zudpck.com",
+  "fullName": "Freddie Rosenbaum"
+}
+2025-07-17T07:41:14.573Z [INFO] - Account record created in DB with ID: 46
+{
+  "email": "i9i9chlpsh@mkzaso.com",
+  "fullName": "Luke Connelly"
+}
+2025-07-17T07:41:14.689Z [INFO] - Attempting Supabase signup for 0x9q95chds@cmhvzylmfc.com.
+2025-07-17T07:41:15.082Z [INFO] - Attempting Supabase signup for k6asib01b3@zudpck.com.
+2025-07-17T07:41:15.086Z [INFO] - Attempting Supabase signup for i9i9chlpsh@mkzaso.com.
+2025-07-17T07:41:15.822Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "787157fd-06e0-4431-812d-4b0ca29828cd",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "0x9q95chds@cmhvzylmfc.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-17T07:41:15.636006541Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "0x9q95chds@cmhvzylmfc.com",
+          "email_verified": false,
+          "full_name": "Delores Huel",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "787157fd-06e0-4431-812d-4b0ca29828cd"
+        },
+        "identities": [
+          {
+            "identity_id": "8fb60066-b617-4a8b-a892-0e7a302d4916",
+            "id": "787157fd-06e0-4431-812d-4b0ca29828cd",
+            "user_id": "787157fd-06e0-4431-812d-4b0ca29828cd",
+            "identity_data": {
+              "email": "0x9q95chds@cmhvzylmfc.com",
+              "email_verified": false,
+              "full_name": "Delores Huel",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "787157fd-06e0-4431-812d-4b0ca29828cd"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-17T07:41:15.628600036Z",
+            "created_at": "2025-07-17T07:41:15.62866Z",
+            "updated_at": "2025-07-17T07:41:15.62866Z",
+            "email": "0x9q95chds@cmhvzylmfc.com"
+          }
+        ],
+        "created_at": "2025-07-17T07:41:15.619515Z",
+        "updated_at": "2025-07-17T07:41:16.302488Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-17T07:41:15.824Z [INFO] - Supabase signup successful for 0x9q95chds@cmhvzylmfc.com. Awaiting verification.
+2025-07-17T07:41:15.833Z [INFO] - Account ID 44 updated to 'pending_verification' in DB.
+2025-07-17T07:41:15.919Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "ac1752d3-94dc-41d8-848f-d3f19d79726f",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "k6asib01b3@zudpck.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-17T07:41:15.86590209Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "k6asib01b3@zudpck.com",
+          "email_verified": false,
+          "full_name": "Freddie Rosenbaum",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "ac1752d3-94dc-41d8-848f-d3f19d79726f"
+        },
+        "identities": [
+          {
+            "identity_id": "915fe404-f0ff-4dab-8315-ee9fb4dae8ef",
+            "id": "ac1752d3-94dc-41d8-848f-d3f19d79726f",
+            "user_id": "ac1752d3-94dc-41d8-848f-d3f19d79726f",
+            "identity_data": {
+              "email": "k6asib01b3@zudpck.com",
+              "email_verified": false,
+              "full_name": "Freddie Rosenbaum",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "ac1752d3-94dc-41d8-848f-d3f19d79726f"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-17T07:41:15.861326294Z",
+            "created_at": "2025-07-17T07:41:15.861372Z",
+            "updated_at": "2025-07-17T07:41:15.861372Z",
+            "email": "k6asib01b3@zudpck.com"
+          }
+        ],
+        "created_at": "2025-07-17T07:41:15.854863Z",
+        "updated_at": "2025-07-17T07:41:16.461051Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-17T07:41:15.920Z [INFO] - Supabase signup successful for k6asib01b3@zudpck.com. Awaiting verification.
+2025-07-17T07:41:15.928Z [INFO] - Account ID 45 updated to 'pending_verification' in DB.
+2025-07-17T07:41:15.970Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "6965c999-51a0-4118-9073-65faf18aca62",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "i9i9chlpsh@mkzaso.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-17T07:41:15.895691264Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "i9i9chlpsh@mkzaso.com",
+          "email_verified": false,
+          "full_name": "Luke Connelly",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "6965c999-51a0-4118-9073-65faf18aca62"
+        },
+        "identities": [
+          {
+            "identity_id": "d9b760e8-9337-4d8a-825c-4f510ac958d4",
+            "id": "6965c999-51a0-4118-9073-65faf18aca62",
+            "user_id": "6965c999-51a0-4118-9073-65faf18aca62",
+            "identity_data": {
+              "email": "i9i9chlpsh@mkzaso.com",
+              "email_verified": false,
+              "full_name": "Luke Connelly",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "6965c999-51a0-4118-9073-65faf18aca62"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-17T07:41:15.886927871Z",
+            "created_at": "2025-07-17T07:41:15.886975Z",
+            "updated_at": "2025-07-17T07:41:15.886975Z",
+            "email": "i9i9chlpsh@mkzaso.com"
+          }
+        ],
+        "created_at": "2025-07-17T07:41:15.877245Z",
+        "updated_at": "2025-07-17T07:41:16.512799Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-17T07:41:15.972Z [INFO] - Supabase signup successful for i9i9chlpsh@mkzaso.com. Awaiting verification.
+2025-07-17T07:41:15.980Z [INFO] - Account ID 46 updated to 'pending_verification' in DB.
+2025-07-17T07:41:19.335Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/FJx11JtPwg40tKbckER7jLO8u4bEUG-bqp9_39DDak11_Q0ls-wdsQ7PewcVATR66GMriFlO-rKh9UJiNUWu8_502bIJEQOS7rGxtG--EUL0DekvewtzoyVdDOzNo-mLjClmJJWa68_aKWJYFfT2sx1P3l8O9_d-EGhFYE_Z2i2ErCmUwhTcD2hF6s6IG54dP83U6guoOeIL1KI-7zlsJYW2gy8ifPyiULvBsQ3FzXEAQgwRXykfhcpB7j6SGMENIcgNUiyeL8OMLxm3cxexhHCAnhct2qhLd_KsyAXXt5DAY023tZJBR-aWkfgta0NK4YQIKETvJbkcJQseq7ElDVUM9yxlwKWuBpdKV4EqidM8_2JF4ZCvhNlYGX3pgN4quPG0ZazrnsSTuE9tAi3kz0LZcjUurk17QdLXTrcdf09nh1DlF7QRKBFwXuthuO7BWE-s-S5iGS3N_2SQXTL06BY-LZpgGkqBx5ggMYrdkenoLPOuVBQ
+2025-07-17T07:41:19.645Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/kTCA8wq1i1vd3pmMaHCkDY3TV6cBP3Iut6Mailrn4wHt3HkFbSD3l-sNTikNHmumEVkjhcXELJER9vsJQgRpWlYuUUTrUKzeG5ZQxMprHKReuAvB_o79dgEPdrlGQmYgvm6I68R4-M19aZOsrXGLNZJoLzXgwEGZRjE54bWMDE2767nsgQMFA_RptSN9Bcrix1BRwtouhoLHQ8wQEht_EyGQh0S9l2mG-bBFdZaDQvcv-2pF9kl8GInjsb8E-eJkUgvRFl0y7fbI5S0KaGhMsDHq_WpgE-gkgx9gCfWDik18QpX3dO-6NmwfdXMfNzSedlc6HFLIog48RuuyMAp32meNyDgKxPqEEqx876MP-1LyM2en5SW8jC1JHqNu0J1o8sztwE-7RfOnpxHyhRCnT909K1PgFip3HMOXlc0pD5gGIxZFv8ifRRzyLvP4FmfI_E7mRuzFlCZ6v4aO2ko8PlHc4my-wCimc1Fh4mohKzadWA
+2025-07-17T07:41:19.861Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/7yHXqBOWdcoYB9pv-SlQ6OgNryWEoYJcB4bqHnCqQfStZ27MbKmPkA4ZM01jmnXkLGdDfpIgNZEtQ_BsuUQ1hLdAdaNyBOnOac2IhTAM9xGek1ziaUcrMLoPwQExmOvD5HOzRqn5penJtyBaHh8fRko4hFQSkgVGUr5UQvDj8Ic-axWk1hAAvKZBovu_WTbVp2dvwlPHW86Waxxa2Fpxng0gjgyW_swP99AttRneD2cKUEt3yOsB8CXW_w40o7Op-N9YLNsW5Z27R0nZkqKLdFVdWhsjqNF1_KCiMo4oJXb92zyXLirRj6h3ImX-eLCRpo3FRVRLesv2UNRIaQva7Gk-RdtBTHRQ59hfb16xnjw-vgqQ-WcQe-PgRV7UGAdErxkhYO2RQlVAjbJxdihOZUBsVq6zgWFUzhfSA7JCoixWshf-F7ZRzkK_qzbhY1poc2w6GQMo7FqCw0WtBf3CzPBW3LNOBU7fhTfj-vdq9tyTdw
+2025-07-17T07:41:20.207Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-17T07:41:20.285Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-17T07:41:20.361Z [INFO] - Confirmation URL visited successfully. Marking account as verified.

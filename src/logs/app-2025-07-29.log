@@ -1,0 +1,1232 @@
+2025-07-29T08:20:31.173Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:20:31.181Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:20:31.185Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:20:32.219Z [INFO] - Account record created in DB with ID: 108
+{
+  "email": "1qs9d4cgbg@xkxkud.com",
+  "fullName": "Karla Rath"
+}
+2025-07-29T08:20:32.227Z [INFO] - Account record created in DB with ID: 109
+{
+  "email": "9o75drkl9v@ibolinva.com",
+  "fullName": "Jimmy Conn"
+}
+2025-07-29T08:20:32.233Z [INFO] - Account record created in DB with ID: 110
+{
+  "email": "jz817s0mz0@jxpomup.com",
+  "fullName": "Chris Botsford"
+}
+2025-07-29T08:20:32.731Z [INFO] - Attempting Supabase signup for 1qs9d4cgbg@xkxkud.com.
+2025-07-29T08:20:32.757Z [INFO] - Attempting Supabase signup for 9o75drkl9v@ibolinva.com.
+2025-07-29T08:20:32.768Z [INFO] - Attempting Supabase signup for jz817s0mz0@jxpomup.com.
+2025-07-29T08:20:33.823Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "8692fdb9-727e-4d75-bc93-a2e740094a9d",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "9o75drkl9v@ibolinva.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:20:33.995894568Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "9o75drkl9v@ibolinva.com",
+          "email_verified": false,
+          "full_name": "Jimmy Conn",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "8692fdb9-727e-4d75-bc93-a2e740094a9d"
+        },
+        "identities": [
+          {
+            "identity_id": "1406b84c-9d61-443c-8507-ff810d600d27",
+            "id": "8692fdb9-727e-4d75-bc93-a2e740094a9d",
+            "user_id": "8692fdb9-727e-4d75-bc93-a2e740094a9d",
+            "identity_data": {
+              "email": "9o75drkl9v@ibolinva.com",
+              "email_verified": false,
+              "full_name": "Jimmy Conn",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "8692fdb9-727e-4d75-bc93-a2e740094a9d"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:20:33.99308318Z",
+            "created_at": "2025-07-29T08:20:33.993128Z",
+            "updated_at": "2025-07-29T08:20:33.993128Z",
+            "email": "9o75drkl9v@ibolinva.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:20:33.989785Z",
+        "updated_at": "2025-07-29T08:20:34.475776Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:20:33.825Z [INFO] - Supabase signup successful for 9o75drkl9v@ibolinva.com. Awaiting verification.
+2025-07-29T08:20:33.840Z [INFO] - Account ID 109 updated to 'pending_verification' in DB.
+2025-07-29T08:20:34.012Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "58b2a56a-ff3f-47b5-969a-acf8451fedb9",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "1qs9d4cgbg@xkxkud.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:20:34.003497121Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "1qs9d4cgbg@xkxkud.com",
+          "email_verified": false,
+          "full_name": "Karla Rath",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "58b2a56a-ff3f-47b5-969a-acf8451fedb9"
+        },
+        "identities": [
+          {
+            "identity_id": "e5cf3af8-0d9d-439b-809c-f73c9a117fb1",
+            "id": "58b2a56a-ff3f-47b5-969a-acf8451fedb9",
+            "user_id": "58b2a56a-ff3f-47b5-969a-acf8451fedb9",
+            "identity_data": {
+              "email": "1qs9d4cgbg@xkxkud.com",
+              "email_verified": false,
+              "full_name": "Karla Rath",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "58b2a56a-ff3f-47b5-969a-acf8451fedb9"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:20:34.001030954Z",
+            "created_at": "2025-07-29T08:20:34.001075Z",
+            "updated_at": "2025-07-29T08:20:34.001075Z",
+            "email": "1qs9d4cgbg@xkxkud.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:20:33.99859Z",
+        "updated_at": "2025-07-29T08:20:34.619076Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:20:34.014Z [INFO] - Supabase signup successful for 1qs9d4cgbg@xkxkud.com. Awaiting verification.
+2025-07-29T08:20:34.016Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "f6c41a4c-db82-4c74-aafd-8d92c823fbd7",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "jz817s0mz0@jxpomup.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:20:34.027575151Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "jz817s0mz0@jxpomup.com",
+          "email_verified": false,
+          "full_name": "Chris Botsford",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "f6c41a4c-db82-4c74-aafd-8d92c823fbd7"
+        },
+        "identities": [
+          {
+            "identity_id": "344ee705-0590-4079-bc04-14ae73834365",
+            "id": "f6c41a4c-db82-4c74-aafd-8d92c823fbd7",
+            "user_id": "f6c41a4c-db82-4c74-aafd-8d92c823fbd7",
+            "identity_data": {
+              "email": "jz817s0mz0@jxpomup.com",
+              "email_verified": false,
+              "full_name": "Chris Botsford",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "f6c41a4c-db82-4c74-aafd-8d92c823fbd7"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:20:34.024316724Z",
+            "created_at": "2025-07-29T08:20:34.02436Z",
+            "updated_at": "2025-07-29T08:20:34.02436Z",
+            "email": "jz817s0mz0@jxpomup.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:20:34.018849Z",
+        "updated_at": "2025-07-29T08:20:34.653133Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:20:34.018Z [INFO] - Supabase signup successful for jz817s0mz0@jxpomup.com. Awaiting verification.
+2025-07-29T08:20:34.045Z [INFO] - Account ID 108 updated to 'pending_verification' in DB.
+2025-07-29T08:20:34.057Z [INFO] - Account ID 110 updated to 'pending_verification' in DB.
+2025-07-29T08:20:37.615Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:20:37.747Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:20:37.762Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:20:40.850Z [INFO] - Waiting for email delivery... attempt 2
+2025-07-29T08:20:40.910Z [INFO] - Waiting for email delivery... attempt 2
+2025-07-29T08:20:40.933Z [INFO] - Waiting for email delivery... attempt 2
+2025-07-29T08:20:44.163Z [INFO] - Waiting for email delivery... attempt 3
+2025-07-29T08:20:44.172Z [INFO] - Waiting for email delivery... attempt 3
+2025-07-29T08:20:44.186Z [INFO] - Waiting for email delivery... attempt 3
+2025-07-29T08:20:47.329Z [INFO] - Waiting for email delivery... attempt 4
+2025-07-29T08:20:47.351Z [INFO] - Waiting for email delivery... attempt 4
+2025-07-29T08:20:47.372Z [INFO] - Waiting for email delivery... attempt 4
+2025-07-29T08:20:51.112Z [INFO] - Waiting for email delivery... attempt 5
+2025-07-29T08:20:51.166Z [INFO] - Waiting for email delivery... attempt 5
+2025-07-29T08:20:51.173Z [INFO] - Waiting for email delivery... attempt 5
+2025-07-29T08:20:54.291Z [INFO] - Waiting for email delivery... attempt 6
+2025-07-29T08:20:54.330Z [INFO] - Waiting for email delivery... attempt 6
+2025-07-29T08:20:54.339Z [INFO] - Waiting for email delivery... attempt 6
+2025-07-29T08:20:57.781Z [INFO] - Waiting for email delivery... attempt 7
+2025-07-29T08:20:57.815Z [INFO] - Waiting for email delivery... attempt 7
+2025-07-29T08:20:57.834Z [INFO] - Waiting for email delivery... attempt 7
+2025-07-29T08:21:00.959Z [INFO] - Waiting for email delivery... attempt 8
+2025-07-29T08:21:00.987Z [INFO] - Waiting for email delivery... attempt 8
+2025-07-29T08:21:01.018Z [INFO] - Waiting for email delivery... attempt 8
+2025-07-29T08:21:04.122Z [INFO] - Waiting for email delivery... attempt 9
+2025-07-29T08:21:04.153Z [INFO] - Waiting for email delivery... attempt 9
+2025-07-29T08:21:04.188Z [INFO] - Waiting for email delivery... attempt 9
+2025-07-29T08:21:07.295Z [INFO] - Waiting for email delivery... attempt 10
+2025-07-29T08:21:07.312Z [INFO] - Waiting for email delivery... attempt 10
+2025-07-29T08:21:07.358Z [INFO] - Waiting for email delivery... attempt 10
+2025-07-29T08:21:10.457Z [INFO] - Waiting for email delivery... attempt 11
+2025-07-29T08:21:10.479Z [INFO] - Waiting for email delivery... attempt 11
+2025-07-29T08:21:10.533Z [INFO] - Waiting for email delivery... attempt 11
+2025-07-29T08:21:13.637Z [INFO] - Waiting for email delivery... attempt 12
+2025-07-29T08:21:13.648Z [INFO] - Waiting for email delivery... attempt 12
+2025-07-29T08:21:13.682Z [INFO] - Waiting for email delivery... attempt 12
+2025-07-29T08:21:16.820Z [INFO] - Waiting for email delivery... attempt 13
+2025-07-29T08:21:16.850Z [INFO] - Waiting for email delivery... attempt 13
+2025-07-29T08:21:16.942Z [INFO] - Waiting for email delivery... attempt 13
+2025-07-29T08:21:20.237Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/8FDqiVr4JudYEgYwf3bWcZn5Td6Ilbczf2N3RFKp7hp7nqUAr_SBIPpB4cn-bnBlRfZ3oQFXEqCNxrEdqSuxtr2mVQ9SjsQ14i-oxx4Z4lQm6aGvKrxEt5mM7JitadrMClwRavOE4M0bl41NYxOIdGrcmvT-hjt5B-m3oGT8rHH04_vylLfrMWAaIrkKHQik5xTGPTmBaaXjBmpy9QXdKQXQh3olfaTnf1vFCSoJ34UEzBYooQFNT4hm0hsaUmyTAC-zCtu0OEDDiQFZXyo5e2ucRQPVU-J96I0546GFHuiRdHOVT6BpzL3uCv8alghTBl6ws8LW9y9THYleMMiU8qnEQ4alFBah13SLo5k0Ck4FuhGboCIZhrGJvuy9JrcdoGv3CUrOk-kqXdkNso28-wmwdhdxPTTZLJbi5vgyZqUoyd0tn5ZgIGZNVS9JkGQNEk-aHG3b6axOJZtFLnu7JgQXnSCAOuTR-5VmLeLLZ1Kt_lFC
+2025-07-29T08:21:20.251Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/9_1keeySIQkyCdewtMMJ86o9ltGtKlwH6QZ3MQ-nNnsNDyJaFUKHEEXAvCuHpQeKwR2n2Elz82guYW3SpmY6wZy3DW43h52LSnK08LwhFo4CvY2xU-yzfZizpgQDkyq3S9WxplQdvI5tLxguQDaghoA8llO0wFwrXY2eSBWGuMT7mGZINNfOLTfpvF9ELs7jsPvj2HPzn6LYhQC6KeM3f3v2okrHAZ-RMYt3um8l5qvA5OFr8MF8_LjJvwwXDsqJ0MUF6fyig2kU6ASAtYbVHgvLazFxJWvOrcU25Obr9jJ5dRYj0hT9JM6IUj42OjAgQY5GdSA1aa1P8J0hN63BkZ0AlRvepqXW6qDQXNEZxNDks2e_6Abb98gf9whttOLUC548ScHoYYvaNk60xonSWCvn1cW3-g8RgYfKXgjrXGIEQv3dKLEVBtvm_X55NDq5Eu692sS7g1zvTtsY7Nbzex858ZSi8zT87R92t96EtCDu96o
+2025-07-29T08:21:20.264Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/uRY_5iEjXWSsoCQUSsZNuV3QYCPzUyWNhihZbpgXpDp5Loy2KeYQ5m6tbFlpvKzlLLLnBRo2hBHTIcb3ff-pa7cUtdN_bC2JDaIS9ik9RWO0TTE0XN_Y_OjbyLlv82sWCRG7hN9UFuJjCq2EoZwTki3UhZswCIMaO3usv1mW8qMNRDQQq3_yl5KgUwtS7ipmmqayXChqYf3p9sUCdydBoWt8yKPHzmLpNlGDnv3i8rwpSCP54p-fV4muleRNhYcbzLYApoh735KlPckGb6eM_xw_zOlCf8ATgydKhJMXhn1y0-lR0BZkXcexIwZWgfmneVG_1RkWCVnXRjbUr48EK4C06qhXfPvD7piZQkqJzVlEC2v-0Sq2CHWJYn3HYpPcAY_XBrQ4BjwhDjleFqIN0B2ZGFSVUPYC4NUz3hrqn41H9TDzzhHM5LU5yo2owzRLS-RURz__3ULJEbZjKS8-iBRRq2xOypvh-Nna8mZQ-q9bIw
+2025-07-29T08:21:21.752Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:21:21.774Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:21:21.798Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:40:22.284Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:40:22.557Z [ERROR] - Could not generate temp email from API.
+{
+  "error": {
+    "error": {},
+    "providerId": "ngrok-406f"
+  }
+}
+2025-07-29T08:40:22.654Z [INFO] - Account record created in DB with ID: 111
+{
+  "email": "000c768d-733e-4538-80d3-9953de334c74@fallback.local",
+  "fullName": "Santos O'Hara"
+}
+2025-07-29T08:40:23.174Z [INFO] - Attempting Supabase signup for 000c768d-733e-4538-80d3-9953de334c74@fallback.local.
+2025-07-29T08:40:24.313Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "d0b5d66e-3fc2-4af9-8500-ae343ae0e754",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "000c768d-733e-4538-80d3-9953de334c74@fallback.local",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:40:24.246682466Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "000c768d-733e-4538-80d3-9953de334c74@fallback.local",
+          "email_verified": false,
+          "full_name": "Santos O'Hara",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "d0b5d66e-3fc2-4af9-8500-ae343ae0e754"
+        },
+        "identities": [
+          {
+            "identity_id": "2358f489-bd7b-456f-bf5b-fb7e6ccb24a2",
+            "id": "d0b5d66e-3fc2-4af9-8500-ae343ae0e754",
+            "user_id": "d0b5d66e-3fc2-4af9-8500-ae343ae0e754",
+            "identity_data": {
+              "email": "000c768d-733e-4538-80d3-9953de334c74@fallback.local",
+              "email_verified": false,
+              "full_name": "Santos O'Hara",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "d0b5d66e-3fc2-4af9-8500-ae343ae0e754"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:40:24.24422135Z",
+            "created_at": "2025-07-29T08:40:24.244266Z",
+            "updated_at": "2025-07-29T08:40:24.244266Z",
+            "email": "000c768d-733e-4538-80d3-9953de334c74@fallback.local"
+          }
+        ],
+        "created_at": "2025-07-29T08:40:24.241929Z",
+        "updated_at": "2025-07-29T08:40:24.901661Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:40:24.315Z [INFO] - Supabase signup successful for 000c768d-733e-4538-80d3-9953de334c74@fallback.local. Awaiting verification.
+2025-07-29T08:40:24.331Z [INFO] - Account ID 111 updated to 'pending_verification' in DB.
+2025-07-29T08:40:24.336Z [WARN] - Using fallback email for 000c768d-733e-4538-80d3-9953de334c74@fallback.local, cannot fetch verification link.
+2025-07-29T08:40:24.344Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:40:24.565Z [ERROR] - Could not generate temp email from API.
+{
+  "error": {
+    "error": {},
+    "providerId": "ngrok-406f"
+  }
+}
+2025-07-29T08:40:24.640Z [INFO] - Account record created in DB with ID: 112
+{
+  "email": "d0a3d3b7-e35c-4905-b553-884503ad1f35@fallback.local",
+  "fullName": "Tracey Schowalter"
+}
+2025-07-29T08:40:25.158Z [INFO] - Attempting Supabase signup for d0a3d3b7-e35c-4905-b553-884503ad1f35@fallback.local.
+2025-07-29T08:40:26.159Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "ca3b3bbb-0872-4083-8bba-d983561c4e73",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "d0a3d3b7-e35c-4905-b553-884503ad1f35@fallback.local",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:40:26.082617636Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "d0a3d3b7-e35c-4905-b553-884503ad1f35@fallback.local",
+          "email_verified": false,
+          "full_name": "Tracey Schowalter",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "ca3b3bbb-0872-4083-8bba-d983561c4e73"
+        },
+        "identities": [
+          {
+            "identity_id": "4861c814-e619-4162-971f-bc33aaca3ba1",
+            "id": "ca3b3bbb-0872-4083-8bba-d983561c4e73",
+            "user_id": "ca3b3bbb-0872-4083-8bba-d983561c4e73",
+            "identity_data": {
+              "email": "d0a3d3b7-e35c-4905-b553-884503ad1f35@fallback.local",
+              "email_verified": false,
+              "full_name": "Tracey Schowalter",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "ca3b3bbb-0872-4083-8bba-d983561c4e73"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:40:26.080123264Z",
+            "created_at": "2025-07-29T08:40:26.080165Z",
+            "updated_at": "2025-07-29T08:40:26.080165Z",
+            "email": "d0a3d3b7-e35c-4905-b553-884503ad1f35@fallback.local"
+          }
+        ],
+        "created_at": "2025-07-29T08:40:26.07774Z",
+        "updated_at": "2025-07-29T08:40:26.685667Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:40:26.163Z [INFO] - Supabase signup successful for d0a3d3b7-e35c-4905-b553-884503ad1f35@fallback.local. Awaiting verification.
+2025-07-29T08:40:26.182Z [INFO] - Account ID 112 updated to 'pending_verification' in DB.
+2025-07-29T08:40:26.185Z [WARN] - Using fallback email for d0a3d3b7-e35c-4905-b553-884503ad1f35@fallback.local, cannot fetch verification link.
+2025-07-29T08:50:19.536Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:50:20.031Z [INFO] - Account record created in DB with ID: 113
+{
+  "email": "silenthus.t.l.e.p.ge@gmail.com",
+  "fullName": "Conrad Harber"
+}
+2025-07-29T08:50:20.544Z [INFO] - Attempting Supabase signup for silenthus.t.l.e.p.ge@gmail.com.
+2025-07-29T08:50:21.583Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "8c4c66c6-16f6-4150-9d30-329d38e3368b",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthus.t.l.e.p.ge@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:50:21.640086061Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthus.t.l.e.p.ge@gmail.com",
+          "email_verified": false,
+          "full_name": "Conrad Harber",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "8c4c66c6-16f6-4150-9d30-329d38e3368b"
+        },
+        "identities": [
+          {
+            "identity_id": "4e176e2d-7ece-4a72-8d7d-1b4e4b1612a1",
+            "id": "8c4c66c6-16f6-4150-9d30-329d38e3368b",
+            "user_id": "8c4c66c6-16f6-4150-9d30-329d38e3368b",
+            "identity_data": {
+              "email": "silenthus.t.l.e.p.ge@gmail.com",
+              "email_verified": false,
+              "full_name": "Conrad Harber",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "8c4c66c6-16f6-4150-9d30-329d38e3368b"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:50:21.637588469Z",
+            "created_at": "2025-07-29T08:50:21.637631Z",
+            "updated_at": "2025-07-29T08:50:21.637631Z",
+            "email": "silenthus.t.l.e.p.ge@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:50:21.635003Z",
+        "updated_at": "2025-07-29T08:50:22.262342Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:50:21.585Z [INFO] - Supabase signup successful for silenthus.t.l.e.p.ge@gmail.com. Awaiting verification.
+2025-07-29T08:50:21.605Z [INFO] - Account ID 113 updated to 'pending_verification' in DB.
+2025-07-29T08:50:24.938Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:50:28.159Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/C0rMP9DwbuKa322rdfzUdVyF9ZrxriyZo6h3IRtQ6xu02qgPUrcHBHmQQlAuN2GN1I-dSFsAwFTG7jf2jTdMEvSy4gwrg2lkrtQTUCKUEuokUhdeZelACIzxjYjcbb5eUHYQGppCBZRbSBjRTHefQNyeV7WOPIGq1b4alb9A1N4WODE5j6D6EzlKfF8o1khXXiv2ddh9vxdXpaGvxN0TZUu52wnKMmmJIP-NSQYx0-v2s14aFLYjOGhDy6VslrgJEnrVMk3XIxFAsFAFVfUl-zoakrnTgGmby3Qh1T9vKzDg93r6lXfXDFcAyZ_Z4vqMoPi8-ReE5uFLKEfW4QbiaRuprBZLfH6-su2Ph4e_5l4bh4Y8CTKUMheIVURhjzW7HjPdLaK9Omv0UksvxeOWjLtjAx2pSQkzxNga0Vy5ScdzTI2HnXprX5_kyFK5x298CVvN9pxDC_jeoTmQlidKnNyoj2l3SIneOqxDPoHeCXyFme1dIy_ynqttUg
+2025-07-29T08:50:29.938Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:50:31.042Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:50:31.250Z [INFO] - Account record created in DB with ID: 114
+{
+  "email": "silenthus.t.l.e.p.g.e@gmail.com",
+  "fullName": "Dale Dickinson"
+}
+2025-07-29T08:50:31.753Z [INFO] - Attempting Supabase signup for silenthus.t.l.e.p.g.e@gmail.com.
+2025-07-29T08:50:32.619Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "c0de0837-14db-4059-ae89-adc2b93fab91",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthus.t.l.e.p.g.e@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:50:32.685954081Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthus.t.l.e.p.g.e@gmail.com",
+          "email_verified": false,
+          "full_name": "Dale Dickinson",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "c0de0837-14db-4059-ae89-adc2b93fab91"
+        },
+        "identities": [
+          {
+            "identity_id": "b2c879cf-05b1-4d30-b559-7231594f202f",
+            "id": "c0de0837-14db-4059-ae89-adc2b93fab91",
+            "user_id": "c0de0837-14db-4059-ae89-adc2b93fab91",
+            "identity_data": {
+              "email": "silenthus.t.l.e.p.g.e@gmail.com",
+              "email_verified": false,
+              "full_name": "Dale Dickinson",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "c0de0837-14db-4059-ae89-adc2b93fab91"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:50:32.683581879Z",
+            "created_at": "2025-07-29T08:50:32.683626Z",
+            "updated_at": "2025-07-29T08:50:32.683626Z",
+            "email": "silenthus.t.l.e.p.g.e@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:50:32.681014Z",
+        "updated_at": "2025-07-29T08:50:33.305748Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:50:32.621Z [INFO] - Supabase signup successful for silenthus.t.l.e.p.g.e@gmail.com. Awaiting verification.
+2025-07-29T08:50:32.651Z [INFO] - Account ID 114 updated to 'pending_verification' in DB.
+2025-07-29T08:50:36.116Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/GjL-X2NN85hrWgFPpXzE_BqL4JNxrkWhfI1aWFiPtyGpTjcrdZtttoVhf-LxYyXn1IhwMq7rOzSVFaH3Vh53qBsJy0_E8Q1jVYAO-XrsN6sLZOoDT9Mx2B5X_NN9l8MXiG7KBJkJMIz2jGkteknCu8zuIgJD-PV5ezwf-V8ts0IIJvZ3u7wGEDY6RFnQtG0q2e9IIFDKsXjvvOwZrm8__ckrwk_HGlpp1fUYn4zPFcHQO54VKwaBP3ZlxORlMTtOxc1mrZNqa0-JPRYPLNOexR3bZMhDoiifzlJekFEnmALHk49wXjxsVmUXWRFFirF7aP892oV5gckbbdj8YPScW62i22k2OBVVxlQ6LQ_X2wtxlCSEu_xes9ubX2ciXAac3ORhidjg2AAE1UJxc_sEXze7y2NTMyA68vamwFAdI-Y030D6AODNB-79U3t2A-WCNxnus547KImQ8X4VZvHHXKgwnB7Nqq9UfruDbRQ-o0dX07NmS5LSBx39CaY
+2025-07-29T08:50:37.585Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:51:40.581Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:51:41.233Z [INFO] - Account record created in DB with ID: 115
+{
+  "email": "silenthu.stlepge@gmail.com",
+  "fullName": "Chad Schmeler"
+}
+2025-07-29T08:51:41.749Z [INFO] - Attempting Supabase signup for silenthu.stlepge@gmail.com.
+2025-07-29T08:51:42.731Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "a69104ff-b6d8-4707-b74a-ff73fc2977a0",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stlepge@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:51:42.78649106Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stlepge@gmail.com",
+          "email_verified": false,
+          "full_name": "Chad Schmeler",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "a69104ff-b6d8-4707-b74a-ff73fc2977a0"
+        },
+        "identities": [
+          {
+            "identity_id": "1257ec1d-1abe-40fa-a64f-14fd188cf685",
+            "id": "a69104ff-b6d8-4707-b74a-ff73fc2977a0",
+            "user_id": "a69104ff-b6d8-4707-b74a-ff73fc2977a0",
+            "identity_data": {
+              "email": "silenthu.stlepge@gmail.com",
+              "email_verified": false,
+              "full_name": "Chad Schmeler",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "a69104ff-b6d8-4707-b74a-ff73fc2977a0"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:51:42.784093799Z",
+            "created_at": "2025-07-29T08:51:42.784134Z",
+            "updated_at": "2025-07-29T08:51:42.784134Z",
+            "email": "silenthu.stlepge@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:51:42.781643Z",
+        "updated_at": "2025-07-29T08:51:43.409596Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:51:42.733Z [INFO] - Supabase signup successful for silenthu.stlepge@gmail.com. Awaiting verification.
+2025-07-29T08:51:42.756Z [INFO] - Account ID 115 updated to 'pending_verification' in DB.
+2025-07-29T08:51:46.031Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:51:49.194Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/EcH2_KOSDlRRwDOJsxNu7boA8JdELga62ZlbhfqLNpH5CqnERtdL5iJ-mCV1zYdGF2D3_rTGlG8nYnk3PN9Rfyk0fy5hls4NbSuvTqxRPcWHmoFrLTAvevgIPs-mckrl7LSvPMkCsMWTY2pW0NC4eDCvvUivLORvhY-NFgDKgWWq0_d5Av07bbTgdoD6FlTDM3PPuElGMQfEUE-vHeAxc8aaEdoGElU-RgGvrlSFyy1JMeSI2ySfND3XazbJEN-Z3FET8T0YIMm2AnQ588PZS1ytOITGwBcKnCmPYfK94XQAGhEBT7-KUA4CF8QWXkw1DEiIBCczn-RL5Cds7U1GQQffaGRIPArHNk6z21ZOR9wFninXsreOZJv2KAxN9gQVuyd7ejfL0fLCB8IWovGyBlbc9eiD5fUhycYm9ah21lEgoQnmLMkt7caQaEqTNSwQbokHB77Jlgr2srENYRgavZmLyhXngO1YCy5sq8W9u9AahzN8uUXM
+2025-07-29T08:51:50.477Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:51:51.194Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:51:51.528Z [INFO] - Account record created in DB with ID: 116
+{
+  "email": "silenthu.stlepg.e@gmail.com",
+  "fullName": "Joel Huels"
+}
+2025-07-29T08:51:52.036Z [INFO] - Attempting Supabase signup for silenthu.stlepg.e@gmail.com.
+2025-07-29T08:51:52.998Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "b8da986f-f2f1-40cd-a73e-bfedbe217477",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stlepg.e@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:51:53.065639921Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stlepg.e@gmail.com",
+          "email_verified": false,
+          "full_name": "Joel Huels",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "b8da986f-f2f1-40cd-a73e-bfedbe217477"
+        },
+        "identities": [
+          {
+            "identity_id": "48789fd1-e165-47b1-bbf7-94335b8c29e3",
+            "id": "b8da986f-f2f1-40cd-a73e-bfedbe217477",
+            "user_id": "b8da986f-f2f1-40cd-a73e-bfedbe217477",
+            "identity_data": {
+              "email": "silenthu.stlepg.e@gmail.com",
+              "email_verified": false,
+              "full_name": "Joel Huels",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "b8da986f-f2f1-40cd-a73e-bfedbe217477"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:51:53.062941361Z",
+            "created_at": "2025-07-29T08:51:53.062982Z",
+            "updated_at": "2025-07-29T08:51:53.062982Z",
+            "email": "silenthu.stlepg.e@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:51:53.059787Z",
+        "updated_at": "2025-07-29T08:51:53.676343Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:51:53.001Z [INFO] - Supabase signup successful for silenthu.stlepg.e@gmail.com. Awaiting verification.
+2025-07-29T08:51:53.023Z [INFO] - Account ID 116 updated to 'pending_verification' in DB.
+2025-07-29T08:51:56.331Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:51:59.482Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/HJm7FRdd7tYF5ofKBkVWVriPnLzg-ZtyqWnyJ434wjlnqdvf6E2i7zYsfX4hJlNAvrof11JUHgzVYlV5-_pYNoagK21-c5ZVVI7eucNWyJbgF_2zsWpiEDQ9S29t9O6qU7FrIlTaH2L2us7i1lhmQUbVtYO1EAeSY-DweAUigtWIoJIYNmUIj88Ds2s1_dhhpvkl80fgn4LG9fsdKA8HDLaAaaCWaA_Utvau1MA5RMgPyXciXhyQWqh4pGOc2l1mVk90l4dh69mntkeOFim-4hjn93fqYfpMtJNpCEAMRWlIfwJ2maCSBLbKmU7uqhgF0jy-70xlIbRR5b79JEh37GhdipUF6aOMRnYvebyJTnYvINSpsRuVSC_acnoH36siMkBpPPp5SKDml0wfLVSOs-U2mGYtRlfQcuRfprt2j_VEAZTBA8UFbERQUCMQ93nINOeinYCYuT_xyFm6-noXo6hkLKXF2eDbOwZhON4bd63OUP3eMCB_Jg
+2025-07-29T08:52:00.753Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:52:01.357Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:52:01.571Z [INFO] - Account record created in DB with ID: 117
+{
+  "email": "silenthu.stlep.ge@gmail.com",
+  "fullName": "Johnathan Labadie"
+}
+2025-07-29T08:52:02.080Z [INFO] - Attempting Supabase signup for silenthu.stlep.ge@gmail.com.
+2025-07-29T08:52:03.031Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "d59168ad-eab7-4f4d-839e-c7578bb9e801",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stlep.ge@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:52:03.006703061Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stlep.ge@gmail.com",
+          "email_verified": false,
+          "full_name": "Johnathan Labadie",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "d59168ad-eab7-4f4d-839e-c7578bb9e801"
+        },
+        "identities": [
+          {
+            "identity_id": "df648acd-63eb-40d8-9cf5-7a1ba129ce8d",
+            "id": "d59168ad-eab7-4f4d-839e-c7578bb9e801",
+            "user_id": "d59168ad-eab7-4f4d-839e-c7578bb9e801",
+            "identity_data": {
+              "email": "silenthu.stlep.ge@gmail.com",
+              "email_verified": false,
+              "full_name": "Johnathan Labadie",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "d59168ad-eab7-4f4d-839e-c7578bb9e801"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:52:03.003933986Z",
+            "created_at": "2025-07-29T08:52:03.003975Z",
+            "updated_at": "2025-07-29T08:52:03.003975Z",
+            "email": "silenthu.stlep.ge@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:52:03.000829Z",
+        "updated_at": "2025-07-29T08:52:03.623568Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:52:03.033Z [INFO] - Supabase signup successful for silenthu.stlep.ge@gmail.com. Awaiting verification.
+2025-07-29T08:52:03.050Z [INFO] - Account ID 117 updated to 'pending_verification' in DB.
+2025-07-29T08:52:06.383Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:52:10.394Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/bkPFLo-Z1MbjpE9IUIzwVpjhLz-iNcH-FSKomHz1b1WYrYSXfTvs5i-bQq6K7zzrZTqfZeF9CdsbKhwg26-N_yrVxPunwPbCzXqA8jSmcAqPNTtDYpgxeG-jku3Oq47zrkV4oqoQ_n4g9EJ-cG10K1chDMGAn-yXS9XVMtqyZr0Sn4quhpmrqjlDZCqzBCYMrCFI29hbxPgdkZI20obMEN5WM6yC6r2ue4T8SmYJfo7y4B5pwywh9xFEgL1FvdJOG-hOyMcbVy0cY9VNgArSwEdTZW1Eh7iGjGwwBsVFxlOv2Pd_VP2dSreRDLlbdr8Hj2T6hFPIXLUH_SiV3Abd5J3giXGOLZcseZ38bsv8T96cJWQO4lHeSeU8KYfTJZhGx2yJZkcKVot4ApcPBE91Du14eqMaEhwhp1-kzowm_CZofark6KPaUhXicWH0rZi4l-KGLVZM_FrOPUrYjD2DwE28-HP_GTlqiH4JDWjl0EIJBLu2j9jUVA
+2025-07-29T08:52:12.860Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:52:14.549Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:52:16.799Z [INFO] - Account record created in DB with ID: 118
+{
+  "email": "silenthu.stlep.g.e@gmail.com",
+  "fullName": "Jeannette Tromp"
+}
+2025-07-29T08:52:17.316Z [INFO] - Attempting Supabase signup for silenthu.stlep.g.e@gmail.com.
+2025-07-29T08:52:18.210Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "57cd537b-5eaf-447c-b6c3-b72c8bfa6526",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stlep.g.e@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:52:18.229598244Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stlep.g.e@gmail.com",
+          "email_verified": false,
+          "full_name": "Jeannette Tromp",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "57cd537b-5eaf-447c-b6c3-b72c8bfa6526"
+        },
+        "identities": [
+          {
+            "identity_id": "c79d559c-7822-4c23-8da3-e3b7036b8c04",
+            "id": "57cd537b-5eaf-447c-b6c3-b72c8bfa6526",
+            "user_id": "57cd537b-5eaf-447c-b6c3-b72c8bfa6526",
+            "identity_data": {
+              "email": "silenthu.stlep.g.e@gmail.com",
+              "email_verified": false,
+              "full_name": "Jeannette Tromp",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "57cd537b-5eaf-447c-b6c3-b72c8bfa6526"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:52:18.227049189Z",
+            "created_at": "2025-07-29T08:52:18.227091Z",
+            "updated_at": "2025-07-29T08:52:18.227091Z",
+            "email": "silenthu.stlep.g.e@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:52:18.224535Z",
+        "updated_at": "2025-07-29T08:52:18.891718Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:52:18.214Z [INFO] - Supabase signup successful for silenthu.stlep.g.e@gmail.com. Awaiting verification.
+2025-07-29T08:52:18.249Z [INFO] - Account ID 118 updated to 'pending_verification' in DB.
+2025-07-29T08:52:21.639Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/_rYkxKWT1rG7iLyFBu3OX0ur8ihhaOURJwpU_Y9dPK2-uxSLEHWHzRkNPq6pR0Ri8Zu8lk-TDfzCAveM3v8YIpg3E5FwSLYuIjrBX8gB4I454rIW2hwFWGQtB1bf_eVxNBePQW24QZTeATuYnbm8Y7xYTnN4TbM9ff3ucwyP-m2b-RFUOnU0U_rt01i3Hdhkt40lPPw5Q_ZomKDyqtbZQbx6r2oW7kU5pJkyeE1ETcqP8y7hm8hHRK2HiRROcUVBXj0vL_NhnXIZKpGL-_sPKdkYztp6LHNsyoVScgf7bB4-ey48Xibw8JW_b2Z-1ji2uy7e8t_4uRX9aJDj72mw1rMV1rSqduoPwiSjadavxbYoUBdQx1F9UIwzXSatZ3wtmZ_NnUUfmNIBh2bURBAE5rXG05dKsFAyqvTQz7T0d0FUgFRjMOq_3KM_XraLg9xGF_oNGURa8_QsWwau6zxuAx-Yf4irsYWg_YJ3mUnZGSlgSlbLsJ57HAE
+2025-07-29T08:52:22.790Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:52:23.527Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:52:23.969Z [INFO] - Account record created in DB with ID: 119
+{
+  "email": "silenthu.stle.pge@gmail.com",
+  "fullName": "Hugo Kozey"
+}
+2025-07-29T08:52:24.487Z [INFO] - Attempting Supabase signup for silenthu.stle.pge@gmail.com.
+2025-07-29T08:52:25.441Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "20f92976-d306-4e5f-a8da-f9d4b6d85808",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stle.pge@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:52:25.409433227Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stle.pge@gmail.com",
+          "email_verified": false,
+          "full_name": "Hugo Kozey",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "20f92976-d306-4e5f-a8da-f9d4b6d85808"
+        },
+        "identities": [
+          {
+            "identity_id": "c6a8b691-aced-4063-b7ae-e2b48d8847f0",
+            "id": "20f92976-d306-4e5f-a8da-f9d4b6d85808",
+            "user_id": "20f92976-d306-4e5f-a8da-f9d4b6d85808",
+            "identity_data": {
+              "email": "silenthu.stle.pge@gmail.com",
+              "email_verified": false,
+              "full_name": "Hugo Kozey",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "20f92976-d306-4e5f-a8da-f9d4b6d85808"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:52:25.4069618Z",
+            "created_at": "2025-07-29T08:52:25.407006Z",
+            "updated_at": "2025-07-29T08:52:25.407006Z",
+            "email": "silenthu.stle.pge@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:52:25.404454Z",
+        "updated_at": "2025-07-29T08:52:26.012509Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:52:25.442Z [INFO] - Supabase signup successful for silenthu.stle.pge@gmail.com. Awaiting verification.
+2025-07-29T08:52:25.461Z [INFO] - Account ID 119 updated to 'pending_verification' in DB.
+2025-07-29T08:52:30.737Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:52:33.892Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/4qJX1MNbtFyW2WBVIeSOag3Q6QftZCi9JFZa3kR13nYuKpKpBA0P4lPEd3W-YgdhPFTOR08f47hzUg2Mv1JDaXkMqDxGEurQJuk_0jO8yGR_WQugo50RQjnxP9lUhX8wB2gul1KWy48T9tHjcQr-NZS0oCwqVhXVZSFc82ZaM2NK_Jg5WxmRlY8bUNsX78J8a4rbyvhH6PlDUvObdAW0KYQUOO8uly8p3R6KZyVy5vAMFQtQO4mNWk-o2di9lW594ltsafXHYVOInmRsVwCrlYkW3ThUXwpinawibEdrcqMS1hcwQXmbvVUiy5fGvb9RxaOdDskcIQjfeaNkET1Xyyj5IAfRYQMZN1pB_UF9MhNhHvMg3GYIVZ1eEdl6u6rl4gQlI1k2w8ZnbGxvXfdphn8bIS4PBiTDy-7oZbkAtJz9BnSTiaDaZYwVaEDsDQIDydGyGtocjze1qzBYAKtD1wTi2UWDIxR102iVJaEVvSV5urMo46amRw
+2025-07-29T08:52:35.222Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:52:35.907Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:52:36.096Z [INFO] - Account record created in DB with ID: 120
+{
+  "email": "silenthu.stle.pg.e@gmail.com",
+  "fullName": "Meredith Goodwin"
+}
+2025-07-29T08:52:36.611Z [INFO] - Attempting Supabase signup for silenthu.stle.pg.e@gmail.com.
+2025-07-29T08:52:37.692Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "c9481ab6-0c14-41eb-8359-490f780998b5",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stle.pg.e@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:52:37.538129625Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stle.pg.e@gmail.com",
+          "email_verified": false,
+          "full_name": "Meredith Goodwin",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "c9481ab6-0c14-41eb-8359-490f780998b5"
+        },
+        "identities": [
+          {
+            "identity_id": "87a5f373-96f5-4fd1-9b9a-7997ce175ed6",
+            "id": "c9481ab6-0c14-41eb-8359-490f780998b5",
+            "user_id": "c9481ab6-0c14-41eb-8359-490f780998b5",
+            "identity_data": {
+              "email": "silenthu.stle.pg.e@gmail.com",
+              "email_verified": false,
+              "full_name": "Meredith Goodwin",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "c9481ab6-0c14-41eb-8359-490f780998b5"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:52:37.5354139Z",
+            "created_at": "2025-07-29T08:52:37.535455Z",
+            "updated_at": "2025-07-29T08:52:37.535455Z",
+            "email": "silenthu.stle.pg.e@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:52:37.532846Z",
+        "updated_at": "2025-07-29T08:52:38.174594Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:52:37.695Z [INFO] - Supabase signup successful for silenthu.stle.pg.e@gmail.com. Awaiting verification.
+2025-07-29T08:52:37.723Z [INFO] - Account ID 120 updated to 'pending_verification' in DB.
+2025-07-29T08:52:41.143Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/AB-EFCWfK2QnFiBxqXnS0mImYZEM6Ht81lj3-O899nXlPEkhWtVMX6xUsx_I0CHuM7Z1o2UlA9RZujnMJpIWevxSTB8tskdvI_PTA5swTUSKzCKDwA5_HsiRAgItJn4WNKVKmr9qFVmbdncXjF8KVCEiKeHNgIxp41CyCBmh7bUvOsZG6_K1Y4PDYNfZahlZT4_a9_D-iivnlSbkAp1WMok3jWS_HwJ6VqN6KF7GW-Q65Ynar4XRWD9UlWMuG0f6mXPygJqmh0ygE9W6QOm1V_3M_pQGGSV7Um8W32j8W7gDS41SFLFg0xjNtMuBlIAVVJmZxi4KcsUSITOEeUvXo7pDYKYXlBRA9SdAncYLRKWHdh15FHGXLZLxeW9lrEhWbXClPQ8NQTcgI2-RnDCmmlBOMpNmyepqAG3W8oXMTzR6j-nQutdWuwejrcaReTmRSUXgNVtTzr1pPbBUTyMfctVHXTnqF9DP0Iko97jSCbEccUYFDKQ7L2g
+2025-07-29T08:52:42.235Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:52:43.045Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:52:43.341Z [INFO] - Account record created in DB with ID: 121
+{
+  "email": "silenthu.stle.p.ge@gmail.com",
+  "fullName": "Carrie Okuneva DVM"
+}
+2025-07-29T08:52:43.859Z [INFO] - Attempting Supabase signup for silenthu.stle.p.ge@gmail.com.
+2025-07-29T08:52:44.873Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "5f498953-7af1-423b-b1f2-bedd111c6910",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stle.p.ge@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:52:44.851457607Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stle.p.ge@gmail.com",
+          "email_verified": false,
+          "full_name": "Carrie Okuneva DVM",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "5f498953-7af1-423b-b1f2-bedd111c6910"
+        },
+        "identities": [
+          {
+            "identity_id": "4b1c2715-e5ca-46e7-8ca0-d325c904c166",
+            "id": "5f498953-7af1-423b-b1f2-bedd111c6910",
+            "user_id": "5f498953-7af1-423b-b1f2-bedd111c6910",
+            "identity_data": {
+              "email": "silenthu.stle.p.ge@gmail.com",
+              "email_verified": false,
+              "full_name": "Carrie Okuneva DVM",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "5f498953-7af1-423b-b1f2-bedd111c6910"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:52:44.849036362Z",
+            "created_at": "2025-07-29T08:52:44.84908Z",
+            "updated_at": "2025-07-29T08:52:44.84908Z",
+            "email": "silenthu.stle.p.ge@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:52:44.846464Z",
+        "updated_at": "2025-07-29T08:52:45.462953Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:52:44.875Z [INFO] - Supabase signup successful for silenthu.stle.p.ge@gmail.com. Awaiting verification.
+2025-07-29T08:52:44.949Z [INFO] - Account ID 121 updated to 'pending_verification' in DB.
+2025-07-29T08:52:48.290Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:52:51.439Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/WWs-juTiaKs-aIFGftcqE7DX1q1Nm8HSk4LYPEdIztJmuCp6SLx5rAej66Su5qHwLiHc3GqCgKE3Gk6hg22tC2_gv25jg9sl2ORtdQ7_27aj_tfyRwhjMrfoS2Kg5bvlctGMSSaqH2hckgWc76Nq0Fv4EwzGPjP_biojA07YyIqqoTemqkoJMY5sPJl-CcTsW1M6GmHBmZ-lRQG6yVN_ud65lYK9ZlF5LzmQ-qhKmySPWJ2O0ooD1SQwnn6yIL-ukM0qdCDRn8n6IANvnxhf1O7VG9vUh0wcwVfr5fXWvkA3T25EV2jDqbILpgVPHttK1M6I02xsrPAVSx7QC0xsIwzj1E8adwZ1LpgjkHpWSL1yKEAvUhBGlkx22BjoyBhxjN29Rpw1TxgPsQa9_Xqmh8RtvrLHBnfkcPYnPIZmdoPeO-5pa2wryLibo62tlesGdrA_5ATbM3zrufslIMHF_kqznI7P6Rz9HLvlmpiQixNNX0TyW12UZow
+2025-07-29T08:52:52.598Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:52:53.249Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:52:53.671Z [INFO] - Account record created in DB with ID: 122
+{
+  "email": "silenthu.stle.p.g.e@gmail.com",
+  "fullName": "Ms. Marjorie Reinger"
+}
+2025-07-29T08:52:54.183Z [INFO] - Attempting Supabase signup for silenthu.stle.p.g.e@gmail.com.
+2025-07-29T08:52:55.068Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "9e310eea-d9dc-407c-8eb4-0c7a3e0f8e75",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stle.p.g.e@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:52:55.125393626Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stle.p.g.e@gmail.com",
+          "email_verified": false,
+          "full_name": "Ms. Marjorie Reinger",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "9e310eea-d9dc-407c-8eb4-0c7a3e0f8e75"
+        },
+        "identities": [
+          {
+            "identity_id": "4f60b6b2-c2e2-4f0c-b811-7b5ab445aa19",
+            "id": "9e310eea-d9dc-407c-8eb4-0c7a3e0f8e75",
+            "user_id": "9e310eea-d9dc-407c-8eb4-0c7a3e0f8e75",
+            "identity_data": {
+              "email": "silenthu.stle.p.g.e@gmail.com",
+              "email_verified": false,
+              "full_name": "Ms. Marjorie Reinger",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "9e310eea-d9dc-407c-8eb4-0c7a3e0f8e75"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:52:55.122952779Z",
+            "created_at": "2025-07-29T08:52:55.122997Z",
+            "updated_at": "2025-07-29T08:52:55.122997Z",
+            "email": "silenthu.stle.p.g.e@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:52:55.12021Z",
+        "updated_at": "2025-07-29T08:52:55.747326Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:52:55.071Z [INFO] - Supabase signup successful for silenthu.stle.p.g.e@gmail.com. Awaiting verification.
+2025-07-29T08:52:55.085Z [INFO] - Account ID 122 updated to 'pending_verification' in DB.
+2025-07-29T08:52:58.368Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:53:01.522Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.af.d.sendibt2.com/tr/cl/MT4N3ObYSdZIKvpU5-qBDOM4KfE9qws4pXgq-IO_nQmwt92BV0-6tWIw5wdPUQM6FG7FhMtfA46zMWBPIaIPNdJu72s5hNh78B9QcR3SinVpqbFLyWQHWsPRC7D9yPKQ44NSkAwcW1Yvi2hnQIfF-rqszWRRQuLs3MRcZNx_BaEKGrlKxf-tpt_fJIRNfLSgZR5llc68VRUTq5tQtSh4QkA_3p3AvjRxhLVX2uecsTYxwR95YIIagRers2zJOyP4UqMXx0lZQE12UWuA-iPHOMBhFe8upJK_tBwqHkKuauEt9KepPczi1fLmfuMoGN_C-xcpb-csW11hBgeryF_UQ6o6h29ThOwhMH7qQMTigpzjx0vC8Qa0Hs4rMuUM8Oyb8gthnbOWH6Oo6c2ZjX-ZNS3Qwi7C3Oi-pOfV7mEw90AgY47f9DG7NK3EjAsYvk4tlSWFaiaK1qWYokmE5zO8-KACsanumSL6VaqH3ciT9SzzXC1P3M7IQRT6
+2025-07-29T08:53:02.669Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:53:03.456Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:53:03.657Z [INFO] - Account record created in DB with ID: 123
+{
+  "email": "silenthu.stl.epge@gmail.com",
+  "fullName": "Michael Streich"
+}
+2025-07-29T08:53:04.167Z [INFO] - Attempting Supabase signup for silenthu.stl.epge@gmail.com.
+2025-07-29T08:53:05.021Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "a7c9d0f5-e3d4-47fc-a5ee-afb02942e203",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stl.epge@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:53:05.093368711Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stl.epge@gmail.com",
+          "email_verified": false,
+          "full_name": "Michael Streich",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "a7c9d0f5-e3d4-47fc-a5ee-afb02942e203"
+        },
+        "identities": [
+          {
+            "identity_id": "ece165f2-8bd2-4e13-8ebc-7777843e2e5e",
+            "id": "a7c9d0f5-e3d4-47fc-a5ee-afb02942e203",
+            "user_id": "a7c9d0f5-e3d4-47fc-a5ee-afb02942e203",
+            "identity_data": {
+              "email": "silenthu.stl.epge@gmail.com",
+              "email_verified": false,
+              "full_name": "Michael Streich",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "a7c9d0f5-e3d4-47fc-a5ee-afb02942e203"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:53:05.090752973Z",
+            "created_at": "2025-07-29T08:53:05.090797Z",
+            "updated_at": "2025-07-29T08:53:05.090797Z",
+            "email": "silenthu.stl.epge@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:53:05.088202Z",
+        "updated_at": "2025-07-29T08:53:05.700942Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:53:05.025Z [INFO] - Supabase signup successful for silenthu.stl.epge@gmail.com. Awaiting verification.
+2025-07-29T08:53:05.041Z [INFO] - Account ID 123 updated to 'pending_verification' in DB.
+2025-07-29T08:53:08.518Z [INFO] - Waiting for email delivery... attempt 1
+2025-07-29T08:53:11.679Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/8ZLMETeoz5NQ9DUAkwT69BYaSA99zWUZ3PCLHgqSDyS3VsqZZjh4hHJhYhDjxuIO8ekee2knLS1C6TVrzwR7ZRvuz_kACmhICdWNsYQ7394J5zCAo8Aaq6BCd8s2zFZsOPUd1mXlL654PCf88MwkH_BN8EOJoQWX9atsfSreUS04grozbOS6oL47pL3EhnAJlUZH5Ta_lObuTRGn1WWbMPgwZ9r4gtvIYXw1lBkmm20-a2JRpW9g0gWsxRF7CAeJqec6FmzWxOQo8frRFIkZArsZ5XTh6MkBuMeQtBUWLCqPZC7X7Tb03ZT3jh58Je3cK2st3ju_IM9wBQNM72rk-FWKAFMz_RmEUbWFf81rCmRTZLXevAfhNGY3m7hJFgVgEWJKaz-ObydzMHoflPbSyPNJRnEDo5y8vs4zzZadbTkjaNIjZyI1Yfu9BKr1a9xdAcmb5axfLzY0c6QkQwpqH9L30Bno5CeXGAip2gVFEsRv3G4hI7C10w
+2025-07-29T08:53:13.238Z [INFO] - Confirmation URL visited successfully. Marking account as verified.
+2025-07-29T08:53:14.262Z [INFO] - Database initialized for new account creation.
+2025-07-29T08:53:14.468Z [INFO] - Account record created in DB with ID: 124
+{
+  "email": "silenthu.stl.epg.e@gmail.com",
+  "fullName": "Neal Nader"
+}
+2025-07-29T08:53:14.982Z [INFO] - Attempting Supabase signup for silenthu.stl.epg.e@gmail.com.
+2025-07-29T08:53:15.989Z [INFO] - Supabase signup response received.
+{
+  "response": {
+    "data": {
+      "user": {
+        "id": "ca13fe61-6a5d-476e-8d23-b61f2b67cb56",
+        "aud": "authenticated",
+        "role": "authenticated",
+        "email": "silenthu.stl.epg.e@gmail.com",
+        "phone": "",
+        "confirmation_sent_at": "2025-07-29T08:53:15.91808071Z",
+        "app_metadata": {
+          "provider": "email",
+          "providers": [
+            "email"
+          ]
+        },
+        "user_metadata": {
+          "email": "silenthu.stl.epg.e@gmail.com",
+          "email_verified": false,
+          "full_name": "Neal Nader",
+          "invite_attempts": 0,
+          "invite_code": "LITEMODE",
+          "needs_invite_code": false,
+          "phone_verified": false,
+          "sub": "ca13fe61-6a5d-476e-8d23-b61f2b67cb56"
+        },
+        "identities": [
+          {
+            "identity_id": "67c944fe-aed1-4986-96fb-de01bb442905",
+            "id": "ca13fe61-6a5d-476e-8d23-b61f2b67cb56",
+            "user_id": "ca13fe61-6a5d-476e-8d23-b61f2b67cb56",
+            "identity_data": {
+              "email": "silenthu.stl.epg.e@gmail.com",
+              "email_verified": false,
+              "full_name": "Neal Nader",
+              "invite_attempts": 0,
+              "invite_code": "LITEMODE",
+              "needs_invite_code": false,
+              "phone_verified": false,
+              "sub": "ca13fe61-6a5d-476e-8d23-b61f2b67cb56"
+            },
+            "provider": "email",
+            "last_sign_in_at": "2025-07-29T08:53:15.91554763Z",
+            "created_at": "2025-07-29T08:53:15.91559Z",
+            "updated_at": "2025-07-29T08:53:15.91559Z",
+            "email": "silenthu.stl.epg.e@gmail.com"
+          }
+        ],
+        "created_at": "2025-07-29T08:53:15.91322Z",
+        "updated_at": "2025-07-29T08:53:16.514946Z",
+        "is_anonymous": false
+      },
+      "session": null
+    },
+    "error": null
+  }
+}
+2025-07-29T08:53:15.991Z [INFO] - Supabase signup successful for silenthu.stl.epg.e@gmail.com. Awaiting verification.
+2025-07-29T08:53:16.014Z [INFO] - Account ID 124 updated to 'pending_verification' in DB.
+2025-07-29T08:53:19.359Z [INFO] - Extracted confirmation URL: https://ibfffeh.r.bh.d.sendibt3.com/tr/cl/8JuPJxMAMNmbFS1dYXyL5w0zIJkPjr3DfLp1kQYXka1gfCz02ws_XU2S9G4iGWpzKyjfwGFsji8QJfvvSxVlwRcWITvulnzc7z11XtjGa5G73Tcsu3wH-Nrat6fuMKLUoe0b0S-dHe_ECMPPOMzFZMoCfZKbxLYLkIdtSwsHnpRroT_LaC48_8C_j6x_NPr3Sl0M4KVUihvYfFn7axr17UZceoN3YG4W46Z8v6DX-1xHVZ36U5tmpwypJb6Kd0noTlCUShfrdswNOijbZ6d9m8ZrwLT1578dQi9hXexAxZAIlMktBNSTU_vgsOuyZkWhvgbKPLDnyRt0uOEe-5SDOVlWPvZEoVKqEnhir5rpy0RZKVpcLNT9OA6sL4bXfG16xh9Fy4IYDqIrCFDza_LpbK5Iu80LKGVT0X6SK8sscu4vVBGC_QpIGo3NLv94493ZAaNsXEydc63A7ifJPBjM7aHItfUuNY9lrOD8D0L1MRxgyyIRpu7n-do
+2025-07-29T08:53:20.542Z [INFO] - Confirmation URL visited successfully. Marking account as verified.

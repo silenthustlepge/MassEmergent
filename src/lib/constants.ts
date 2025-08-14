@@ -5,4 +5,4 @@ export const APP_REDIRECT_URL = 'https://app.emergent.sh/activate';
 export const APP_DASHBOARD_URL = 'https://app.emergent.sh/dashboard';
 
 // NOTE: This should point to your local or deployed temp mail service.
-export const TEMP_MAIL_API_BASE_URL = 'http://localhost:9002/api';
+export const TEMP_MAIL_API_BASE_URL = 'http://localhost:3000';

@@ -1,77 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logging in...</title>
+    <title>Login Launcher</title>
     <style>
-        body {
+        body { 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             display: flex;
-            justify-content: center;
             align-items: center;
-            height: 100vh;
+            justify-content: center;
+            min-height: 100vh;
+            background: #222;
+            color: #eee;
             margin: 0;
-            background-color: #f0f2f5;
-            color: #333;
-        }
-        .container {
             text-align: center;
         }
-        .spinner {
-            border: 4px solid rgba(0, 0, 0, 0.1);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border-left-color: #09f;
-            animation: spin 1s ease infinite;
-            margin: 0 auto 20px;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        button { 
+            font-size: 1.2rem; 
+            padding: 12px 24px; 
+            cursor: pointer; 
+            /* We will hide the button with JavaScript, but keep it here for structure */
+            display: none; 
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="spinner"></div>
-        <h1>Authenticating...</h1>
-        <p>Please wait while we securely log you in.</p>
-    </div>
+    
+    <h1>Initiating Login...</h1>
+    <p>Please wait.</p>
+
+    <!-- The button is still in the HTML, but it can be hidden -->
+    <button id="loginButton">Open Emergent and Fill Login</button>
 
     <script>
-        try {
-            const params = new URLSearchParams(window.location.search);
-            const accessToken = params.get('access_token');
-            const refreshToken = params.get('refresh_token');
+        // --- Part 1: The original button logic ---
+        const EXTENSION_ID = "hmcgpicjlgnlglobehojaaohcnbinidb"; 
 
-            if (!accessToken || !refreshToken) {
-                throw new Error('Authentication tokens not found in URL.');
+        document.getElementById('loginButton').addEventListener('click', () => {
+            const params = new URLSearchParams(window.location.search);
+            const email = params.get('email');
+            const password = params.get('password');
+
+            if (!email || !password) {
+                alert("Email or password not found in URL.");
+                return;
             }
 
-            const supabaseKey = 'sb-snksxwkyumhdykyrhhch-auth-token';
-            const dashboardUrl = 'https://app.emergent.sh/dashboard';
+            console.log("Button click event triggered, sending message to extension...");
+            chrome.runtime.sendMessage(EXTENSION_ID, {
+                action: "autofillLogin",
+                data: {
+                    email: email,
+                    password: password,
+                    clickLogin: true
+                }
+            }, (response) => {
+                if (chrome.runtime.lastError) {
+                    alert("Could not connect to the extension. Is it installed and enabled? Is the ID correct?");
+                    console.error(chrome.runtime.lastError.message);
+                } else {
+                    console.log("Message sent to extension!");
+                    // Optional: Close this tab after a short delay
+                    setTimeout(() => window.close(), 1000);
+                }
+            });
+        });
 
-            const sessionData = {
-                access_token: accessToken,
-                refresh_token: refreshToken,
-                token_type: 'bearer',
-                expires_in: 3600,
-                expires_at: Math.floor(Date.now() / 1000) + 3600
-            };
-            
-            localStorage.setItem(supabaseKey, JSON.stringify(sessionData));
+        // --- Part 2: The new auto-click logic ---
+        window.onload = () => {
+            console.log("Page loaded. Automatically clicking the login button.");
+            // Find the button by its ID and trigger a click event
+            document.getElementById('loginButton').click();
+        };
 
-            window.location.replace(dashboardUrl);
-        } catch (error) {
-            console.error('Login failed:', error);
-            document.querySelector('.container').innerHTML = `
-                <h1>Login Failed</h1>
-                <p>Could not authenticate. Please try again.</p>
-                <p style="color: red; font-family: monospace; font-size: 12px;">${error.message}</p>
-            `;
-        }
     </script>
 </body>
 </html>
